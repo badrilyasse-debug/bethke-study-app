@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#183b70">
+<title>Bethke 5th Grade Study Lab</title>
+<style>
+:root{
+  --bg:#f4f7fb;--card:#ffffff;--soft:#eef3f9;--text:#182335;--muted:#68758a;
+  --line:#dbe3ee;--navy:#183b70;--blue:#2765d8;--green:#197451;--greenSoft:#e5f6ee;
+  --gold:#986800;--goldSoft:#fff4cf;--red:#a63d3d;--purple:#6652b9;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba(39,101,216,.35);outline-offset:2px}
+.app{max-width:980px;margin:auto;padding:16px 14px 44px}
+.hero{background:linear-gradient(135deg,#102a50,#245aa8);color:#fff;border-radius:26px;padding:21px 19px;margin-bottom:13px;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-90px;top:-120px;background:rgba(255,255,255,.08)}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;font-weight:900;opacity:.8}
+.hero h1{font-size:26px;line-height:1.05;margin:7px 0 8px;max-width:650px}
+.hero p{font-size:14px;line-height:1.48;margin:0;max-width:720px;opacity:.92}
+.hero-stats{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.hero-stat{background:rgba(255,255,255,.12);padding:7px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.topnav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px;border:1px solid var(--line);background:var(--card);border-radius:16px;position:sticky;top:6px;z-index:20;box-shadow:0 8px 24px rgba(20,35,60,.06)}
+.topnav button{border:0;background:transparent;color:var(--muted);font-weight:900;min-height:44px;border-radius:11px}
+.topnav button.active{background:#e8f0ff;color:var(--blue)}
+.view{display:none;padding-top:13px}.view.active{display:block}
+.progress-card,.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:14px}
+.progress-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.progress-head strong{font-size:15px}
+.progress-number{font-size:13px;color:var(--blue);font-weight:900}
+.progress-track{height:9px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:9px}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#2765d8,#4b91ec);border-radius:99px;transition:width .25s ease}
+.load-wrap{margin-top:10px}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:900;color:var(--muted)}
+.load-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.load-buttons button{border:1px solid var(--line);background:var(--soft);color:var(--text);border-radius:12px;min-height:44px;padding:9px 12px;font-weight:850;flex:1;min-width:90px}
+.load-buttons button.active{background:#e8f0ff;border-color:#8db0f1;color:#1d56ba}
+.schedule{font-size:13px;color:var(--muted);line-height:1.45;margin-top:10px;padding:10px 11px;border-radius:13px;background:var(--soft)}
+.daytabs{display:flex;gap:7px;overflow:auto;padding:4px 1px 8px;margin-top:10px;scrollbar-width:none}
+.daytabs::-webkit-scrollbar{display:none}
+.daytabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:13px;min-height:44px;padding:9px 14px;font-weight:900}
+.daytabs button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.day{display:none}.day.active{display:block}
+.dayhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:8px 0 10px}
+.dayhead h2{margin:3px 0 0;font-size:23px;line-height:1.05}
+.dayhead .time{white-space:nowrap;background:var(--greenSoft);color:var(--green);font-weight:900;font-size:12px;padding:7px 10px;border-radius:999px}
+.stack{display:grid;gap:10px}
+.section-card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:15px}
+.section-card h3{font-size:17px;margin:0 0 6px}
+.section-card p{font-size:13.5px;line-height:1.5;color:var(--muted);margin:5px 0}
+.callout{padding:11px 12px;border-radius:14px;background:var(--goldSoft);margin:10px 0;font-size:13px;line-height:1.45}
+.callout strong{color:var(--gold)}
+.read-link{display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-size:13px;font-weight:850;text-decoration:none;margin-top:7px}
+.read-link:hover{text-decoration:underline}
+.passage{background:#fbfcfe;border:1px solid var(--line);border-radius:15px;padding:14px;margin:9px 0 0}
+.passage h4{margin:0 0 7px;font-size:15px}
+.passage p{color:#354258;font-size:14px;line-height:1.62}
+details.reader{border-top:1px solid var(--line);margin-top:10px}
+details.reader summary{cursor:pointer;list-style:none;padding-top:12px;color:var(--blue);font-weight:900;font-size:13px}
+details.reader summary::-webkit-details-marker{display:none}
+.question{background:var(--soft);border-radius:14px;padding:12px;margin-top:9px}
+.question strong{display:block;font-size:13px;margin-bottom:7px}
+textarea,input.answer-input,select.answer-select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;padding:11px;font-size:16px}
+textarea{min-height:82px;resize:vertical}
+.small-input{max-width:170px}
+.q-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.check-btn,.secondary-btn,.complete-btn,.timer-btn{border:1px solid var(--line);border-radius:11px;min-height:42px;padding:8px 12px;font-weight:850}
+.check-btn,.complete-btn{background:var(--blue);color:#fff;border-color:var(--blue)}
+.secondary-btn,.timer-btn{background:var(--soft);color:var(--text)}
+.feedback{font-size:12px;font-weight:850;min-height:17px;margin-top:7px}
+.feedback.good{color:var(--green)}.feedback.retry{color:var(--red)}
+.math-grid{display:grid;gap:9px;margin-top:10px}
+.math-problem{border:1px solid var(--line);border-radius:15px;padding:12px;background:#fbfcfe}
+.math-problem .num{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--blue);text-transform:uppercase}
+.math-problem p{color:#39475c;margin:5px 0 9px;font-size:13.5px}
+.trivia-grid{display:grid;gap:9px;margin-top:10px}
+.choice-row{display:grid;gap:6px}
+.choice{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:11px;min-height:42px;padding:8px 10px;text-align:left;font-weight:750}
+.choice.correct{background:var(--greenSoft);border-color:#8fd1b5;color:#115d3f}
+.choice.wrong{border-color:#dea1a1}
+.vocab{display:grid;grid-template-columns:1fr;gap:7px;margin-top:9px}
+.vocab div{background:var(--soft);border-radius:12px;padding:10px;font-size:12.5px;line-height:1.4}
+.vocab strong{color:var(--purple)}
+.write-ladder{display:grid;gap:7px;margin-top:8px}
+.write-ladder div{border-left:4px solid #8fa8d8;background:var(--soft);padding:9px 11px;border-radius:0 11px 11px 0;font-size:12.5px;line-height:1.4}
+.sports-box{background:linear-gradient(135deg,#edf7f2,#f8fbf9);border:1px solid #cce8da;border-radius:17px;padding:14px;margin-top:10px}
+.sports-box h4{margin:0 0 4px;color:#175d43}
+.big-timer{font-variant-numeric:tabular-nums;font-size:42px;font-weight:950;letter-spacing:-.04em;margin:8px 0}
+.timer-row{display:flex;gap:7px;flex-wrap:wrap}
+.timer-btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.trial-list{margin-top:10px;display:grid;gap:6px}
+.trial{background:var(--card);border:1px solid #d7e8df;border-radius:11px;padding:8px 10px;font-size:12.5px;display:flex;justify-content:space-between;gap:8px}
+.mini-lesson{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}
+.step{background:var(--soft);border-radius:11px;padding:9px 5px;text-align:center;font-size:10.5px;font-weight:850}
+.step b{display:block;color:var(--blue);font-size:15px}
+.commit-card{border:1px solid #e7d28a;background:linear-gradient(135deg,#fff8dc,#fffdf4);border-radius:18px;padding:15px;position:relative;overflow:hidden}
+.commit-title{font-size:19px;font-weight:950;color:#745500}
+.badge{display:none;margin-top:10px;background:#163b71;color:#fff;border-radius:17px;padding:14px;text-align:center}
+.badge.show{display:block;animation:pop .4s ease}
+.badge .big{font-size:28px;font-weight:950}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.complete-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);margin-top:13px;padding-top:12px}
+.complete-row label{display:flex;align-items:center;gap:9px;font-weight:900;font-size:13px}
+.complete-row input{width:21px;height:21px;accent-color:var(--green)}
+.parent-note{background:#fff6e4;border:1px solid #ecd6a6;border-radius:14px;padding:11px;font-size:13px;color:#6b5423}
+.answerkey details{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:0 12px;margin-top:8px}
+.answerkey summary{cursor:pointer;min-height:49px;display:flex;align-items:center;font-weight:900}
+.answerkey ol,.answerkey ul{font-size:13px;line-height:1.55;color:#455268}
+.reset-btn{border:1px solid #e0a5a5;color:var(--red);background:#fff;border-radius:12px;min-height:44px;padding:8px 12px;font-weight:900;margin-top:13px}
+.footer{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:18px;padding:0 4px}
+@media(min-width:720px){
+  .app{padding:22px 24px 50px}
+  .stack.two{grid-template-columns:1fr 1fr}
+  .math-grid{grid-template-columns:1fr 1fr}
+  .trivia-grid{grid-template-columns:1fr 1fr}
+  .vocab{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:430px){
+  .hero h1{font-size:23px}
+  .mini-lesson{grid-template-columns:repeat(3,1fr)}
+  .mini-lesson .step:nth-child(4),.mini-lesson .step:nth-child(5){grid-column:auto}
+}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <section class="hero">
+    <div class="eyebrow">Bethke Elementary • Grade 5</div>
+    <h1>After-School Study Lab</h1>
+    <p>Homework stays first, but the extra work now has enough substance to build reading, writing, math, science thinking and independence without turning the afternoon into another school day.</p>
+    <div class="hero-stats">
+      <span class="hero-stat">60 min target</span>
+      <span class="hero-stat">ADHD-friendly chunks</span>
+      <span class="hero-stat">Saved progress</span>
+      <span class="hero-stat">Parent answer key</span>
+    </div>
+  </section>
+
+  <nav class="topnav" aria-label="Main navigation">
+    <button type="button" class="active" data-view="student">Study</button>
+    <button type="button" data-view="week">Week</button>
+    <button type="button" data-view="parent">Parent</button>
+  </nav>
+
+  <section id="student" class="view active">
+    <div class="progress-card">
+      <div class="progress-head"><strong>This week's commitment</strong><span class="progress-number" id="progressText">0 / 5 days</span></div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="load-wrap">
+        <div class="label">Homework load today</div>
+        <div class="load-buttons">
+          <button type="button" data-load="light">Light</button>
+          <button type="button" class="active" data-load="normal">Normal</button>
+          <button type="button" data-load="heavy">Heavy</button>
+        </div>
+        <div class="schedule" id="scheduleText"></div>
+      </div>
+    </div>
+
+    <div class="daytabs" aria-label="Choose day">
+      <button type="button" data-day="0">Monday</button>
+      <button type="button" data-day="1">Tuesday</button>
+      <button type="button" data-day="2">Wednesday</button>
+      <button type="button" data-day="3">Thursday</button>
+      <button type="button" data-day="4">Friday</button>
+    </div>
+
+    <!-- MONDAY -->
+    <article class="day" id="day0">
+      <div class="dayhead"><div><div class="label">ELAR + writing</div><h2>Monday • Inventor's Mind</h2></div><div class="time">20–25 min extra</div></div>
+      <div class="stack two">
+        <section class="section-card">
+          <h3>1. Read: The Workshop Window</h3>
+          <p>Read once for the story. Read a second time only if a question sends you back to the text.</p>
+          <details class="reader" open>
+            <summary>Read Monday's short text</summary>
+            <div class="passage">
+              <h4>The Workshop Window</h4>
+              <p>In 1908, twelve-year-old Clara spent most afternoons at the back of her uncle's repair shop. She was not allowed to touch the expensive tools, but she watched carefully through the workshop window. Every evening, delivery workers struggled to lift wooden crates onto a high cart. Clara noticed that the strongest worker always stopped to rub his shoulder.</p>
+              <p>One rainy afternoon, Clara found a broken broom handle, a small wheel and a length of rope. She wondered whether a simple lifting device could make the crates easier to move. Her first model slipped apart. The second lifted a brick but could not hold it. Instead of hiding the failures, Clara wrote down what happened each time. On her fourth attempt, the rope stayed in place and the wheel turned smoothly.</p>
+              <p>Her uncle finally allowed her to demonstrate the device. It did not lift an entire crate, but it lifted one side high enough for a worker to slide the crate onto the cart. Clara smiled, not because the device was perfect, but because the problem had become smaller. She opened her notebook and wrote one more question: “What should I change next?”</p>
+            </div>
+          </details>
+          <a class="read-link" href="https://www.smithsonianmag.com/innovation/teen-inventor-alexis-lewis-wants-kids-to-invent-solutions-to-worlds-problems-180955933/" target="_blank" rel="noopener">Bonus real-world reading: a young inventor →</a>
+          <div class="vocab">
+            <div><strong>Prototype</strong><br>A first version used to test an idea.</div>
+            <div><strong>Evidence</strong><br>Information that supports what you think.</div>
+            <div><strong>Revise</strong><br>Change something to make it work better.</div>
+          </div>
+        </section>
+
+        <section class="section-card">
+          <h3>2. Reading detective</h3>
+          <div class="question"><strong>A. What problem did Clara notice?</strong><textarea data-save="mon_q1" placeholder="Answer in 1–2 complete sentences."></textarea></div>
+          <div class="question"><strong>B. Why is Clara's failed first model important to the story?</strong><textarea data-save="mon_q2" placeholder="Use because in your answer."></textarea></div>
+          <div class="question"><strong>C. Which theme fits best?</strong>
+            <div class="choice-row" data-trivia="mon_theme" data-correct="2">
+              <button class="choice" type="button" data-choice="0">Good ideas work perfectly the first time.</button>
+              <button class="choice" type="button" data-choice="1">Only adults can solve difficult problems.</button>
+              <button class="choice" type="button" data-choice="2">Careful observation and revision can improve an idea.</button>
+            </div><div class="feedback" data-feedback="mon_theme"></div>
+          </div>
+          <div class="question"><strong>D. What does the final question show about Clara?</strong><textarea data-save="mon_q4" placeholder="What does it reveal about her attitude?"></textarea></div>
+        </section>
+      </div>
+
+      <section class="section-card" style="margin-top:10px">
+        <h3>3. Inventor's notebook — ask yourself first</h3>
+        <p>Do not start with the paragraph. Answer these four questions in your head or in short notes first.</p>
+        <div class="write-ladder">
+          <div><strong>Notice:</strong> What small problem in school, home or sports annoys me?</div>
+          <div><strong>People:</strong> Who does the problem affect, and how?</div>
+          <div><strong>Idea:</strong> What could I invent or change?</div>
+          <div><strong>Test:</strong> How would I know whether my idea actually helped?</div>
+        </div>
+        <div class="callout"><strong>Elegant writing challenge:</strong> Write 6–8 sentences. Begin with a sentence that makes the reader curious. Include one specific detail. Use <em>because</em>, <em>however</em> or <em>therefore</em> at least once. End with a sentence that leaves the reader thinking.</div>
+        <textarea data-save="mon_writing" style="min-height:150px" placeholder="Example opening: Most inventions begin long before anyone builds anything—they begin when someone notices a problem everyone else has learned to ignore."></textarea>
+      </section>
+      <div class="complete-row"><span class="label">Finish line</span><label><input type="checkbox" data-complete="0"> I completed Monday</label></div>
+    </article>
+
+    <!-- TUESDAY -->
+    <article class="day" id="day1">
+      <div class="dayhead"><div><div class="label">Math + Harry Potter trivia</div><h2>Tuesday • The Hogwarts Supply Run</h2></div><div class="time">20–25 min extra</div></div>
+      <section class="section-card">
+        <h3>Story setup</h3>
+        <p>You have <strong>25.00 Galleon Credits</strong> for a pretend school-supply run. The numbers are ordinary decimals—the wizard theme is just the story. Solve on paper first when useful, then enter the answer.</p>
+        <div class="callout"><strong>Math habit:</strong> Decimal points are like house addresses. Before adding or subtracting, make sure ones are under ones, tenths under tenths, and hundredths under hundredths.</div>
+        <div class="math-grid">
+          <div class="math-problem" data-math data-answer="6.25" data-hint="Line up 3.45 and 2.80.">
+            <div class="num">Problem 1</div><p>A quill costs 3.45 credits and ink costs 2.80. How much altogether?</p>
+            <input class="answer-input small-input" inputmode="decimal" placeholder="0.00"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div>
+          </div>
+          <div class="math-problem" data-math data-answer="3.25" data-hint="Write 10.00 above 6.75 before subtracting.">
+            <div class="num">Problem 2</div><p>You pay 6.75 credits from a 10.00-credit note. How much change?</p>
+            <input class="answer-input small-input" inputmode="decimal" placeholder="0.00"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div>
+          </div>
+          <div class="math-problem" data-math data-answer="16.50" data-hint="Add 8.25 + 8.25. Keep the decimal points aligned.">
+            <div class="num">Problem 3</div><p>Two identical notebooks each cost 8.25 credits. What is their total?</p>
+            <input class="answer-input small-input" inputmode="decimal" placeholder="0.00"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div>
+          </div>
+          <div class="math-problem" data-math data-answer="19.95" data-hint="12.60 + 7.35. Check the hundredths column.">
+            <div class="num">Problem 4</div><p>A robe repair costs 12.60 and a patch kit costs 7.35. Total?</p>
+            <input class="answer-input small-input" inputmode="decimal" placeholder="0.00"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div>
+          </div>
+          <div class="math-problem" data-math data-answer="7.52" data-hint="Rewrite 25 as 25.00, then subtract 17.48.">
+            <div class="num">Problem 5</div><p>Your budget is 25.00. You spend 17.48. How much remains?</p>
+            <input class="answer-input small-input" inputmode="decimal" placeholder="0.00"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div>
+          </div>
+          <div class="math-problem">
+            <div class="num">Problem 6 • place value</div><p>Which number is greatest?</p>
+            <select class="answer-select" data-select-answer="6.9"><option value="">Choose one</option><option>6.09</option><option>6.099</option><option>6.9</option></select>
+            <div class="q-actions"><button class="check-btn select-check" type="button">Check</button></div><div class="feedback"></div>
+          </div>
+          <div class="math-problem" data-math data-answer="4.15" data-hint="Think: 2.35 + 1.80.">
+            <div class="num">Problem 7</div><p>A bookmark is 2.35 and a small bottle is 1.80. How much together?</p>
+            <input class="answer-input small-input" inputmode="decimal" placeholder="0.00"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div>
+          </div>
+          <div class="math-problem" data-math data-answer="5.85" data-hint="Start with 10.00 and subtract 4.15.">
+            <div class="num">Problem 8</div><p>You have 10.00 and spend 4.15. What remains?</p>
+            <input class="answer-input small-input" inputmode="decimal" placeholder="0.00"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card" style="margin-top:10px">
+        <h3>Harry Potter lightning round</h3>
+        <p>Trivia is the brain break between math sets. Wrong answers do not reveal the correct choice—try another answer.</p>
+        <div class="trivia-grid">
+          <div class="question"><strong>1. How many Hogwarts houses are there?</strong><div class="choice-row" data-trivia="hp1" data-correct="1"><button class="choice" type="button" data-choice="0">3</button><button class="choice" type="button" data-choice="1">4</button><button class="choice" type="button" data-choice="2">5</button></div><div class="feedback" data-feedback="hp1"></div></div>
+          <div class="question"><strong>2. Which platform does the Hogwarts Express use?</strong><div class="choice-row" data-trivia="hp2" data-correct="2"><button class="choice" type="button" data-choice="0">7½</button><button class="choice" type="button" data-choice="1">10¼</button><button class="choice" type="button" data-choice="2">9¾</button></div><div class="feedback" data-feedback="hp2"></div></div>
+          <div class="question"><strong>3. What is Harry's owl called?</strong><div class="choice-row" data-trivia="hp3" data-correct="0"><button class="choice" type="button" data-choice="0">Hedwig</button><button class="choice" type="button" data-choice="1">Crookshanks</button><button class="choice" type="button" data-choice="2">Scabbers</button></div><div class="feedback" data-feedback="hp3"></div></div>
+          <div class="question"><strong>4. Which spell is used to disarm an opponent?</strong><div class="choice-row" data-trivia="hp4" data-correct="1"><button class="choice" type="button" data-choice="0">Lumos</button><button class="choice" type="button" data-choice="1">Expelliarmus</button><button class="choice" type="button" data-choice="2">Alohomora</button></div><div class="feedback" data-feedback="hp4"></div></div>
+          <div class="question"><strong>5. How many players are on one Quidditch team?</strong><div class="choice-row" data-trivia="hp5" data-correct="2"><button class="choice" type="button" data-choice="0">5</button><button class="choice" type="button" data-choice="1">6</button><button class="choice" type="button" data-choice="2">7</button></div><div class="feedback" data-feedback="hp5"></div></div>
+        </div>
+      </section>
+      <div class="complete-row"><span class="label">Finish line</span><label><input type="checkbox" data-complete="1"> I completed Tuesday</label></div>
+    </article>
+
+    <!-- WEDNESDAY -->
+    <article class="day" id="day2">
+      <div class="dayhead"><div><div class="label">Science thinking + movement</div><h2>Wednesday • Evidence Detective</h2></div><div class="time">15–20 min extra</div></div>
+      <div class="stack two">
+        <section class="section-card">
+          <h3>1. Evidence in plain English</h3>
+          <p><strong>Evidence is something you can observe, count or measure.</strong> “I think I improved” is an opinion. “My time changed from 52 seconds to 44 seconds” is evidence.</p>
+          <div class="mini-lesson">
+            <div class="step"><b>Q</b>Question</div><div class="step"><b>P</b>Prediction</div><div class="step"><b>T</b>Test</div><div class="step"><b>D</b>Data</div><div class="step"><b>C</b>Conclusion</div>
+          </div>
+          <div class="question"><strong>Question:</strong><p>Can I complete 30 clean jump-rope jumps in under 5 minutes?</p></div>
+          <div class="question"><strong>Prediction:</strong><textarea data-save="wed_prediction" placeholder="I predict I will... because..."></textarea></div>
+          <div class="callout"><strong>Safety:</strong> Use a clear area and shoes. Stop if the space is unsafe or the activity hurts. No rope? Do 30 line hops or 30 controlled toe taps instead.</div>
+        </section>
+        <section class="section-card">
+          <h3>2. 30-jump test</h3>
+          <div class="sports-box">
+            <h4>Goal: 30 clean jumps before 5:00</h4>
+            <p>Tap Start, begin jumping, then tap <strong>I reached 30</strong> when finished. Up to 3 trials is plenty.</p>
+            <div class="big-timer" id="ropeTimer">5:00</div>
+            <div class="timer-row">
+              <button class="timer-btn primary" type="button" id="ropeStart">Start trial</button>
+              <button class="timer-btn" type="button" id="ropeDone">I reached 30</button>
+              <button class="timer-btn" type="button" id="ropeReset">Reset</button>
+            </div>
+            <div class="feedback" id="ropeFeedback"></div>
+            <div class="trial-list" id="trialList"></div>
+          </div>
+          <div class="question"><strong>What changed from one trial to the next?</strong><textarea data-save="wed_data_note" placeholder="Use a number in your answer if you completed more than one trial."></textarea></div>
+        </section>
+      </div>
+
+      <section class="section-card" style="margin-top:10px">
+        <h3>3. Low-level evidence check</h3>
+        <div class="trivia-grid">
+          <div class="question"><strong>Which statement is evidence?</strong><div class="choice-row" data-trivia="ev1" data-correct="1"><button class="choice" type="button" data-choice="0">I felt fast today.</button><button class="choice" type="button" data-choice="1">I completed 30 jumps in 47 seconds.</button><button class="choice" type="button" data-choice="2">I think jump rope is easy.</button></div><div class="feedback" data-feedback="ev1"></div></div>
+          <div class="question"><strong>If Trial 2 takes less time than Trial 1, what can you safely say?</strong><div class="choice-row" data-trivia="ev2" data-correct="0"><button class="choice" type="button" data-choice="0">Trial 2 was faster.</button><button class="choice" type="button" data-choice="1">I will always be faster from now on.</button><button class="choice" type="button" data-choice="2">The timer must be wrong.</button></div><div class="feedback" data-feedback="ev2"></div></div>
+          <div class="question"><strong>A fair test means...</strong><div class="choice-row" data-trivia="ev3" data-correct="2"><button class="choice" type="button" data-choice="0">Changing the goal every trial.</button><button class="choice" type="button" data-choice="1">Only writing down the best result.</button><button class="choice" type="button" data-choice="2">Keeping the goal and method mostly the same.</button></div><div class="feedback" data-feedback="ev3"></div></div>
+        </div>
+        <div class="question"><strong>Conclusion:</strong><textarea data-save="wed_conclusion" placeholder="My evidence shows... I know this because..."></textarea></div>
+      </section>
+      <div class="complete-row"><span class="label">Finish line</span><label><input type="checkbox" data-complete="2"> I completed Wednesday</label></div>
+    </article>
+
+    <!-- THURSDAY -->
+    <article class="day" id="day3">
+      <div class="dayhead"><div><div class="label">Math + basketball</div><h2>Thursday • Commitment Court</h2></div><div class="time">20–25 min extra</div></div>
+      <section class="commit-card">
+        <div class="label">Today's surprise</div>
+        <div class="commit-title">Showing up is measurable.</div>
+        <p id="commitMessage">Complete your study days and this card will track the evidence of your commitment.</p>
+        <div class="badge" id="commitBadge"><div>🏀</div><div class="big">4-Day Builder</div><div>You did not need every day to be perfect. You showed up four days in a row and finished the work.</div></div>
+      </section>
+
+      <section class="section-card" style="margin-top:10px">
+        <h3>Basketball math lab</h3>
+        <p>Use basketball situations to practice the same skills: place value, addition, subtraction and multi-step reasoning.</p>
+        <div class="math-grid">
+          <div class="math-problem" data-math data-answer="62" data-hint="Add the two halves: 28 + 34."><div class="num">1 • Score</div><p>A team scores 28 points in the first half and 34 in the second. Final score?</p><input class="answer-input small-input" inputmode="decimal"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div></div>
+          <div class="math-problem" data-math data-answer="31.25" data-hint="Line up 18.75 and 12.50."><div class="num">2 • Distance</div><p>Two dribbling drills are 18.75 m and 12.50 m. Total distance?</p><input class="answer-input small-input" inputmode="decimal"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div></div>
+          <div class="math-problem" data-math data-answer="13.15" data-hint="Rewrite 50 as 50.00 before subtracting."><div class="num">3 • Budget</div><p>You have $50.00 and spend $36.85 on a practice item. Money left?</p><input class="answer-input small-input" inputmode="decimal"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div></div>
+          <div class="math-problem" data-math data-answer="10.25" data-hint="Write 2.8 as 2.80."><div class="num">4 • Timing</div><p>A drill takes 7.45 seconds, then 2.80 more seconds. Total?</p><input class="answer-input small-input" inputmode="decimal"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div></div>
+          <div class="math-problem" data-math data-answer="31.25" data-hint="Add 24.75 + 6.50."><div class="num">5 • Gear</div><p>A jersey is $24.75 and wristbands are $6.50. Total?</p><input class="answer-input small-input" inputmode="decimal"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div></div>
+          <div class="math-problem"><div class="num">6 • Place value</div><p>Which drill time is greatest?</p><select class="answer-select" data-select-answer="9.8"><option value="">Choose one</option><option>9.08</option><option>9.18</option><option>9.8</option></select><div class="q-actions"><button class="check-btn select-check" type="button">Check</button></div><div class="feedback"></div></div>
+          <div class="math-problem" data-math data-answer="30" data-hint="There are 5 players, each with 6 made shots: 5 × 6."><div class="num">7 • Multiplication</div><p>Five players each make 6 practice shots. How many made shots altogether?</p><input class="answer-input small-input" inputmode="numeric"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div></div>
+          <div class="math-problem" data-math data-answer="22" data-hint="Four 3-point shots = 12 points. Five 2-point shots = 10 points. Add them."><div class="num">8 • Multi-step</div><p>A player makes four 3-pointers and five 2-pointers. How many points?</p><input class="answer-input small-input" inputmode="numeric"><div class="q-actions"><button class="check-btn" type="button">Check</button></div><div class="feedback"></div></div>
+        </div>
+      </section>
+
+      <section class="section-card" style="margin-top:10px">
+        <h3>Basketball fact timeout</h3>
+        <p>Short facts between problem sets. These are useful numbers to remember.</p>
+        <div class="trivia-grid">
+          <div class="question"><strong>How high is a regulation NBA rim?</strong><div class="choice-row" data-trivia="bb1" data-correct="1"><button class="choice" type="button" data-choice="0">8 ft</button><button class="choice" type="button" data-choice="1">10 ft</button><button class="choice" type="button" data-choice="2">12 ft</button></div><div class="feedback" data-feedback="bb1"></div></div>
+          <div class="question"><strong>Who invented basketball in 1891?</strong><div class="choice-row" data-trivia="bb2" data-correct="0"><button class="choice" type="button" data-choice="0">James Naismith</button><button class="choice" type="button" data-choice="1">Babe Ruth</button><button class="choice" type="button" data-choice="2">Jesse Owens</button></div><div class="feedback" data-feedback="bb2"></div></div>
+          <div class="question"><strong>How long is one NBA regulation quarter?</strong><div class="choice-row" data-trivia="bb3" data-correct="2"><button class="choice" type="button" data-choice="0">8 min</button><button class="choice" type="button" data-choice="1">10 min</button><button class="choice" type="button" data-choice="2">12 min</button></div><div class="feedback" data-feedback="bb3"></div></div>
+          <div class="question"><strong>What was used as the original baskets?</strong><div class="choice-row" data-trivia="bb4" data-correct="1"><button class="choice" type="button" data-choice="0">Metal buckets</button><button class="choice" type="button" data-choice="1">Peach baskets</button><button class="choice" type="button" data-choice="2">Wooden boxes</button></div><div class="feedback" data-feedback="bb4"></div></div>
+        </div>
+        <a class="read-link" href="https://www.hoophall.com/explore/about/history" target="_blank" rel="noopener">Basketball Hall of Fame history →</a>
+      </section>
+      <div class="complete-row"><span class="label">Finish line</span><label><input type="checkbox" data-complete="3"> I completed Thursday</label></div>
+    </article>
+
+    <!-- FRIDAY -->
+    <article class="day" id="day4">
+      <div class="dayhead"><div><div class="label">Catch-up + retrieval</div><h2>Friday • Prove What You Know</h2></div><div class="time">10–15 min extra</div></div>
+      <section class="section-card">
+        <h3>Choose one—not everything</h3>
+        <p>Friday is deliberately lighter. Pick the area that needs the most attention.</p>
+        <div class="choice-row">
+          <button class="choice friday-choice" type="button">Finish an unfinished school assignment</button>
+          <button class="choice friday-choice" type="button">Redo 3 math problems that were difficult</button>
+          <button class="choice friday-choice" type="button">Read for 10 minutes and summarize without looking back</button>
+          <button class="choice friday-choice" type="button">Improve Monday's inventor paragraph</button>
+          <button class="choice friday-choice" type="button">Explain Wednesday's evidence experiment to someone</button>
+        </div>
+        <div class="question"><strong>Teach-back:</strong><textarea data-save="fri_teach" placeholder="This week I learned... The part I can explain best is..."></textarea></div>
+      </section>
+      <div class="complete-row"><span class="label">Finish line</span><label><input type="checkbox" data-complete="4"> I completed Friday</label></div>
+    </article>
+  </section>
+
+  <section id="week" class="view">
+    <div class="section-card">
+      <h3>Why the week is arranged this way</h3>
+      <p>The plan alternates the type of attention required. Monday is language-heavy, Tuesday is structured math with trivia breaks, Wednesday adds movement and simple science reasoning, Thursday returns to math with a different theme, and Friday uses retrieval instead of adding more new work.</p>
+      <div class="vocab">
+        <div><strong>Monday</strong><br>Read → infer → write</div>
+        <div><strong>Tuesday</strong><br>Decimals → story problems → trivia</div>
+        <div><strong>Wednesday</strong><br>Move → measure → conclude</div>
+        <div><strong>Thursday</strong><br>Math → basketball → commitment</div>
+        <div><strong>Friday</strong><br>Catch up → teach back</div>
+      </div>
+      <div class="callout"><strong>Heavy-homework rule:</strong> When school sends substantial homework, use the app only for a 5–10 minute skill check. Homework replaces extra curriculum; it does not get stacked on top of it.</div>
+    </div>
+  </section>
+
+  <section id="parent" class="view">
+    <div class="parent-note"><strong>Parent zone:</strong> The student side intentionally says “try again” instead of giving the solution. Use these answer keys only after she has made a genuine attempt.</div>
+    <div class="answerkey">
+      <details>
+        <summary>Monday answer guide</summary>
+        <ol>
+          <li><strong>Problem Clara noticed:</strong> workers struggled to lift crates onto a high cart; one worker appeared physically strained.</li>
+          <li><strong>Why the failed model matters:</strong> it shows that invention requires testing and revision; Clara learns from failure instead of stopping.</li>
+          <li><strong>Theme:</strong> careful observation and revision can improve an idea.</li>
+          <li><strong>Final question:</strong> it shows curiosity, persistence and a willingness to keep improving rather than treating the first success as finished.</li>
+        </ol>
+        <p><strong>Writing check:</strong> Look for 6–8 connected sentences, a clear problem, who it affects, a proposed solution, how it could be tested, at least one specific detail, and a thoughtful final sentence.</p>
+      </details>
+      <details>
+        <summary>Tuesday math + trivia answers</summary>
+        <p><strong>Math:</strong> 1) 6.25 &nbsp; 2) 3.25 &nbsp; 3) 16.50 &nbsp; 4) 19.95 &nbsp; 5) 7.52 &nbsp; 6) 6.9 &nbsp; 7) 4.15 &nbsp; 8) 5.85</p>
+        <p><strong>Harry Potter trivia:</strong> 1) 4 houses &nbsp; 2) Platform 9¾ &nbsp; 3) Hedwig &nbsp; 4) Expelliarmus &nbsp; 5) 7 players.</p>
+      </details>
+      <details>
+        <summary>Wednesday evidence answers</summary>
+        <ol>
+          <li>Evidence choice: “I completed 30 jumps in 47 seconds.”</li>
+          <li>If Trial 2 is shorter: Trial 2 was faster. Do not conclude permanent improvement from only one comparison.</li>
+          <li>A fair test keeps the goal and method mostly the same.</li>
+          <li>A good conclusion uses an actual number from the trials and does not claim more than the data shows.</li>
+        </ol>
+      </details>
+      <details>
+        <summary>Thursday math + basketball answers</summary>
+        <p><strong>Math:</strong> 1) 62 &nbsp; 2) 31.25 &nbsp; 3) 13.15 &nbsp; 4) 10.25 &nbsp; 5) 31.25 &nbsp; 6) 9.8 &nbsp; 7) 30 &nbsp; 8) 22</p>
+        <p><strong>Basketball trivia:</strong> 1) 10 feet &nbsp; 2) James Naismith &nbsp; 3) 12 minutes &nbsp; 4) peach baskets.</p>
+      </details>
+    </div>
+    <button class="reset-btn" type="button" id="resetWeek">Reset all saved progress</button>
+  </section>
+
+  <div class="footer">Core activities work without external websites. Optional reading links open outside the app. Progress and written responses are stored only in this browser on this device.</div>
+</main>
+
+<script>
+(function(){
+  const app=document.getElementById('app');
+  const KEY='bethkeStudyV2';
+  let state={load:'normal',day:0,complete:[false,false,false,false,false],saved:{},trials:[]};
+  try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')state={...state,...x};}catch(e){}
+  const dow=new Date().getDay();
+  if(!localStorage.getItem(KEY) && dow>=1 && dow<=5) state.day=dow-1;
+
+  function persist(){localStorage.setItem(KEY,JSON.stringify(state));}
+  function showView(name){
+    document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));
+    document.querySelectorAll('.topnav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  }
+  function showDay(n){
+    state.day=Math.max(0,Math.min(4,Number(n)||0));persist();
+    document.querySelectorAll('.day').forEach((d,i)=>d.classList.toggle('active',i===state.day));
+    document.querySelectorAll('[data-day]').forEach(b=>b.classList.toggle('active',Number(b.dataset.day)===state.day));
+  }
+  function updateSchedule(){
+    const schedules={
+      light:'Light homework: 10 min reset → 15 min homework → 20–25 min app lesson → 5 min pack. Stop by 60 minutes.',
+      normal:'Normal homework: 10 min reset → 20 min homework → 5 min movement → 15–20 min app lesson → finish/pack. Stop by 60 minutes.',
+      heavy:'Heavy homework: homework becomes the curriculum. Use only one 5–10 minute app check if time remains, then stop.'
+    };
+    document.getElementById('scheduleText').textContent=schedules[state.load];
+    document.querySelectorAll('[data-load]').forEach(b=>b.classList.toggle('active',b.dataset.load===state.load));
+  }
+  function updateProgress(){
+    const count=state.complete.filter(Boolean).length;
+    document.getElementById('progressText').textContent=count+' / 5 days';
+    document.getElementById('progressBar').style.width=(count/5*100)+'%';
+    document.querySelectorAll('[data-complete]').forEach(cb=>cb.checked=!!state.complete[Number(cb.dataset.complete)]);
+    const firstFour=state.complete.slice(0,4).filter(Boolean).length;
+    const msg=document.getElementById('commitMessage');
+    const badge=document.getElementById('commitBadge');
+    if(firstFour===4){
+      msg.textContent='Evidence: Monday, Tuesday, Wednesday and Thursday are all marked complete.';
+      badge.classList.add('show');
+    }else{
+      msg.textContent='You have completed '+firstFour+' of the first 4 study days. Finish the work—not perfectly, just consistently.';
+      badge.classList.remove('show');
+    }
+  }
+
+  document.querySelectorAll('[data-save]').forEach(el=>{
+    const k=el.dataset.save;
+    if(state.saved[k]!==undefined) el.value=state.saved[k];
+    el.addEventListener('input',()=>{state.saved[k]=el.value;persist();});
+  });
+
+  app.addEventListener('click',e=>{
+    const viewBtn=e.target.closest('[data-view]');
+    if(viewBtn){showView(viewBtn.dataset.view);return;}
+    const dayBtn=e.target.closest('[data-day]');
+    if(dayBtn){showDay(dayBtn.dataset.day);return;}
+    const loadBtn=e.target.closest('[data-load]');
+    if(loadBtn){state.load=loadBtn.dataset.load;persist();updateSchedule();return;}
+
+    const mathBtn=e.target.closest('.math-problem .check-btn');
+    if(mathBtn){
+      const box=mathBtn.closest('.math-problem'),fb=box.querySelector('.feedback');
+      if(mathBtn.classList.contains('select-check')){
+        const sel=box.querySelector('select'),ans=sel.dataset.selectAnswer;
+        if(!sel.value){fb.className='feedback retry';fb.textContent='Choose an answer first.';return;}
+        if(sel.value===ans){fb.className='feedback good';fb.textContent='Correct. Now explain to yourself why that place value is larger.';}
+        else{fb.className='feedback retry';fb.textContent='Not yet. Try again. Compare the ones first, then tenths.';}
+        return;
+      }
+      const input=box.querySelector('input'),raw=input.value.trim();
+      if(!raw){fb.className='feedback retry';fb.textContent='Enter an answer first.';return;}
+      const val=Number(raw),ans=Number(box.dataset.answer);
+      let attempts=Number(box.dataset.attempts||0)+1;box.dataset.attempts=attempts;
+      if(Number.isFinite(val)&&Math.abs(val-ans)<0.00001){
+        fb.className='feedback good';fb.textContent='Correct. Before moving on, say how you solved it.';
+      }else{
+        fb.className='feedback retry';
+        fb.textContent=attempts>=2?'Try again. Hint: '+box.dataset.hint:'Not yet. Try again before asking for a hint.';
+      }
+      return;
+    }
+
+    const choice=e.target.closest('.choice-row .choice');
+    if(choice){
+      const row=choice.closest('.choice-row'),key=row.dataset.trivia,correct=Number(row.dataset.correct),selected=Number(choice.dataset.choice);
+      const fb=document.querySelector('[data-feedback="'+key+'"]');
+      row.querySelectorAll('.choice').forEach(c=>c.classList.remove('wrong','correct'));
+      if(selected===correct){choice.classList.add('correct');fb.className='feedback good';fb.textContent='Correct.';}
+      else{choice.classList.add('wrong');fb.className='feedback retry';fb.textContent='Not quite. Try another choice.';}
+      return;
+    }
+
+    const fri=e.target.closest('.friday-choice');
+    if(fri){document.querySelectorAll('.friday-choice').forEach(x=>x.classList.remove('correct'));fri.classList.add('correct');}
+  });
+
+  document.querySelectorAll('[data-complete]').forEach(cb=>cb.addEventListener('change',()=>{
+    state.complete[Number(cb.dataset.complete)]=cb.checked;persist();updateProgress();
+  }));
+
+  document.getElementById('resetWeek').addEventListener('click',()=>{
+    if(confirm('Reset all checkmarks, writing, homework setting and jump-rope trials on this device?')){
+      localStorage.removeItem(KEY);location.reload();
+    }
+  });
+
+  // Jump-rope challenge
+  let ropeInterval=null, ropeStartTime=null, remaining=300;
+  const ropeTimer=document.getElementById('ropeTimer'), ropeFb=document.getElementById('ropeFeedback');
+  function fmt(sec){const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}
+  function drawRope(){ropeTimer.textContent=fmt(remaining);}
+  function stopRope(){if(ropeInterval){clearInterval(ropeInterval);ropeInterval=null;}}
+  function renderTrials(){
+    const list=document.getElementById('trialList');
+    if(!state.trials.length){list.innerHTML='<div class="subtle">No trials recorded yet.</div>';return;}
+    const best=Math.min(...state.trials);
+    list.innerHTML=state.trials.map((t,i)=>'<div class="trial"><span>Trial '+(i+1)+'</span><strong>'+t+' sec'+(t===best?' • best':'')+'</strong></div>').join('');
+  }
+  document.getElementById('ropeStart').addEventListener('click',()=>{
+    if(state.trials.length>=3){ropeFb.className='feedback retry';ropeFb.textContent='Three trials is enough evidence for today.';return;}
+    stopRope();remaining=300;ropeStartTime=Date.now();drawRope();ropeFb.className='feedback';ropeFb.textContent='Trial running. Count clean jumps.';
+    ropeInterval=setInterval(()=>{
+      const elapsed=Math.floor((Date.now()-ropeStartTime)/1000);
+      remaining=Math.max(0,300-elapsed);drawRope();
+      if(remaining<=0){stopRope();ropeFb.className='feedback retry';ropeFb.textContent='Five minutes reached. Record what happened in your evidence note.';}
+    },250);
+  });
+  document.getElementById('ropeDone').addEventListener('click',()=>{
+    if(!ropeStartTime||!ropeInterval){ropeFb.className='feedback retry';ropeFb.textContent='Start a trial first.';return;}
+    const elapsed=Math.max(1,Math.min(300,Math.round((Date.now()-ropeStartTime)/1000)));
+    stopRope();remaining=300;drawRope();ropeStartTime=null;
+    state.trials.push(elapsed);persist();renderTrials();
+    ropeFb.className='feedback good';ropeFb.textContent='Recorded: 30 jumps in '+elapsed+' seconds. That number is evidence.';
+  });
+  document.getElementById('ropeReset').addEventListener('click',()=>{stopRope();ropeStartTime=null;remaining=300;drawRope();ropeFb.className='feedback';ropeFb.textContent='Timer reset. Saved trials stay below.';});
+
+  // initialize
+  updateSchedule();updateProgress();showDay(state.day);renderTrials();drawRope();
+})();
+</script>
+</body>
+</html>
