@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Study Lab">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Bethke Study Lab V4</title>
+<title>Bethke Study Lab V5</title>
 <style>
 :root{
   --bg:#f4f6f9;--paper:#fff;--soft:#eef2f7;--text:#182235;--muted:#657185;--line:#d8e0ea;
@@ -22,11 +22,11 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-s
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(40,95,174,.28);outline-offset:2px}
-.app{max-width:980px;margin:auto;padding:14px 13px 50px}
+.app{max-width:1000px;margin:auto;padding:14px 13px 50px}
 .hero{background:linear-gradient(135deg,#112b50,#23528d);color:#fff;border-radius:24px;padding:19px 17px}
 .hero .kicker{font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;opacity:.8}
 .hero h1{font-size:25px;line-height:1.05;margin:6px 0 7px}
-.hero p{font-size:13px;line-height:1.45;margin:0;max-width:760px;opacity:.92}
+.hero p{font-size:13px;line-height:1.45;margin:0;max-width:780px;opacity:.92}
 .hero-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
 .hero-row span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 9px;font-size:11.5px;font-weight:800}
 .nav{position:sticky;top:5px;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:6px;margin:11px 0}
@@ -45,7 +45,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .loadrow button,.mode-row button,.btn,.small-btn{border:1px solid var(--line);background:var(--soft);color:var(--text);border-radius:10px;min-height:42px;padding:8px 11px;font-weight:850}
 .loadrow button{flex:1;min-width:80px}.loadrow button.active,.mode-row button.active{background:var(--blueSoft);border-color:#91afe0;color:var(--blue)}
 .btn.primary,.small-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.good{background:var(--green);border-color:var(--green);color:white}
 .schedule{margin-top:8px;background:var(--soft);border-radius:11px;padding:9px 10px;font-size:12px;line-height:1.45;color:var(--muted)}
 .daytabs{display:flex;gap:7px;overflow:auto;padding:3px 0 7px;scrollbar-width:none}
 .daytabs::-webkit-scrollbar{display:none}
@@ -59,18 +58,23 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .block-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px}
 .block-step{font-size:11px;font-weight:900;color:var(--blue)}
 .callout{background:var(--amberSoft);border-radius:12px;padding:10px;margin:9px 0;font-size:12.5px;line-height:1.45}.callout strong{color:var(--amber)}
-.passage{background:#fbfcfe;border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:8px}
-.passage p{font-size:14px;line-height:1.62;color:#344156}
+.passage{background:#fbfcfe;border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:8px}
+.passage p{font-size:14px;line-height:1.68;color:#344156}
+.vocab-grid{display:grid;gap:7px;margin-top:8px}
+.vocab{background:var(--soft);border-radius:11px;padding:9px;font-size:12px;line-height:1.4}
+.vocab strong{color:var(--purple)}
 .question{background:var(--soft);border-radius:12px;padding:10px;margin-top:8px}
 .question strong{display:block;font-size:12.8px;margin-bottom:6px}
 textarea,.answer-input,.answer-select,.password-input{width:100%;border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:10px;padding:10px;font-size:16px}
-textarea{min-height:78px;resize:vertical}.answer-input.small{max-width:170px}
+textarea{min-height:78px;resize:vertical}.answer-input.small{max-width:180px}
 .feedback{min-height:16px;margin-top:5px;font-size:11.8px;font-weight:850}.feedback.good{color:var(--green)}.feedback.retry{color:var(--red)}
 .choice-row{display:grid;gap:6px}.choice{border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:10px;padding:8px 10px;text-align:left;min-height:40px;font-weight:750}
 .choice.good{background:var(--greenSoft);border-color:#8dcdb0}.choice.bad{background:var(--redSoft);border-color:#dda1a1}
 .math-grid{display:grid;gap:8px}.math-problem{border:1px solid var(--line);border-radius:13px;padding:10px;background:#fbfcfe}
 .math-problem .num{font-size:10px;font-weight:900;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
 .math-problem p{color:#3a4658;margin:5px 0 8px}
+.plan-box{background:#f8fbff;border:1px solid #c9d9ef;border-radius:12px;padding:10px;margin-top:7px}
+.plan-box textarea{min-height:60px}
 .exit{border:2px solid #bed0ea;background:#f8fbff}
 .exit .block-step{color:#8b4c00}
 .exit-note{font-size:11.5px;color:#7e5f23;background:#fff4d6;border-radius:10px;padding:8px 9px;margin-bottom:8px}
@@ -90,20 +94,19 @@ body.focus .lesson-block.focus-current{display:block!important}
 .note{background:#fff3e7;border:1px solid #ead3bb;border-radius:12px;padding:9px 10px;font-size:11.5px;color:#6b533c;line-height:1.45}
 .answerkey details{border:1px solid var(--line);border-radius:12px;padding:0 10px;margin-top:7px}.answerkey summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:900}.answerkey p,.answerkey li{font-size:12.3px;line-height:1.5;color:#465266}
 .week-grid{display:grid;gap:8px}.week-item{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px}.daytag{background:var(--blueSoft);color:var(--blue);border-radius:10px;padding:9px 5px;text-align:center;font-size:10.5px;font-weight:950}.week-item p{margin:3px 0;color:var(--muted);font-size:11.8px;line-height:1.4}
-.read-link{display:inline-flex;margin-top:7px;color:var(--blue);font-size:12px;font-weight:850;text-decoration:none}
 .footer{font-size:10.8px;color:var(--muted);line-height:1.45;margin-top:15px}
 @media(min-width:720px){
-  .app{padding:20px 22px 52px}.top-grid{grid-template-columns:1fr 1fr}.math-grid{grid-template-columns:1fr 1fr}.mini-grid{grid-template-columns:repeat(4,1fr)}.week-grid{grid-template-columns:1fr 1fr}.week-item:last-child{grid-column:1/-1}
+  .app{padding:20px 22px 52px}.top-grid{grid-template-columns:1fr 1fr}.math-grid{grid-template-columns:1fr 1fr}.vocab-grid{grid-template-columns:repeat(3,1fr)}.mini-grid{grid-template-columns:repeat(4,1fr)}.week-grid{grid-template-columns:1fr 1fr}.week-item:last-child{grid-column:1/-1}
 }
 </style>
 </head>
 <body>
 <main class="app" id="app">
 <section class="hero">
-  <div class="kicker">Study Lab V4 • Grade 5</div>
-  <h1>Schoolwork first. App second.</h1>
-  <p>Every lesson follows a classroom-style sequence: Spiral Review → Mini Lesson → Guided Practice → Independent Practice → Application → Exit Ticket.</p>
-  <div class="hero-row"><span>Adaptive</span><span>Focus Mode</span><span>Offline-ready</span><span>Progress backup</span></div>
+  <div class="kicker">Study Lab V5 • Grade 5</div>
+  <h1>Real lessons, not filler.</h1>
+  <p>V5 increases the academic substance: longer reading, vocabulary, inference, grammar, polished writing, multi-step math, planning, estimation, explanations, and no-hint exit tickets.</p>
+  <div class="hero-row"><span>Deep Monday ELAR</span><span>Elaborate math</span><span>Adaptive</span><span>Focus Mode</span><span>Offline-ready</span></div>
 </section>
 
 <nav class="nav">
@@ -114,237 +117,248 @@ body.focus .lesson-block.focus-current{display:block!important}
 
 <section id="study" class="view active">
   <div class="top-grid">
-    <div class="card">
-      <div class="progress-head"><strong>Weekly completion</strong><span id="weekProgressText">0 / 5</span></div>
-      <div class="track"><div class="bar" id="weekProgressBar"></div></div>
-    </div>
-    <div class="card nonfocus">
-      <div class="label">Homework load</div>
-      <div class="loadrow"><button data-load="light" type="button">Light</button><button data-load="normal" type="button">Normal</button><button data-load="heavy" type="button">Heavy</button></div>
-      <div class="schedule" id="scheduleText"></div>
-    </div>
-    <div class="card nonfocus">
-      <div class="label">ADHD control</div>
-      <div class="progress-head"><strong>Focus Mode</strong><div class="mode-row"><button id="focusToggle" type="button">Off</button></div></div>
-      <div class="schedule">Shows one schoolwork block at a time. Navigation disappears until Focus Mode is exited.</div>
-    </div>
-    <div class="card spaced nonfocus">
-      <div class="progress-head"><div><div class="label">Spaced review</div><strong>Mistakes due</strong></div><div class="review-num" id="dueCount">0</div></div>
-      <button class="btn" id="goReview" type="button" style="margin-top:7px">Review due work</button>
-    </div>
+    <div class="card"><div class="progress-head"><strong>Weekly completion</strong><span id="weekProgressText">0 / 5</span></div><div class="track"><div class="bar" id="weekProgressBar"></div></div></div>
+    <div class="card nonfocus"><div class="label">Homework load</div><div class="loadrow"><button data-load="light" type="button">Light</button><button data-load="normal" type="button">Normal</button><button data-load="heavy" type="button">Heavy</button></div><div class="schedule" id="scheduleText"></div></div>
+    <div class="card nonfocus"><div class="label">ADHD control</div><div class="progress-head"><strong>Focus Mode</strong><div class="mode-row"><button id="focusToggle" type="button">Off</button></div></div><div class="schedule">Shows only one schoolwork block at a time.</div></div>
+    <div class="card spaced nonfocus"><div class="progress-head"><div><div class="label">Spaced review</div><strong>Mistakes due</strong></div><div class="review-num" id="dueCount">0</div></div><button class="btn" id="goReview" type="button" style="margin-top:7px">Review due work</button></div>
   </div>
 
-  <div class="focus-banner" id="focusBanner">
-    <strong id="focusTitle">Focus Mode</strong>
-    <p id="focusDesc">One classroom block is visible.</p>
-    <div class="btnrow"><button class="small-btn" id="focusBack" type="button">Back</button><button class="small-btn primary" id="focusNext" type="button">Next block</button><button class="small-btn" id="focusExit" type="button">Exit Focus</button></div>
-  </div>
+  <div class="focus-banner" id="focusBanner"><strong id="focusTitle">Focus Mode</strong><p id="focusDesc">One classroom block is visible.</p><div class="btnrow"><button class="small-btn" id="focusBack" type="button">Back</button><button class="small-btn primary" id="focusNext" type="button">Next block</button><button class="small-btn" id="focusExit" type="button">Exit Focus</button></div></div>
 
-  <div class="daytabs">
-    <button data-day="0" type="button">Mon</button><button data-day="1" type="button">Tue</button><button data-day="2" type="button">Wed</button><button data-day="3" type="button">Thu</button><button data-day="4" type="button">Fri</button>
-  </div>
+  <div class="daytabs"><button data-day="0" type="button">Mon</button><button data-day="1" type="button">Tue</button><button data-day="2" type="button">Wed</button><button data-day="3" type="button">Thu</button><button data-day="4" type="button">Fri</button></div>
 
   <article class="day" id="day0">
-    <div class="assignment-head"><div><div class="label" id="mondayLabel">ELAR</div><h2 id="mondayTitle">Monday Assignment</h2></div><div class="tag">20–25 min extra</div></div>
-    <div class="lesson-stack" id="mondayBlocks"></div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="0"> Assignment complete</label></div>
+    <div class="assignment-head"><div><div class="label">ELAR • Reading + Language + Writing</div><h2>Monday • The Workshop Window</h2></div><div class="tag">25–30 min extra</div></div>
+    <div class="lesson-stack">
+      <section class="lesson-block">
+        <div class="block-head"><h3>1. Bell Work — Retrieval</h3><span class="block-step">3 questions</span></div>
+        <div class="question"><strong>Which sentence contains an inference rather than a directly stated fact?</strong>
+          <div class="choice-row" data-key="monBell1" data-correct="2">
+            <button class="choice" data-choice="0" type="button">Clara stood near the repair shop window.</button>
+            <button class="choice" data-choice="1" type="button">The worker rubbed his shoulder.</button>
+            <button class="choice" data-choice="2" type="button">The worker was probably uncomfortable from lifting crates.</button>
+          </div><div class="feedback" data-feedback="monBell1"></div>
+        </div>
+        <div class="question"><strong>What is the best definition of <em>evidence</em> in reading?</strong>
+          <div class="choice-row" data-key="monBell2" data-correct="1">
+            <button class="choice" data-choice="0" type="button">Anything I remember about the topic.</button>
+            <button class="choice" data-choice="1" type="button">A detail from the text that supports an answer.</button>
+            <button class="choice" data-choice="2" type="button">The longest sentence in the passage.</button>
+          </div><div class="feedback" data-feedback="monBell2"></div>
+        </div>
+        <div class="question"><strong>Write one sentence using <em>however</em> correctly.</strong><textarea data-save="mon_bell_write" placeholder="Example structure: I wanted to..., however, ..."></textarea></div>
+      </section>
+
+      <section class="lesson-block">
+        <div class="block-head"><h3>2. Mini Lesson — Inference & Theme</h3><span class="block-step">Teach</span></div>
+        <p><strong>Inference = text evidence + what you already know.</strong> A theme is a larger lesson that can apply beyond one character or event.</p>
+        <div class="callout"><strong>Worked example:</strong> If a character keeps revising a failed design, you can infer persistence. The theme might be: improvement often requires repeated effort.</div>
+        <div class="vocab-grid">
+          <div class="vocab"><strong>prototype</strong><br>A first model built to test an idea.</div>
+          <div class="vocab"><strong>revise</strong><br>To change something to improve it.</div>
+          <div class="vocab"><strong>constraint</strong><br>A limit or condition that affects a solution.</div>
+          <div class="vocab"><strong>evidence</strong><br>Information used to support a conclusion.</div>
+          <div class="vocab"><strong>demonstrate</strong><br>To show clearly how something works.</div>
+          <div class="vocab"><strong>persistent</strong><br>Continuing despite difficulty or failure.</div>
+        </div>
+      </section>
+
+      <section class="lesson-block">
+        <div class="block-head"><h3>3. Close Reading — The Workshop Window</h3><span class="block-step">~750 words</span></div>
+        <div class="passage">
+          <p>In 1908, twelve-year-old Clara spent most afternoons at the back of her uncle Elias's repair shop. The shop smelled of machine oil, sawdust, and hot metal. Customers brought in bicycles with bent wheels, lanterns with cracked glass, and farm tools that had been used until their handles split. Clara was not allowed to operate the expensive equipment, but her uncle let her sweep the floor, organize bolts by size, and watch from a safe distance.</p>
+          <p>Behind the shop was a narrow loading area where delivery workers moved wooden crates from the ground onto a tall wagon. Clara noticed that this part of the day always seemed to take longer than anyone expected. The workers would squat, lift together, shuffle toward the wagon, and then raise each crate high enough for another worker to pull it aboard. One worker, Mr. Bell, often stopped afterward to stretch his back and rub his shoulder.</p>
+          <p>At first Clara assumed the problem was simply that the crates were heavy. But the more she watched, the more specific her questions became. Why did lifting the crate from the ground seem harder than sliding it once part of it rested on the wagon? Why did the workers need several people for the first few seconds but fewer once the crate was partly supported? She began sketching the loading area in a small notebook and marking the height of the wagon bed, the position of the workers, and the direction each crate moved.</p>
+          <p>One rainy afternoon, business was slow. In a scrap bin, Clara found a broken broom handle, a small metal wheel, and a length of rope. She remembered seeing a pulley used at a nearby well and wondered whether changing the direction of the pull could make lifting easier. Her first prototype barely lasted a minute. The rope slipped off the wheel, and the broom handle rolled across the floor. Her second design lifted a brick several inches but would not hold it steady. Instead of hiding the failures, Clara wrote down exactly what happened: “rope slips,” “support twists,” “brick swings.”</p>
+          <p>Her uncle noticed the notes. “You keep writing down what went wrong,” he said. Clara expected him to tell her to stop wasting time. Instead, he asked, “What do the failures tell you?” Clara looked again at her sketches. The wheel itself was not the only problem. The support holding the wheel had to stay fixed, and the rope had to remain in a groove. She realized that every failed test had revealed a new constraint.</p>
+          <p>On her fourth attempt, Clara attached the wheel between two scrap boards clamped to a workbench. The rope stayed in place, and the wheel turned smoothly. She could lift a brick with less awkward pulling, although the setup was too small to help with a real crate. Her uncle allowed her to build a stronger demonstration with safer materials. A week later, she showed the workers a simple lifting arrangement attached to a sturdy beam near the loading area.</p>
+          <p>The device did not magically make the crates weightless. It also did not replace the workers. What it did was reduce the hardest part of the lift: raising one side of the crate high enough for another worker to guide it onto a temporary ramp. The first demonstration was slower than Clara hoped. Mr. Bell had to stop twice so the rope could be repositioned. Still, when the crate finally slid onto the wagon, he looked at Clara and said, “That was easier on my shoulder.”</p>
+          <p>Clara smiled, but she did not write “finished” in her notebook. She wrote three new questions: Could the rope be moved faster? Could the device be made safer for heavier crates? Could the temporary ramp be improved too? The problem had not disappeared; it had become smaller and more understandable. Clara had learned that invention was not one brilliant moment. It was a series of observations, tests, failures, measurements, and better questions.</p>
+        </div>
+      </section>
+
+      <section class="lesson-block">
+        <div class="block-head"><h3>4. Comprehension — Guided + Independent</h3><span class="block-step">10 questions</span></div>
+        <div class="question"><strong>1. What problem first catches Clara's attention?</strong><textarea data-save="mon_q1" placeholder="Answer with one specific detail."></textarea></div>
+        <div class="question"><strong>2. How do Clara's questions become more precise over time?</strong><textarea data-save="mon_q2" placeholder="Compare her first assumption with her later observations."></textarea></div>
+        <div class="question"><strong>3. Why does the author include the list “rope slips,” “support twists,” “brick swings”?</strong><textarea data-save="mon_q3" placeholder="Explain what the list shows about Clara's process."></textarea></div>
+        <div class="question"><strong>4. What does Uncle Elias mean when he asks, “What do the failures tell you?”</strong><textarea data-save="mon_q4" placeholder="Answer in your own words."></textarea></div>
+        <div class="question"><strong>5. Which theme best fits the passage?</strong>
+          <div class="choice-row" data-key="monTheme" data-correct="1">
+            <button class="choice" data-choice="0" type="button">Good inventions remove all work immediately.</button>
+            <button class="choice" data-choice="1" type="button">Careful observation and revision can turn failure into useful information.</button>
+            <button class="choice" data-choice="2" type="button">A smart person should avoid making mistakes.</button>
+          </div><div class="feedback" data-feedback="monTheme"></div>
+        </div>
+        <div class="question"><strong>6. Which sentence best supports the idea that Clara is persistent?</strong><textarea data-save="mon_q6" placeholder="Quote or paraphrase one sentence."></textarea></div>
+        <div class="question"><strong>7. What is one constraint Clara discovers while testing?</strong><textarea data-save="mon_q7" placeholder="Name the constraint and explain why it matters."></textarea></div>
+        <div class="question"><strong>8. Why is Mr. Bell's comment important evidence?</strong><textarea data-save="mon_q8" placeholder="What does his response tell Clara?"></textarea></div>
+        <div class="question"><strong>9. Why does Clara write new questions instead of writing “finished”?</strong><textarea data-save="mon_q9" placeholder="Connect your answer to the theme."></textarea></div>
+        <div class="question"><strong>10. Summarize the passage in 3–4 sentences without retelling every event.</strong><textarea data-save="mon_summary" placeholder="Include the problem, Clara's process, and what she learned."></textarea></div>
+      </section>
+
+      <section class="lesson-block">
+        <div class="block-head"><h3>5. Language & Grammar</h3><span class="block-step">5 questions</span></div>
+        <div class="question"><strong>1. In the sentence “The problem had not disappeared; it had become smaller and more understandable,” what does the semicolon connect?</strong>
+          <div class="choice-row" data-key="grammar1" data-correct="2">
+            <button class="choice" data-choice="0" type="button">Two unrelated words</button>
+            <button class="choice" data-choice="1" type="button">A title and a subtitle</button>
+            <button class="choice" data-choice="2" type="button">Two closely related complete thoughts</button>
+          </div><div class="feedback" data-feedback="grammar1"></div>
+        </div>
+        <div class="question"><strong>2. Rewrite this weak sentence with more precise language: “Clara did stuff to fix the thing.”</strong><textarea data-save="mon_grammar2"></textarea></div>
+        <div class="question"><strong>3. Combine these ideas using <em>however</em>: “The device worked. It was still slow.”</strong><textarea data-save="mon_grammar3"></textarea></div>
+        <div class="question"><strong>4. Identify one cause-and-effect relationship from the passage.</strong><textarea data-save="mon_grammar4" placeholder="Because ___ happened, ___ happened."></textarea></div>
+        <div class="question"><strong>5. Use the word <em>constraint</em> correctly in a new sentence.</strong><textarea data-save="mon_grammar5"></textarea></div>
+      </section>
+
+      <section class="lesson-block">
+        <div class="block-head"><h3>6. Writing Workshop</h3><span class="block-step">Plan → Draft</span></div>
+        <p><strong>Prompt:</strong> Identify a real problem in school, home, sports, or your community. Propose a realistic solution and explain how you would test whether it works.</p>
+        <div class="plan-box"><strong>Plan first</strong>
+          <textarea data-save="mon_plan" placeholder="Problem:\nWho it affects:\nEvidence the problem exists:\nPossible solution:\nHow I would test it:\nOne possible limitation:"></textarea>
+        </div>
+        <div class="callout"><strong>Writing target:</strong> 2 paragraphs, about 10–14 sentences total. Include a clear topic sentence, at least two specific details, one transition such as <em>however</em> or <em>therefore</em>, and a final sentence that explains why the solution matters.</div>
+        <textarea data-save="mon_essay" style="min-height:220px" placeholder="Draft your two-paragraph response here."></textarea>
+      </section>
+
+      <section class="lesson-block exit">
+        <div class="block-head"><h3>7. Exit Ticket</h3><span class="block-step">No hints</span></div>
+        <div class="exit-note">Answer without rereading unless you truly need to verify evidence.</div>
+        <div class="question"><strong>A. State the passage's theme in one sentence.</strong><textarea data-save="mon_exit1"></textarea></div>
+        <div class="question"><strong>B. Give one piece of evidence supporting that theme.</strong><textarea data-save="mon_exit2"></textarea></div>
+        <div class="question"><strong>C. What is the difference between a failure and useful evidence in Clara's process?</strong><textarea data-save="mon_exit3"></textarea></div>
+      </section>
+    </div>
+    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="0"> Monday complete</label></div>
   </article>
 
   <article class="day" id="day1">
-    <div class="assignment-head"><div><div class="label">Math</div><h2 id="tuesdayTitle">Tuesday Assignment</h2></div><div class="tag">20–25 min extra</div></div>
+    <div class="assignment-head"><div><div class="label">Math • Decimals + multi-step reasoning</div><h2>Tuesday • Hogwarts Supply Budget</h2></div><div class="tag">25–30 min extra</div></div>
     <div class="lesson-stack">
-      <section class="lesson-block"><div class="block-head"><h3>Spiral Review</h3><span class="block-step">1 of 6</span></div><p>Three short questions from previously learned skills.</p><div class="math-grid" id="tueSpiral"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Mini Lesson</h3><span class="block-step">2 of 6</span></div><div id="tueMini"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Guided Practice</h3><span class="block-step">3 of 6</span></div><p>Hints are allowed here. The second incorrect attempt gives a clue, never the answer.</p><div class="math-grid" id="tueGuided"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Independent Practice</h3><span class="block-step">4 of 6</span></div><p>Work these without using a hint first.</p><div class="math-grid" id="tueIndependent"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Application</h3><span class="block-step">5 of 6</span></div><div id="tueApplication"></div></section>
-      <section class="lesson-block exit"><div class="block-head"><h3>Exit Ticket</h3><span class="block-step">6 of 6</span></div><div class="exit-note">No hints. These questions determine whether the skill advances or returns for review.</div><div class="math-grid" id="tueExit"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>1. Spiral Review</h3><span class="block-step">4 questions</span></div><div class="math-grid" id="tueSpiral"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>2. Mini Lesson — Plan Before Calculating</h3><span class="block-step">Teach</span></div>
+        <p>For a multi-step word problem, use <strong>R-P-E-S-C</strong>:</p>
+        <div class="vocab-grid">
+          <div class="vocab"><strong>R — Read</strong><br>What is happening?</div>
+          <div class="vocab"><strong>P — Plan</strong><br>What operations are needed?</div>
+          <div class="vocab"><strong>E — Estimate</strong><br>What should the answer be near?</div>
+          <div class="vocab"><strong>S — Solve</strong><br>Calculate carefully.</div>
+          <div class="vocab"><strong>C — Check</strong><br>Does the answer make sense?</div>
+        </div>
+        <div class="callout"><strong>Worked example:</strong> You have $40.00. A robe repair costs $12.75 and books cost $16.40. First add the costs: $29.15. Then subtract from $40.00: $10.85 remains. Estimate first: $13 + $16 ≈ $29, so about $11 should remain.</div>
+      </section>
+      <section class="lesson-block"><div class="block-head"><h3>3. Guided Practice</h3><span class="block-step">6 problems</span></div><div class="math-grid" id="tueGuided"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>4. Elaborate Story Problems</h3><span class="block-step">Plan + solve + explain</span></div><div id="tueStories"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>5. Independent Practice</h3><span class="block-step">6 problems</span></div><div class="math-grid" id="tueIndependent"></div></section>
+      <section class="lesson-block exit"><div class="block-head"><h3>6. Exit Ticket</h3><span class="block-step">4 questions • no hints</span></div><div class="exit-note">These questions affect mastery.</div><div class="math-grid" id="tueExit"></div></section>
     </div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="1"> Assignment complete</label></div>
+    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="1"> Tuesday complete</label></div>
   </article>
 
   <article class="day" id="day2">
-    <div class="assignment-head"><div><div class="label">Science + PE</div><h2>Wednesday • Evidence Lab</h2></div><div class="tag">15–20 min extra</div></div>
+    <div class="assignment-head"><div><div class="label">Science + PE • Evidence</div><h2>Wednesday • Evidence Detective</h2></div><div class="tag">20 min extra</div></div>
     <div class="lesson-stack">
-      <section class="lesson-block"><div class="block-head"><h3>Spiral Review</h3><span class="block-step">1 of 5</span></div><div class="question"><strong>Which is evidence?</strong><div class="choice-row" data-key="evA" data-correct="1" data-skill="evidence"><button class="choice" data-choice="0" type="button">I felt fast.</button><button class="choice" data-choice="1" type="button">I completed 30 jumps in 46 seconds.</button><button class="choice" data-choice="2" type="button">Jump rope is easy.</button></div><div class="feedback" data-feedback="evA"></div></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Mini Lesson</h3><span class="block-step">2 of 5</span></div><p><strong>Question → Prediction → Test → Data → Conclusion.</strong> Evidence should be observable, countable, or measurable.</p><div class="callout"><strong>Today:</strong> Can you complete 30 clean jumps, line hops, or toe taps in under 5 minutes?</div><textarea data-save="wed_prediction" placeholder="Prediction: I think I will... because..."></textarea></section>
-      <section class="lesson-block"><div class="block-head"><h3>Guided Investigation</h3><span class="block-step">3 of 5</span></div><div class="card" style="background:#f2f9f5"><div class="label">30-movement trial</div><div id="moveTimer" style="font-size:38px;font-weight:950;margin:6px 0">5:00</div><div class="btnrow"><button class="btn primary" id="moveStart" type="button">Start</button><button class="btn" id="moveDone" type="button">Reached 30</button><button class="btn" id="moveReset" type="button">Reset</button></div><div class="feedback" id="moveFeedback"></div><div id="trialList"></div></div><div class="callout"><strong>Safety:</strong> Use a clear area. Stop if the activity hurts. Toe taps are the low-impact alternative.</div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Independent Thinking</h3><span class="block-step">4 of 5</span></div><div class="question"><strong>If Trial 2 is faster than Trial 1, what can you safely say?</strong><div class="choice-row" data-key="evB" data-correct="0" data-skill="evidence" data-exit="1"><button class="choice" data-choice="0" type="button">Trial 2 was faster.</button><button class="choice" data-choice="1" type="button">I will always be faster now.</button><button class="choice" data-choice="2" type="button">The timer must be wrong.</button></div><div class="feedback" data-feedback="evB"></div></div></section>
-      <section class="lesson-block exit"><div class="block-head"><h3>Exit Ticket</h3><span class="block-step">5 of 5</span></div><div class="exit-note">Write a conclusion using a number from your actual trial.</div><textarea data-save="wed_conclusion" placeholder="My evidence shows... I know this because..."></textarea></section>
+      <section class="lesson-block"><div class="block-head"><h3>1. Science Reading</h3><span class="block-step">Short text</span></div>
+        <div class="passage"><p>Scientists rarely decide that one result proves everything. A measurement becomes useful when it is collected carefully, compared with other measurements, and interpreted without exaggerating what it shows. If a student completes 30 jumps in 52 seconds during Trial 1 and 45 seconds during Trial 2, the evidence supports the statement “Trial 2 was faster.” It does not prove the student will always improve, because only two trials were measured.</p></div>
+        <div class="question"><strong>Why is “Trial 2 was faster” stronger than “I am permanently faster now”?</strong><textarea data-save="wed_read1"></textarea></div>
+      </section>
+      <section class="lesson-block"><div class="block-head"><h3>2. Mini Lesson</h3><span class="block-step">Question → Data</span></div><p>Keep the goal and method mostly the same so the trials can be compared fairly.</p><div class="callout"><strong>Question:</strong> Can I complete 30 clean jumps, line hops, or toe taps in under 5 minutes?</div><textarea data-save="wed_prediction" placeholder="Prediction: I think... because..."></textarea></section>
+      <section class="lesson-block"><div class="block-head"><h3>3. Investigation</h3><span class="block-step">Up to 3 trials</span></div><div class="card" style="background:#f2f9f5"><div class="label">30-movement trial</div><div id="moveTimer" style="font-size:38px;font-weight:950;margin:6px 0">5:00</div><div class="btnrow"><button class="btn primary" id="moveStart" type="button">Start</button><button class="btn" id="moveDone" type="button">Reached 30</button><button class="btn" id="moveReset" type="button">Reset</button></div><div class="feedback" id="moveFeedback"></div><div id="trialList"></div></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>4. Evidence Questions</h3><span class="block-step">5 questions</span></div>
+        <div class="question"><strong>1. Which variable should stay the same between trials?</strong><textarea data-save="wed_q1" placeholder="Name one thing that should be kept consistent."></textarea></div>
+        <div class="question"><strong>2. Which result counts as quantitative data?</strong><textarea data-save="wed_q2" placeholder="Use a number in your answer."></textarea></div>
+        <div class="question"><strong>3. If the third trial is slower, does that erase the second trial? Explain.</strong><textarea data-save="wed_q3"></textarea></div>
+        <div class="question"><strong>4. Why is three trials better evidence than one trial?</strong><textarea data-save="wed_q4"></textarea></div>
+        <div class="question"><strong>5. What is one limitation of this investigation?</strong><textarea data-save="wed_q5"></textarea></div>
+      </section>
+      <section class="lesson-block exit"><div class="block-head"><h3>5. Conclusion</h3><span class="block-step">CER-lite</span></div><div class="callout"><strong>Claim → Evidence → Reasoning.</strong> Make one claim, include an actual number, and explain what the number means.</div><textarea data-save="wed_conclusion" style="min-height:150px" placeholder="Claim:\nEvidence:\nReasoning:"></textarea></section>
     </div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="2"> Assignment complete</label></div>
+    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="2"> Wednesday complete</label></div>
   </article>
 
   <article class="day" id="day3">
-    <div class="assignment-head"><div><div class="label">Math</div><h2 id="thursdayTitle">Thursday Assignment</h2></div><div class="tag">20–25 min extra</div></div>
+    <div class="assignment-head"><div><div class="label">Math • Decimals + operations</div><h2>Thursday • Basketball Tournament Math</h2></div><div class="tag">25–30 min extra</div></div>
     <div class="lesson-stack">
-      <section class="lesson-block"><div class="block-head"><h3>Spiral Review</h3><span class="block-step">1 of 6</span></div><div class="math-grid" id="thuSpiral"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Mini Lesson</h3><span class="block-step">2 of 6</span></div><div id="thuMini"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Guided Practice</h3><span class="block-step">3 of 6</span></div><div class="math-grid" id="thuGuided"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Independent Practice</h3><span class="block-step">4 of 6</span></div><div class="math-grid" id="thuIndependent"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Application</h3><span class="block-step">5 of 6</span></div><div id="thuApplication"></div></section>
-      <section class="lesson-block exit"><div class="block-head"><h3>Exit Ticket</h3><span class="block-step">6 of 6</span></div><div class="exit-note">No hints. This score updates skill mastery.</div><div class="math-grid" id="thuExit"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>1. Spiral Review</h3><span class="block-step">4 questions</span></div><div class="math-grid" id="thuSpiral"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>2. Mini Lesson — Multi-Step Scoring</h3><span class="block-step">Teach</span></div><p>Before solving, label each step. Basketball scoring problems often require multiplication first, then addition or subtraction.</p><div class="callout"><strong>Example:</strong> 4 three-pointers = 4 × 3 = 12. Five two-pointers = 5 × 2 = 10. Total = 22 points.</div></section>
+      <section class="lesson-block"><div class="block-head"><h3>3. Guided Practice</h3><span class="block-step">6 problems</span></div><div class="math-grid" id="thuGuided"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>4. Elaborate Basketball Problems</h3><span class="block-step">Plan + solve + explain</span></div><div id="thuStories"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>5. Independent Practice</h3><span class="block-step">6 problems</span></div><div class="math-grid" id="thuIndependent"></div></section>
+      <section class="lesson-block exit"><div class="block-head"><h3>6. Exit Ticket</h3><span class="block-step">4 questions • no hints</span></div><div class="math-grid" id="thuExit"></div></section>
     </div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="3"> Assignment complete</label></div>
+    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="3"> Thursday complete</label></div>
   </article>
 
   <article class="day" id="day4">
-    <div class="assignment-head"><div><div class="label">Retrieval + weekly check</div><h2>Friday • Review & Prove It</h2></div><div class="tag">10–15 min extra</div></div>
+    <div class="assignment-head"><div><div class="label">Retrieval + weekly assessment</div><h2>Friday • Review & Prove It</h2></div><div class="tag">15–20 min extra</div></div>
     <div class="lesson-stack">
-      <section class="lesson-block"><div class="block-head"><h3>Spiral Review</h3><span class="block-step">1 of 3</span></div><div id="fridayReview"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>Teach-Back</h3><span class="block-step">2 of 3</span></div><p>Explain one skill without looking at notes. Teaching something reveals whether you actually understand it.</p><textarea data-save="fri_teach" placeholder="This week I learned... I know I understand it because..."></textarea></section>
-      <section class="lesson-block exit"><div class="block-head"><h3>Weekly Exit Ticket</h3><span class="block-step">3 of 3</span></div><div id="weeklyExit"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>1. Mistake Review</h3><span class="block-step">Spaced retrieval</span></div><div id="fridayReview"></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>2. Reading Retrieval</h3><span class="block-step">No passage open</span></div><div class="question"><strong>What was the most important lesson Clara learned Monday?</strong><textarea data-save="fri_read"></textarea></div></section>
+      <section class="lesson-block"><div class="block-head"><h3>3. Teach-Back</h3><span class="block-step">Explain aloud, then write</span></div><textarea data-save="fri_teach" placeholder="Explain one math or science skill as if you were teaching another fifth grader."></textarea></section>
+      <section class="lesson-block exit"><div class="block-head"><h3>4. Weekly Exit Ticket</h3><span class="block-step">No hints</span></div><div class="math-grid" id="weeklyExit"></div></section>
     </div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="4"> Assignment complete</label></div>
+    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="4"> Friday complete</label></div>
   </article>
 </section>
 
 <section id="week" class="view">
   <div class="week-grid">
-    <div class="week-item"><div class="daytag">MON</div><div><strong>ELAR</strong><p>Read closely, answer with evidence, then produce a polished response.</p></div></div>
-    <div class="week-item"><div class="daytag">TUE</div><div><strong>Math lesson</strong><p>Review → teach → guided practice → independent practice → application → exit ticket.</p></div></div>
-    <div class="week-item"><div class="daytag">WED</div><div><strong>Science + movement</strong><p>Gather real evidence and write a restrained conclusion.</p></div></div>
-    <div class="week-item"><div class="daytag">THU</div><div><strong>Second math lesson</strong><p>Same classroom structure, different context, adaptive difficulty.</p></div></div>
-    <div class="week-item"><div class="daytag">FRI</div><div><strong>Retrieval</strong><p>Review mistakes, teach back, then complete a small weekly check.</p></div></div>
+    <div class="week-item"><div class="daytag">MON</div><div><strong>Deep ELAR</strong><p>~750-word passage, vocabulary, 10 comprehension questions, grammar, 2-paragraph writing, exit ticket.</p></div></div>
+    <div class="week-item"><div class="daytag">TUE</div><div><strong>Decimal reasoning</strong><p>Spiral, worked lesson, 6 guided, elaborate stories, 6 independent, 4-question exit ticket.</p></div></div>
+    <div class="week-item"><div class="daytag">WED</div><div><strong>Evidence science</strong><p>Read, predict, test, collect data, explain limitations, write claim-evidence-reasoning.</p></div></div>
+    <div class="week-item"><div class="daytag">THU</div><div><strong>Basketball math</strong><p>Operations, scoring, multi-step reasoning, explanation, exit ticket.</p></div></div>
+    <div class="week-item"><div class="daytag">FRI</div><div><strong>Cumulative retrieval</strong><p>Review mistakes, recall Monday, teach a skill, complete no-hint math check.</p></div></div>
   </div>
-  <div class="callout"><strong>Heavy homework night:</strong> use only Spiral Review or the Exit Ticket. School homework replaces the rest of the app lesson.</div>
+  <div class="callout"><strong>Heavy homework rule:</strong> do only Spiral Review or the Exit Ticket. Do not stack a full lesson on top of substantial school homework.</div>
 </section>
 
 <section id="parent" class="view">
   <div class="parent-lock" id="parentLock">
-    <div class="card">
-      <div class="label">Parent access</div>
-      <h2 style="margin:4px 0 5px">Dashboard & answer key</h2>
-      <p style="font-size:12px;color:var(--muted)">Enter the parent password.</p>
-      <input class="password-input" id="parentPassword" type="password" inputmode="numeric" autocomplete="off" placeholder="Password">
-      <button class="btn primary" id="unlockParent" type="button" style="margin-top:7px">Unlock</button>
-      <div class="feedback" id="parentFeedback"></div>
-    </div>
+    <div class="card"><div class="label">Parent access</div><h2 style="margin:4px 0 5px">Dashboard & answer key</h2><input class="password-input" id="parentPassword" type="password" inputmode="numeric" autocomplete="off" placeholder="Password"><button class="btn primary" id="unlockParent" type="button" style="margin-top:7px">Unlock</button><div class="feedback" id="parentFeedback"></div></div>
   </div>
-
   <div class="parent-content" id="parentContent">
-    <div class="note"><strong>Password note:</strong> this is only a convenience lock. The GitHub repository is public, so do not store sensitive student records in this app.</div>
-    <div class="card" style="margin-top:9px">
-      <div class="label">Current module</div>
-      <select id="moduleSelect" class="answer-select" style="margin-top:6px"></select>
-      <p>Changing the module changes Monday's reading theme and the week's math context. It does not erase prior progress.</p>
-    </div>
+    <div class="note"><strong>Privacy:</strong> password is a convenience lock only. Do not store sensitive student data in a public GitHub Pages app.</div>
     <div class="card" style="margin-top:9px">
       <div class="label">Weekly dashboard</div>
-      <div class="mini-grid">
-        <div class="metric"><b id="dashDays">0/5</b><span>days complete</span></div>
-        <div class="metric"><b id="dashExit">—</b><span>exit-ticket accuracy</span></div>
-        <div class="metric"><b id="dashDue">0</b><span>reviews due</span></div>
-        <div class="metric"><b id="dashMove">—</b><span>best movement trial</span></div>
-      </div>
-      <div id="skillBars"></div>
-      <div class="schedule" id="parentRecommendation"></div>
+      <div class="mini-grid"><div class="metric"><b id="dashDays">0/5</b><span>days complete</span></div><div class="metric"><b id="dashExit">—</b><span>exit accuracy</span></div><div class="metric"><b id="dashDue">0</b><span>reviews due</span></div><div class="metric"><b id="dashMove">—</b><span>best movement</span></div></div>
+      <div id="skillBars"></div><div class="schedule" id="parentRecommendation"></div>
     </div>
     <div class="card answerkey" style="margin-top:9px">
-      <div class="label">Answer key & activity history</div>
-      <details><summary>Monday reading guidance</summary><div id="mondayKey"></div></details>
+      <div class="label">Answer guidance</div>
+      <details><summary>Monday comprehension</summary>
+        <ol>
+          <li>Workers struggle to lift crates onto the high wagon; Mr. Bell shows strain.</li>
+          <li>She moves from “the crates are heavy” to asking about the exact hardest part of the lift and support.</li>
+          <li>The failure list shows systematic observation; she treats mistakes as data.</li>
+          <li>Failures reveal constraints and tell her what must change.</li>
+          <li>Theme: careful observation and revision can turn failure into useful information.</li>
+          <li>Evidence of persistence includes repeated prototypes and detailed notes after failures.</li>
+          <li>Constraints include the wheel support twisting, rope slipping, or the need for a fixed support.</li>
+          <li>Mr. Bell's comment provides real-world evidence that the device reduced strain.</li>
+          <li>She understands improvement continues; one success does not mean the design is finished.</li>
+          <li>Summary should include problem → iterative testing → partial improvement → lesson about invention.</li>
+        </ol>
+      </details>
       <details><summary>Generated math history</summary><div id="mathHistory"></div></details>
-      <details><summary>Wednesday science</summary><p>Evidence is something observed, counted, or measured. If Trial 2 is faster, the safe conclusion is only that Trial 2 was faster. A strong conclusion uses a real number from the student's trial.</p></details>
+      <details><summary>Wednesday science</summary><p>Strong answers distinguish claim from evidence, use actual measured times, recognize three trials are stronger than one, and avoid claiming permanent improvement from a small sample.</p></details>
     </div>
-    <div class="card" style="margin-top:9px">
-      <div class="label">Progress backup</div>
-      <p>Export saves completion, writing, mastery, mistakes, generated questions and history.</p>
-      <div class="btnrow"><button class="btn" id="exportProgress" type="button">Export progress</button><label class="btn" style="display:inline-flex;align-items:center">Import progress<input id="importProgress" type="file" accept="application/json" style="display:none"></label><button class="btn" id="resetProgress" type="button">Reset all</button></div>
-      <div class="feedback" id="backupFeedback"></div>
-    </div>
+    <div class="card" style="margin-top:9px"><div class="label">Backup</div><div class="btnrow"><button class="btn" id="exportProgress" type="button">Export progress</button><label class="btn" style="display:inline-flex;align-items:center">Import progress<input id="importProgress" type="file" accept="application/json" style="display:none"></label><button class="btn" id="resetProgress" type="button">Reset all</button></div><div class="feedback" id="backupFeedback"></div></div>
   </div>
 </section>
 
-<div class="footer">Core lessons are self-contained and work offline after the first successful hosted visit. The service worker uses network-first navigation so future GitHub updates replace old cached versions more reliably.</div>
+<div class="footer">Core lessons work offline after the first hosted visit. Progress is stored locally on the device and can be exported from Parent.</div>
 </main>
 
 <script>
 (function(){
-const KEY='bethkeStudyLabV4';
-const MODULES=[
-{
- name:'Module 1 • Inventors & Problem Solving',
- mondayTitle:"Monday • The Workshop Window",
- passage:[
- "In 1908, twelve-year-old Clara spent most afternoons at the back of her uncle's repair shop. She was not allowed to touch the expensive tools, but she watched carefully through the workshop window. Every evening, delivery workers struggled to lift wooden crates onto a high cart. Clara noticed that the strongest worker always stopped to rub his shoulder.",
- "One rainy afternoon, Clara found a broken broom handle, a small wheel and a length of rope. She wondered whether a simple lifting device could make the crates easier to move. Her first model slipped apart. The second lifted a brick but could not hold it. Instead of hiding the failures, Clara wrote down what happened each time. On her fourth attempt, the rope stayed in place and the wheel turned smoothly.",
- "Her uncle finally allowed her to demonstrate the device. It did not lift an entire crate, but it lifted one side high enough for a worker to slide the crate onto the cart. Clara smiled, not because the device was perfect, but because the problem had become smaller. She opened her notebook and wrote one more question: “What should I change next?”"
- ],
- questions:[
-  ["What problem did Clara notice?","Workers struggled to lift crates onto a high cart; one worker showed strain by rubbing his shoulder."],
-  ["Why do the failed models matter?","They show testing, learning, persistence, and revision rather than instant success."],
-  ["What does Clara's final question reveal?","Curiosity, persistence, and a willingness to keep improving."]
- ],
- theme:'Observation and revision can improve an idea.',
- math:'decimal'
-},
-{
- name:'Module 2 • Exploration & Maps',
- mondayTitle:"Monday • The Missing Trail Marker",
- passage:[
- "Maya volunteered with her aunt at a small nature preserve. One Saturday, visitors repeatedly stopped at the same fork in the trail. The wooden sign pointed left, but the paper map seemed to point right. Maya watched three families hesitate, compare their maps, and finally ask a ranger for help.",
- "Instead of assuming the visitors had read the map incorrectly, Maya walked the trail herself. She counted the turns, sketched landmarks, and noticed that a storm had twisted the wooden sign slightly on its post. From one direction, the arrow seemed to point toward the wrong path.",
- "Maya showed her notes to the ranger and suggested rotating the sign and adding a small landmark symbol to the map. The ranger made the changes. Later that afternoon, Maya watched several visitors reach the fork and continue without stopping. She wrote in her notebook: “A good map does not just contain information. It helps someone make the right decision.”"
- ],
- questions:[
-  ["What repeated problem did Maya observe?","Visitors hesitated at the same trail fork because the sign and map seemed to disagree."],
-  ["What evidence helped Maya identify the cause?","She walked the trail, counted turns, sketched landmarks, and noticed the storm-twisted sign."],
-  ["What larger idea does Maya learn?","Useful information should help people make correct decisions, not merely exist."]
- ],
- theme:'Careful observation can reveal why people are confused.',
- math:'fraction'
-},
-{
- name:'Module 3 • Ecosystems & Sports Science',
- mondayTitle:"Monday • The Empty Feeder",
- passage:[
- "For two weeks, Noah filled the bird feeder behind his classroom every morning. At first, sparrows and cardinals arrived before the first bell. Then the visits suddenly decreased. Noah wondered whether the birds had moved somewhere else.",
- "He began recording what he could observe: temperature, rainfall, how much seed remained, and whether squirrels had visited. After three days, he noticed that the feeder was often nearly empty by lunchtime even though few birds had been seen. On the fourth morning, he watched from inside and saw two squirrels climb the pole and scatter seed onto the ground.",
- "Noah moved the feeder farther from the fence and added a simple barrier around the pole. Bird visits increased during the next several days. Noah did not claim that squirrels were the only reason for the change. Instead, he wrote that the observations supported one likely explanation and that more days of data would make the conclusion stronger."
- ],
- questions:[
-  ["What was Noah's original question?","Why bird visits had suddenly decreased."],
-  ["Which observation changed his thinking?","He saw squirrels climbing the pole and scattering seed."],
-  ["Why is his final conclusion scientifically careful?","He says the evidence supports a likely explanation but does not claim absolute certainty from limited data."]
- ],
- theme:'Strong conclusions should match the amount of evidence available.',
- math:'measurement'
-},
-{
- name:'Module 4 • Communities & Design',
- mondayTitle:"Monday • The Long Lunch Line",
- passage:[
- "At her community center, Elena noticed that the lunch line became crowded even when only a small number of people were waiting. Trays, napkins, drinks, and utensils were placed on different tables, so people often crossed paths to collect what they needed.",
- "Elena drew a simple diagram of how people moved through the room. She marked the places where people stopped, turned around, or bumped into one another. Then she rearranged paper cutouts of the tables on her diagram before suggesting any real changes.",
- "Her idea was simple: place the items in the order people usually needed them and create one clear direction through the room. After the staff tried the new arrangement, the line moved more steadily. Elena realized that solving a problem sometimes means redesigning the path rather than asking people to move faster."
- ],
- questions:[
-  ["What caused the lunch line to feel crowded?","People had to cross paths because supplies were spread across different tables."],
-  ["How did Elena test ideas before moving real furniture?","She mapped movement and rearranged paper cutouts of the tables."],
-  ["What lesson does Elena learn?","Changing a system or path can solve a problem better than simply asking people to work faster."]
- ],
- theme:'Good design can improve how a system works.',
- math:'mixed'
-}
-];
-
-let state={
- version:4,load:'normal',day:0,module:0,completed:[false,false,false,false,false],
- saved:{},focus:false,focusStep:{0:0,1:0,2:0,3:0,4:0},skills:{
-  decimal:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0},
-  fraction:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0},
-  measurement:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0},
-  mixed:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0},
-  inference:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0},
-  evidence:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0}
- },mistakes:[],history:[],generated:{},moveTrials:[]
-};
+const KEY='bethkeStudyLabV5';
+let state={load:'normal',day:0,completed:[false,false,false,false,false],saved:{},focus:false,focusStep:{0:0,1:0,2:0,3:0,4:0},skills:{decimal:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0},multistep:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0}},mistakes:[],history:[],generated:{},moveTrials:[]};
 function safeGet(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function safeSet(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
 function safeRemove(){try{localStorage.removeItem(KEY)}catch(e){}}
 try{const raw=safeGet();if(raw){const old=JSON.parse(raw);state={...state,...old,skills:{...state.skills,...(old.skills||{})},focusStep:{...state.focusStep,...(old.focusStep||{})}}}}catch(e){}
 if(!safeGet()){const d=new Date().getDay();if(d>=1&&d<=5)state.day=d-1}
-
 const today=()=>new Date().toISOString().slice(0,10);
 function plusDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
@@ -353,221 +367,80 @@ function closeEnough(a,b){return Math.abs(a-b)<0.0001}
 function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
 function money(n){return Number(n.toFixed(2))}
 
-function showView(id){
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
- document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
- if(id==='parent'&&document.getElementById('parentContent').classList.contains('show'))renderDashboard();
-}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='parent'&&document.getElementById('parentContent').classList.contains('show'))renderDashboard()}
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 
-const schedules={
- light:'Light: 10 min reset → 15 min homework → full app lesson if attention is good → pack. Stop by 60 minutes.',
- normal:'Normal: 10 min reset → 20 min homework → movement break → one app lesson → pack. Stop by 60 minutes.',
- heavy:'Heavy: school homework is the main curriculum. Do only Spiral Review OR the Exit Ticket, then stop.'
-};
+const schedules={light:'Light: 10 min reset → 15 min homework → full lesson if attention is good → pack.',normal:'Normal: 10 min reset → 20 min homework → 5 min movement → one lesson block sequence → pack.',heavy:'Heavy: school homework is primary. Do only Bell/Spiral Review OR Exit Ticket, then stop.'};
 function renderLoad(){document.getElementById('scheduleText').textContent=schedules[state.load]||schedules.normal;document.querySelectorAll('[data-load]').forEach(b=>b.classList.toggle('active',b.dataset.load===state.load))}
 document.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>{state.load=b.dataset.load;safeSet();renderLoad()}));
 
-function showDay(n){
- state.day=Math.max(0,Math.min(4,Number(n)||0));safeSet();
- document.querySelectorAll('.day').forEach((d,i)=>d.classList.toggle('active',i===state.day));
- document.querySelectorAll('[data-day]').forEach(b=>b.classList.toggle('active',Number(b.dataset.day)===state.day));
- applyFocus();
-}
+function showDay(n){state.day=Math.max(0,Math.min(4,Number(n)||0));safeSet();document.querySelectorAll('.day').forEach((d,i)=>d.classList.toggle('active',i===state.day));document.querySelectorAll('[data-day]').forEach(b=>b.classList.toggle('active',Number(b.dataset.day)===state.day));applyFocus()}
 document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>showDay(b.dataset.day)));
 
-document.querySelectorAll('[data-save]').forEach(el=>{
- const k=el.dataset.save;if(state.saved[k]!==undefined)el.value=state.saved[k];
- el.addEventListener('input',()=>{state.saved[k]=el.value;safeSet()});
-});
+document.querySelectorAll('[data-save]').forEach(el=>{const k=el.dataset.save;if(state.saved[k]!==undefined)el.value=state.saved[k];el.addEventListener('input',()=>{state.saved[k]=el.value;safeSet()})});
 
-function updateProgress(){
- const c=state.completed.filter(Boolean).length;
- document.getElementById('weekProgressText').textContent=c+' / 5';
- document.getElementById('weekProgressBar').style.width=(c/5*100)+'%';
- document.querySelectorAll('[data-complete]').forEach(cb=>cb.checked=!!state.completed[Number(cb.dataset.complete)]);
-}
+function updateProgress(){const c=state.completed.filter(Boolean).length;document.getElementById('weekProgressText').textContent=c+' / 5';document.getElementById('weekProgressBar').style.width=(c/5*100)+'%';document.querySelectorAll('[data-complete]').forEach(cb=>cb.checked=!!state.completed[Number(cb.dataset.complete)])}
 document.querySelectorAll('[data-complete]').forEach(cb=>cb.addEventListener('change',()=>{state.completed[Number(cb.dataset.complete)]=cb.checked;safeSet();updateProgress()}));
 
-function skillAccuracy(key,exitOnly=false){
- const s=state.skills[key]||{};
- const a=exitOnly?(s.exitAttempts||0):(s.attempts||0),c=exitOnly?(s.exitCorrect||0):(s.correct||0);
- return a?c/a:null;
-}
-function difficulty(skill){
- const a=skillAccuracy(skill,false),s=state.skills[skill]||{};
- if((s.attempts||0)<5||a===null)return 1;
- if(a>=.85)return 3;if(a>=.65)return 2;return 1;
-}
+function setChoiceHandlers(){document.querySelectorAll('.choice-row').forEach(row=>{if(row.dataset.bound)return;row.dataset.bound='1';row.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;const correct=Number(row.dataset.correct),chosen=Number(b.dataset.choice),key=row.dataset.key,fb=document.querySelector('[data-feedback="'+key+'"]');row.querySelectorAll('.choice').forEach(x=>x.classList.remove('good','bad'));if(chosen===correct){b.classList.add('good');fb.className='feedback good';fb.textContent='Correct.'}else{b.classList.add('bad');fb.className='feedback retry';fb.textContent='Not quite. Try another choice.'}})})}
 
-function makeProblem(skill,level,context,index){
- if(skill==='fraction'){
-  const den=[4,5,8,10][rand(0,3)],a=rand(1,den-1);let b=rand(1,den-1);if(b===a)b=(b%(den-1))+1;
-  if(index%3===0){
-   const answer=a/den>b/den?a+'/'+den:b+'/'+den;
-   return {skill,prompt:'Which fraction is greater: '+a+'/'+den+' or '+b+'/'+den+'?',answer,hint:'Because the denominators match, compare the numerators.',type:'text'};
-  }
-  const sum=a+b;
-  if(sum<den)return {skill,prompt:'A trail is '+a+'/'+den+' mile, then another '+b+'/'+den+' mile. How far altogether? Enter a decimal.',answer:Number((sum/den).toFixed(3)),hint:'Add the numerators because the denominators match, then convert the fraction to a decimal if needed.',type:'number'};
-  return {skill,prompt:'Which decimal equals '+a+'/'+den+'?',answer:Number((a/den).toFixed(3)),hint:'Divide the numerator by the denominator.',type:'number'};
+function accuracy(skill){const s=state.skills[skill]||{};return s.attempts? s.correct/s.attempts:null}
+function difficulty(skill){const a=accuracy(skill),s=state.skills[skill]||{};if((s.attempts||0)<6||a===null)return 1;if(a>=.85)return 3;if(a>=.65)return 2;return 1}
+function genProblem(skill,level,context,index){
+ if(skill==='multistep'){
+   if(index%2===0){const threes=rand(2,7),twos=rand(3,9),ones=rand(0,5);return {skill,prompt:'A player makes '+threes+' three-pointers, '+twos+' two-pointers, and '+ones+' free throws. How many points altogether?',answer:threes*3+twos*2+ones,hint:'Multiply each type of shot by its point value, then add.',type:'number'}}
+   const start=rand(45,90),q1=rand(12,25),q2=rand(10,24);return {skill,prompt:'A team has '+start+' points. It scores '+q1+' more in the third quarter and '+q2+' more in the fourth. What is the final score?',answer:start+q1+q2,hint:'Add both later-quarter scores to the starting total.',type:'number'};
  }
- if(skill==='measurement'){
-  if(index%3===0){const l=rand(3,8),w=rand(2,6),h=rand(2,5);return {skill,prompt:'A rectangular box measures '+l+' × '+w+' × '+h+' units. What is its volume?',answer:l*w*h,hint:'Volume = length × width × height.',type:'number'}}
-  const a=money(rand(250,1250)/100),b=money(rand(120,850)/100);
-  return {skill,prompt:'A sports drill covers '+a.toFixed(2)+' m, then '+b.toFixed(2)+' m. Total distance?',answer:money(a+b),hint:'Line up decimal points before adding.',type:'number'};
- }
- if(skill==='mixed'){
-  if(index%2===0){const groups=rand(3,7),each=rand(4,9);return {skill,prompt:'There are '+groups+' groups with '+each+' items in each group. How many items?',answer:groups*each,hint:'Multiply groups × items per group.',type:'number'}}
-  const start=money(rand(2500,6000)/100),spent=money(rand(500,2000)/100);return {skill,prompt:'A project budget is $'+start.toFixed(2)+'. It uses $'+spent.toFixed(2)+'. How much remains?',answer:money(start-spent),hint:'Line up the decimal points and subtract.',type:'number'};
- }
- const a=money(rand(level===1?200:800,level===3?3500:2200)/100),b=money(rand(110,level===3?1800:900)/100);
- if(index%3===0){
-  const whole=rand(2,9),x=Number((whole+rand(1,9)/10).toFixed(1)),y=Number((whole+rand(1,9)/100).toFixed(2)),z=Number((whole+rand(1,9)/1000).toFixed(3));
-  const answer=Math.max(x,y,z);return {skill,prompt:'Which number is greatest: '+[x,y,z].join(', ')+'?',answer,hint:'Compare ones, then tenths, then hundredths.',type:'number'};
- }
+ const a=money(rand(level===1?250:750,level===3?3800:2200)/100),b=money(rand(110,level===3?1800:950)/100);
+ if(index%3===0){const whole=rand(2,9),x=Number((whole+rand(1,9)/10).toFixed(1)),y=Number((whole+rand(1,9)/100).toFixed(2)),z=Number((whole+rand(1,9)/1000).toFixed(3));return {skill,prompt:'Which number is greatest: '+[x,y,z].join(', ')+'?',answer:Math.max(x,y,z),hint:'Compare ones, then tenths, then hundredths.',type:'number'}}
  if(index%2===0)return {skill,prompt:context+' costs $'+a.toFixed(2)+' and another item costs $'+b.toFixed(2)+'. What is the total?',answer:money(a+b),hint:'Align decimal points and add.',type:'number'};
- const start=money(a+b+rand(300,900)/100);return {skill,prompt:'You start with $'+start.toFixed(2)+' and spend $'+a.toFixed(2)+'. How much remains?',answer:money(start-a),hint:'Write both numbers with two decimal places and subtract.',type:'number'};
+ const start=money(a+b+rand(300,1200)/100);return {skill,prompt:'You start with $'+start.toFixed(2)+' and spend $'+a.toFixed(2)+'. How much remains?',answer:money(start-a),hint:'Write both numbers with two decimal places and subtract.',type:'number'};
 }
-function setKey(day,section){return 'm'+state.module+'-'+day+'-'+section+'-'+today()}
-function getProblems(day,section,count,skill,context){
- const k=setKey(day,section);if(!state.generated[k]){const lvl=difficulty(skill);state.generated[k]=Array.from({length:count},(_,i)=>({...makeProblem(skill,lvl,context,i),id:k+'-'+i,level:lvl,section}));safeSet()}
- return state.generated[k];
-}
-function addMistake(q){
- let m=state.mistakes.find(x=>x.id===q.id);
- if(m){m.misses=(m.misses||1)+1;return}
- state.mistakes.push({id:q.id,prompt:q.prompt,answer:q.answer,hint:q.hint,skill:q.skill,type:q.type||'number',nextReview:plusDays(2),stage:0,resolved:false,misses:1});
-}
-function record(q,correct,input,isExit){
- const s=state.skills[q.skill]||(state.skills[q.skill]={attempts:0,correct:0,exitAttempts:0,exitCorrect:0});
- s.attempts++;if(correct)s.correct++;if(isExit){s.exitAttempts++;if(correct)s.exitCorrect++}
- state.history.unshift({date:new Date().toLocaleString(),skill:q.skill,prompt:q.prompt,answer:q.answer,input,correct,isExit});
- state.history=state.history.slice(0,100);safeSet();updateDue();
-}
-function renderProblemSet(id,qs,{hints=true,exit=false}={}){
- const box=document.getElementById(id);
- box.innerHTML=qs.map((q,i)=>'<div class="math-problem" data-qid="'+esc(q.id)+'"><div class="num">'+(exit?'Exit ':'Problem ')+(i+1)+' • '+esc(q.skill)+'</div><p>'+esc(q.prompt)+'</p><input class="answer-input small" placeholder="Answer" inputmode="decimal"><div class="btnrow"><button class="small-btn primary checkmath" type="button">Check</button></div><div class="feedback"></div></div>').join('');
- box.querySelectorAll('.math-problem').forEach(card=>{
-  let tries=0;card.querySelector('.checkmath').addEventListener('click',()=>{
-   const q=qs.find(x=>x.id===card.dataset.qid),input=card.querySelector('input'),fb=card.querySelector('.feedback');
-   const raw=input.value.trim();if(!raw){fb.className='feedback retry';fb.textContent='Enter an answer first.';return}
-   let correct=false,student=raw;
-   if(q.type==='text'){correct=raw.replace(/\s/g,'')===String(q.answer).replace(/\s/g,'')}
-   else{const v=num(raw);correct=v!==null&&closeEnough(v,Number(q.answer));student=v}
-   tries++;
-   if(correct){fb.className='feedback good';fb.textContent=exit?'Correct. Exit-ticket score recorded.':'Correct. Explain the method to yourself before moving on.';record(q,true,student,exit)}
-   else{addMistake(q);record(q,false,student,exit);fb.className='feedback retry';fb.textContent=(!exit&&hints&&tries>=2)?'Try again. Hint: '+q.hint:'Not yet. Try again.'}
-  })
- })
+function key(day,section){return day+'-'+section+'-'+today()}
+function getProblems(day,section,count,skill,context){const k=key(day,section);if(!state.generated[k]){const lvl=difficulty(skill);state.generated[k]=Array.from({length:count},(_,i)=>({...genProblem(skill,lvl,context,i),id:k+'-'+i,level:lvl,section}));safeSet()}return state.generated[k]}
+function addMistake(q){let m=state.mistakes.find(x=>x.id===q.id);if(m){m.misses=(m.misses||1)+1;return}state.mistakes.push({id:q.id,prompt:q.prompt,answer:q.answer,hint:q.hint,skill:q.skill,nextReview:plusDays(2),stage:0,resolved:false,misses:1})}
+function record(q,correct,input,isExit){const s=state.skills[q.skill]||(state.skills[q.skill]={attempts:0,correct:0,exitAttempts:0,exitCorrect:0});s.attempts++;if(correct)s.correct++;if(isExit){s.exitAttempts++;if(correct)s.exitCorrect++}state.history.unshift({date:new Date().toLocaleString(),skill:q.skill,prompt:q.prompt,answer:q.answer,input,correct,isExit});state.history=state.history.slice(0,120);safeSet();updateDue()}
+function renderSet(id,qs,{hints=true,exit=false}={}){const box=document.getElementById(id);box.innerHTML=qs.map((q,i)=>'<div class="math-problem" data-qid="'+esc(q.id)+'"><div class="num">'+(exit?'Exit ':'Problem ')+(i+1)+' • '+esc(q.skill)+'</div><p>'+esc(q.prompt)+'</p><input class="answer-input small" placeholder="Answer" inputmode="decimal"><div class="btnrow"><button class="small-btn primary checkmath" type="button">Check</button></div><div class="feedback"></div></div>').join('');box.querySelectorAll('.math-problem').forEach(card=>{let tries=0;card.querySelector('.checkmath').addEventListener('click',()=>{const q=qs.find(x=>x.id===card.dataset.qid),raw=card.querySelector('input').value.trim(),fb=card.querySelector('.feedback');if(!raw){fb.className='feedback retry';fb.textContent='Enter an answer first.';return}const v=num(raw);tries++;if(v!==null&&closeEnough(v,Number(q.answer))){fb.className='feedback good';fb.textContent=exit?'Correct. Exit score recorded.':'Correct. Explain the method before moving on.';record(q,true,v,exit)}else{addMistake(q);record(q,false,v,exit);fb.className='feedback retry';fb.textContent=(!exit&&hints&&tries>=2)?'Try again. Hint: '+q.hint:'Not yet. Try again.'}})})}
+
+function renderStory(hostId,stories){
+ const host=document.getElementById(hostId);
+ host.innerHTML=stories.map((s,i)=>`<div class="question story" data-answer="${s.answer}" data-hint="${esc(s.hint)}"><strong>${i+1}. ${esc(s.prompt)}</strong><div class="plan-box"><div class="label">Plan</div><textarea class="plan" placeholder="What do I know?\nWhat do I need to find?\nWhat operations will I use?\nEstimate:"></textarea></div><input class="answer-input small result" placeholder="Final answer" inputmode="decimal" style="margin-top:7px"><textarea class="explain" placeholder="Explain why your answer makes sense." style="margin-top:7px"></textarea><div class="btnrow"><button class="small-btn primary storycheck" type="button">Check final answer</button></div><div class="feedback"></div></div>`).join('');
+ host.querySelectorAll('.story').forEach(card=>{let tries=0;card.querySelector('.storycheck').addEventListener('click',()=>{const v=num(card.querySelector('.result').value),ans=Number(card.dataset.answer),fb=card.querySelector('.feedback');tries++;if(v!==null&&closeEnough(v,ans)){fb.className='feedback good';fb.textContent='Correct. Now make sure your explanation names the operations you used.'}else{fb.className='feedback retry';fb.textContent=tries>=2?'Not yet. Hint: '+card.dataset.hint:'Not yet. Re-read your plan and estimate.'}})})
 }
 
-function renderMonday(){
- const m=MODULES[state.module];
- document.getElementById('mondayTitle').textContent=m.mondayTitle;
- const host=document.getElementById('mondayBlocks');
- const readingLevel=difficulty('inference');
- const readingSupport=readingLevel===1?'Use this sentence frame when needed: “I think ___ because the text says ___.”':(readingLevel===2?'Support every inference with one exact detail from the text.':'Advanced goal: explain why your evidence is stronger than another possible detail.');
- host.innerHTML=`
- <section class="lesson-block"><div class="block-head"><h3>Spiral Review</h3><span class="block-step">1 of 5</span></div>
-   <div class="question"><strong>Before reading: what does a strong reader do when a question is difficult?</strong>
-   <div class="choice-row" data-key="monSpiral" data-correct="1"><button class="choice" data-choice="0" type="button">Guess quickly.</button><button class="choice" data-choice="1" type="button">Return to the text and locate evidence.</button><button class="choice" data-choice="2" type="button">Skip every difficult question.</button></div><div class="feedback" data-feedback="monSpiral"></div></div>
- </section>
- <section class="lesson-block"><div class="block-head"><h3>Mini Lesson + Reading</h3><span class="block-step">2 of 5</span></div>
-   <p><strong>Inference = evidence from the text + what you already know.</strong> Do not answer only from memory.</p>
-   <div class="passage">${m.passage.map(p=>'<p>'+esc(p)+'</p>').join('')}</div>
- </section>
- <section class="lesson-block"><div class="block-head"><h3>Guided Practice</h3><span class="block-step">3 of 5</span></div>
-   <div class="question"><strong>${esc(m.questions[0][0])}</strong><textarea data-dynamic-save="mon_q1" placeholder="Use one specific detail from the text."></textarea></div>
-   <div class="callout"><strong>Adaptive reading support:</strong> ${esc(readingSupport)}</div>
-   <div class="question"><strong>${esc(m.questions[1][0])}</strong><textarea data-dynamic-save="mon_q2" placeholder="Answer with because."></textarea></div>
- </section>
- <section class="lesson-block"><div class="block-head"><h3>Independent Practice + Writing</h3><span class="block-step">4 of 5</span></div>
-   <div class="question"><strong>${esc(m.questions[2][0])}</strong><textarea data-dynamic-save="mon_q3" placeholder="Answer independently."></textarea></div>
-   <div class="question"><strong>Write 6–8 polished sentences:</strong><p>Describe a problem you notice in school, home, sports, or your community. Explain why it matters, propose one solution, and explain how you would test whether the solution worked.</p><textarea data-dynamic-save="mon_write" style="min-height:145px" placeholder="Begin with a sentence that makes the reader curious."></textarea></div>
- </section>
- <section class="lesson-block exit"><div class="block-head"><h3>Exit Ticket</h3><span class="block-step">5 of 5</span></div>
-   <div class="exit-note">No hints. This checks whether the reading idea can be explained independently.</div>
-   <div class="question"><strong>Which statement best captures today's lesson?</strong><div class="choice-row" data-key="monExitTheme" data-correct="1" data-skill="inference" data-exit="1"><button class="choice" data-choice="0" type="button">The fastest solution is always the best solution.</button><button class="choice" data-choice="1" type="button">${esc(m.theme)}</button><button class="choice" data-choice="2" type="button">Problems disappear when people ignore them.</button></div><div class="feedback" data-feedback="monExitTheme"></div></div>
-   <div class="question"><strong>Explain the lesson using one detail from the text.</strong><textarea data-dynamic-save="mon_exit" placeholder="State the theme and support it with one detail."></textarea></div>
- </section>`;
- bindDynamicSaves();setChoiceHandlers();
- document.getElementById('mondayKey').innerHTML='<ol>'+m.questions.map(q=>'<li><strong>'+esc(q[0])+'</strong><br>'+esc(q[1])+'</li>').join('')+'</ol><p><strong>Theme:</strong> '+esc(m.theme)+'</p>';
-}
-function bindDynamicSaves(){
- document.querySelectorAll('[data-dynamic-save]').forEach(el=>{
-  const k='module'+state.module+'_'+el.dataset.dynamicSave;if(state.saved[k]!==undefined)el.value=state.saved[k];
-  el.addEventListener('input',()=>{state.saved[k]=el.value;safeSet()})
- })
-}
-function setChoiceHandlers(){
- document.querySelectorAll('.choice-row').forEach(row=>{
-  if(row.dataset.bound)return;row.dataset.bound='1';
-  row.addEventListener('click',e=>{
-   const b=e.target.closest('.choice');if(!b)return;
-   const correct=Number(row.dataset.correct),chosen=Number(b.dataset.choice),key=row.dataset.key,fb=document.querySelector('[data-feedback="'+key+'"]');
-   row.querySelectorAll('.choice').forEach(x=>x.classList.remove('good','bad'));
-   const skill=row.dataset.skill,isExit=row.dataset.exit==='1';
-   const prompt=(row.closest('.question')?.querySelector('strong')?.textContent||'Choice question').trim();
-   const correctLabel=row.querySelector('[data-choice="'+correct+'"]')?.textContent||String(correct);
-   if(chosen===correct){b.classList.add('good');fb.className='feedback good';fb.textContent='Correct.';if(skill)record({id:'choice-'+key+'-'+today(),skill,prompt,answer:correctLabel,type:'choice',hint:'Return to the lesson evidence.'},true,b.textContent.trim(),isExit)}
-   else{b.classList.add('bad');fb.className='feedback retry';fb.textContent='Not quite. Try another choice.';if(skill)record({id:'choice-'+key+'-'+today(),skill,prompt,answer:correctLabel,type:'choice',hint:'Return to the lesson evidence.'},false,b.textContent.trim(),isExit)}
-  })
- })
-}
+const tueStories=[
+ {prompt:'You have a 50.00-credit budget. A robe repair costs 12.75, a notebook costs 8.40, and two identical ink bottles cost 4.25 each. How much money remains after all purchases?',answer:20.35,hint:'Find the cost of two ink bottles first, add all spending, then subtract from 50.00.'},
+ {prompt:'Three students split the cost of a 27.60-credit reference book equally. One student also buys a 3.45-credit bookmark. How much does that student spend altogether?',answer:12.65,hint:'Divide 27.60 by 3, then add 3.45.'},
+ {prompt:'A supply cart has 18.50 meters of cord. It uses 6.75 meters for one project and 4.80 meters for another. How many meters remain?',answer:6.95,hint:'Add the two amounts used, then subtract from 18.50.'}
+];
+const thuStories=[
+ {prompt:'A player makes 5 three-pointers, 7 two-pointers, and 4 free throws. How many points does the player score?',answer:33,hint:'Multiply each shot type by its value, then add.'},
+ {prompt:'A team scores 24 points in the first quarter, 19 in the second, 22 in the third, and 27 in the fourth. It loses 8 points because an earlier score was recorded incorrectly. What is the corrected final score?',answer:84,hint:'Add all four quarters, then subtract 8.'},
+ {prompt:'A practice session is 60 minutes. Warm-up takes 8.5 minutes, shooting takes 18.75 minutes, and defense takes 16.25 minutes. How many minutes remain for scrimmage?',answer:16.5,hint:'Add the first three activities, then subtract from 60.'}
+];
 
-function mathLesson(day,prefix){
- const m=MODULES[state.module],skill=m.math,context=state.module===0?'A school supply':state.module===1?'A trail-map item':state.module===2?'A sports-science item':'A community project item';
- const spiral=getProblems(day,'spiral',3,skill,context),guided=getProblems(day,'guided',4,skill,context),ind=getProblems(day,'independent',4,skill,context),exit=getProblems(day,'exit',3,skill,context),appq=getProblems(day,'application',1,skill,context);
- renderProblemSet(prefix+'Spiral',spiral,{hints:true});renderProblemSet(prefix+'Guided',guided,{hints:true});renderProblemSet(prefix+'Independent',ind,{hints:false});renderProblemSet(prefix+'Exit',exit,{hints:false,exit:true});
- document.getElementById(prefix+'Application').innerHTML='<div class="question"><strong>Application problem</strong><p>'+esc(appq[0].prompt)+'</p><input class="answer-input small" id="'+prefix+'AppInput" placeholder="Answer" inputmode="decimal"><div class="btnrow"><button class="small-btn primary" id="'+prefix+'AppCheck" type="button">Check</button></div><div class="feedback" id="'+prefix+'AppFeedback"></div></div>';
- document.getElementById(prefix+'AppCheck').addEventListener('click',()=>{
-  const q=appq[0],raw=document.getElementById(prefix+'AppInput').value.trim(),fb=document.getElementById(prefix+'AppFeedback');if(!raw){fb.className='feedback retry';fb.textContent='Enter an answer first.';return}
-  const v=q.type==='text'?raw:num(raw),ok=q.type==='text'?raw.replace(/\s/g,'')===String(q.answer).replace(/\s/g,''):(v!==null&&closeEnough(v,Number(q.answer)));
-  if(ok){fb.className='feedback good';fb.textContent='Correct. Application complete.';record(q,true,v,false)}else{addMistake(q);record(q,false,v,false);fb.className='feedback retry';fb.textContent='Not yet. Try again.'}
- });
- const lvl=difficulty(skill);
- const lessons={
-  decimal:'<p><strong>Today: decimals.</strong> Align decimal points. Compare place values from left to right. Addition/subtraction only works reliably when ones, tenths, and hundredths are lined up.</p>',
-  fraction:'<p><strong>Today: fractions.</strong> When denominators match, compare or add numerators. A fraction can be converted to a decimal by dividing numerator ÷ denominator.</p>',
-  measurement:'<p><strong>Today: measurement.</strong> Label units. For rectangular-prism volume, use length × width × height. For decimal measurements, align decimal places.</p>',
-  mixed:'<p><strong>Today: mixed problem solving.</strong> First decide what operation the story is asking for. Then estimate before calculating so an unreasonable answer is easier to catch.</p>'
- };
- document.getElementById(prefix+'Mini').innerHTML=lessons[skill]+'<div class="callout"><strong>Adaptive level '+lvl+':</strong> Difficulty is based on prior accuracy in this skill.</div>';
+function renderMath(){
+ renderSet('tueSpiral',getProblems('tue','spiral',4,'decimal','A Hogwarts supply'));
+ renderSet('tueGuided',getProblems('tue','guided',6,'decimal','A Hogwarts supply'),{hints:true});
+ renderSet('tueIndependent',getProblems('tue','ind',6,'decimal','A Hogwarts supply'),{hints:false});
+ renderSet('tueExit',getProblems('tue','exit',4,'decimal','A Hogwarts supply'),{hints:false,exit:true});
+ renderStory('tueStories',tueStories);
+ renderSet('thuSpiral',getProblems('thu','spiral',4,'multistep','A basketball item'));
+ renderSet('thuGuided',getProblems('thu','guided',6,'multistep','A basketball item'),{hints:true});
+ renderSet('thuIndependent',getProblems('thu','ind',6,'multistep','A basketball item'),{hints:false});
+ renderSet('thuExit',getProblems('thu','exit',4,'multistep','A basketball item'),{hints:false,exit:true});
+ renderStory('thuStories',thuStories);
+ renderSet('weeklyExit',getProblems('fri','weekly',3,'decimal','A weekly review item'),{hints:false,exit:true});
 }
 
 function dueMistakes(){const t=today();return state.mistakes.filter(m=>!m.resolved&&m.nextReview<=t)}
 function updateDue(){document.getElementById('dueCount').textContent=dueMistakes().length;renderFridayReview()}
-function renderFridayReview(){
- const host=document.getElementById('fridayReview'),due=dueMistakes();
- if(!due.length){host.innerHTML='<div class="callout"><strong>No mistakes due today.</strong> Redo one difficult problem from Tuesday or Thursday, then explain the method aloud.</div>';return}
- const m=due[0];host.innerHTML='<div class="math-problem"><div class="num">Spaced review • '+esc(m.skill)+'</div><p>'+esc(m.prompt)+'</p><input class="answer-input small" id="reviewInput" placeholder="Answer"><div class="btnrow"><button class="small-btn primary" id="reviewCheck" type="button">Check</button></div><div class="feedback" id="reviewFeedback"></div></div>';
- document.getElementById('reviewCheck').addEventListener('click',()=>{
-  const raw=document.getElementById('reviewInput').value.trim(),fb=document.getElementById('reviewFeedback');if(!raw){fb.className='feedback retry';fb.textContent='Enter an answer.';return}
-  const v=m.type==='text'?raw:num(raw);const ok=m.type==='text'?raw.replace(/\s/g,'')===String(m.answer).replace(/\s/g,''):(v!==null&&closeEnough(v,Number(m.answer)));if(ok){m.stage=(m.stage||0)+1;if(m.stage>=3)m.resolved=true;else m.nextReview=plusDays(m.stage===1?4:7);safeSet();fb.className='feedback good';fb.textContent=m.resolved?'Correct. This mistake is retired.':'Correct. It will return later for another memory check.';updateDue();renderDashboard()}else{m.nextReview=today();m.misses=(m.misses||1)+1;safeSet();fb.className='feedback retry';fb.textContent='Not yet. Hint: '+m.hint}
- })
-}
-function renderWeeklyExit(){
- const skill=MODULES[state.module].math,qs=getProblems(4,'weeklyexit',2,skill,'A weekly review item');
- document.getElementById('weeklyExit').innerHTML='<p style="font-size:12px;color:var(--muted)">Two no-hint problems from this week.</p><div class="math-grid" id="weeklyExitGrid"></div>';
- renderProblemSet('weeklyExitGrid',qs,{hints:false,exit:true});
-}
+function renderFridayReview(){const host=document.getElementById('fridayReview'),due=dueMistakes();if(!due.length){host.innerHTML='<div class="callout"><strong>No mistakes due.</strong> Redo one difficult Tuesday or Thursday problem and explain the method aloud.</div>';return}const m=due[0];host.innerHTML='<div class="math-problem"><div class="num">Spaced review • '+esc(m.skill)+'</div><p>'+esc(m.prompt)+'</p><input class="answer-input small" id="reviewInput" placeholder="Answer"><div class="btnrow"><button class="small-btn primary" id="reviewCheck" type="button">Check</button></div><div class="feedback" id="reviewFeedback"></div></div>';document.getElementById('reviewCheck').addEventListener('click',()=>{const raw=document.getElementById('reviewInput').value.trim(),fb=document.getElementById('reviewFeedback'),v=num(raw);if(v!==null&&closeEnough(v,Number(m.answer))){m.stage=(m.stage||0)+1;if(m.stage>=3)m.resolved=true;else m.nextReview=plusDays(m.stage===1?4:7);safeSet();fb.className='feedback good';fb.textContent=m.resolved?'Correct. Mistake retired.':'Correct. It will return later for another memory check.';updateDue();renderDashboard()}else{m.nextReview=today();safeSet();fb.className='feedback retry';fb.textContent='Not yet. Hint: '+m.hint}})}
 
-function applyFocus(){
- document.body.classList.toggle('focus',!!state.focus);
- document.getElementById('focusToggle').textContent=state.focus?'On':'Off';document.getElementById('focusToggle').classList.toggle('active',!!state.focus);document.getElementById('focusBanner').classList.toggle('show',!!state.focus);
- const day=document.getElementById('day'+state.day),items=[...day.querySelectorAll('.lesson-block')],max=Math.max(0,items.length-1);state.focusStep[state.day]=Math.min(Number(state.focusStep[state.day]||0),max);
- items.forEach((x,i)=>x.classList.toggle('focus-current',!state.focus||i===Number(state.focusStep[state.day])));
- document.getElementById('focusTitle').textContent='Focus block '+(Number(state.focusStep[state.day])+1)+' of '+items.length;
- document.getElementById('focusDesc').textContent=state.focus?'Only this classroom block is visible.':'';
- document.getElementById('focusBack').disabled=Number(state.focusStep[state.day])<=0;document.getElementById('focusNext').textContent=Number(state.focusStep[state.day])>=max?'Finish focus':'Next block';safeSet();
-}
-document.getElementById('focusToggle').addEventListener('click',()=>{state.focus=!state.focus;applyFocus()});
-document.getElementById('focusExit').addEventListener('click',()=>{state.focus=false;applyFocus()});
-document.getElementById('focusBack').addEventListener('click',()=>{state.focusStep[state.day]=Math.max(0,Number(state.focusStep[state.day]||0)-1);applyFocus()});
-document.getElementById('focusNext').addEventListener('click',()=>{const items=document.getElementById('day'+state.day).querySelectorAll('.lesson-block'),max=Math.max(0,items.length-1);if(Number(state.focusStep[state.day])>=max)state.focus=false;else state.focusStep[state.day]=Number(state.focusStep[state.day]||0)+1;applyFocus()});
-document.getElementById('goReview').addEventListener('click',()=>{showDay(4);document.getElementById('day4').scrollIntoView({behavior:'smooth'})});
+function applyFocus(){document.body.classList.toggle('focus',!!state.focus);document.getElementById('focusToggle').textContent=state.focus?'On':'Off';document.getElementById('focusToggle').classList.toggle('active',!!state.focus);document.getElementById('focusBanner').classList.toggle('show',!!state.focus);const day=document.getElementById('day'+state.day),items=[...day.querySelectorAll('.lesson-block')],max=Math.max(0,items.length-1);state.focusStep[state.day]=Math.min(Number(state.focusStep[state.day]||0),max);items.forEach((x,i)=>x.classList.toggle('focus-current',!state.focus||i===Number(state.focusStep[state.day])));document.getElementById('focusTitle').textContent='Focus block '+(Number(state.focusStep[state.day])+1)+' of '+items.length;document.getElementById('focusDesc').textContent=state.focus?'Only this classroom block is visible.':'';document.getElementById('focusBack').disabled=Number(state.focusStep[state.day])<=0;document.getElementById('focusNext').textContent=Number(state.focusStep[state.day])>=max?'Finish focus':'Next block';safeSet()}
+document.getElementById('focusToggle').addEventListener('click',()=>{state.focus=!state.focus;applyFocus()});document.getElementById('focusExit').addEventListener('click',()=>{state.focus=false;applyFocus()});document.getElementById('focusBack').addEventListener('click',()=>{state.focusStep[state.day]=Math.max(0,Number(state.focusStep[state.day]||0)-1);applyFocus()});document.getElementById('focusNext').addEventListener('click',()=>{const items=document.getElementById('day'+state.day).querySelectorAll('.lesson-block'),max=Math.max(0,items.length-1);if(Number(state.focusStep[state.day])>=max)state.focus=false;else state.focusStep[state.day]=Number(state.focusStep[state.day]||0)+1;applyFocus()});document.getElementById('goReview').addEventListener('click',()=>{showDay(4);document.getElementById('day4').scrollIntoView({behavior:'smooth'})});
 
-// Movement timer
+// movement
 let moveInterval=null,moveStartTime=null,remain=300;
 function drawMove(){document.getElementById('moveTimer').textContent=Math.floor(remain/60)+':'+String(remain%60).padStart(2,'0')}
 function stopMove(){if(moveInterval){clearInterval(moveInterval);moveInterval=null}}
@@ -576,31 +449,15 @@ document.getElementById('moveStart').addEventListener('click',()=>{if(state.move
 document.getElementById('moveDone').addEventListener('click',()=>{const fb=document.getElementById('moveFeedback');if(!moveInterval||!moveStartTime){fb.className='feedback retry';fb.textContent='Start a trial first.';return}const e=Math.max(1,Math.min(300,Math.round((Date.now()-moveStartTime)/1000)));stopMove();moveStartTime=null;remain=300;drawMove();state.moveTrials.push(e);safeSet();renderTrials();fb.className='feedback good';fb.textContent='Recorded '+e+' seconds. That is evidence.'});
 document.getElementById('moveReset').addEventListener('click',()=>{stopMove();moveStartTime=null;remain=300;drawMove();document.getElementById('moveFeedback').textContent='Timer reset.'});
 
-// Parent
-function parentSecret(){return String.fromCharCode(49,57,54,51)}
-document.getElementById('unlockParent').addEventListener('click',()=>{const p=document.getElementById('parentPassword').value,fb=document.getElementById('parentFeedback');if(p===parentSecret()){document.getElementById('parentLock').style.display='none';document.getElementById('parentContent').classList.add('show');renderDashboard()}else{fb.className='feedback retry';fb.textContent='Incorrect password.'}});
-const moduleSelect=document.getElementById('moduleSelect');MODULES.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.name;moduleSelect.appendChild(o)});moduleSelect.value=String(state.module);
-moduleSelect.addEventListener('change',()=>{state.module=Number(moduleSelect.value);safeSet();renderAll();showView('parent');document.getElementById('parentLock').style.display='none';document.getElementById('parentContent').classList.add('show');renderDashboard()});
-
-function renderDashboard(){
- const days=state.completed.filter(Boolean).length,totalExit=Object.values(state.skills).reduce((a,s)=>a+(s.exitAttempts||0),0),correctExit=Object.values(state.skills).reduce((a,s)=>a+(s.exitCorrect||0),0);
- document.getElementById('dashDays').textContent=days+'/5';document.getElementById('dashExit').textContent=totalExit?Math.round(correctExit/totalExit*100)+'%':'—';document.getElementById('dashDue').textContent=dueMistakes().length;document.getElementById('dashMove').textContent=state.moveTrials.length?Math.min(...state.moveTrials)+'s':'—';
- const rows=Object.entries(state.skills).filter(([k,s])=>(s.attempts||0)>0).map(([k,s])=>[k,Math.round((s.correct||0)/(s.attempts||1)*100)]);
- document.getElementById('skillBars').innerHTML=rows.map(([k,p])=>'<div class="skill-row"><div class="skill-top"><span>'+esc(k)+'</span><span>'+p+'%</span></div><div class="skill-track"><div class="skill-bar" style="width:'+p+'%"></div></div></div>').join('')||'<p style="font-size:12px;color:var(--muted)">No scored academic data yet.</p>';
- rows.sort((a,b)=>a[1]-b[1]);document.getElementById('parentRecommendation').textContent=rows.length?'Highest-value review: '+rows[0][0]+' ('+rows[0][1]+'% current accuracy). Review this before adding more new work.':'Complete Tuesday or Thursday to generate a mastery recommendation.';
- document.getElementById('mathHistory').innerHTML=state.history.slice(0,16).map(h=>'<p><strong>'+(h.correct?'✓':'✗')+' '+esc(h.skill)+(h.isExit?' • exit':'')+'</strong><br>'+esc(h.prompt)+'<br>Student: '+esc(h.input)+' | Answer: '+esc(h.answer)+'</p>').join('')||'<p>No scored math history yet.</p>';
-}
-document.getElementById('exportProgress').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='study-lab-v4-progress-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);document.getElementById('backupFeedback').className='feedback good';document.getElementById('backupFeedback').textContent='Backup created.'});
+// parent
+function secret(){return String.fromCharCode(49,57,54,51)}
+document.getElementById('unlockParent').addEventListener('click',()=>{const fb=document.getElementById('parentFeedback');if(document.getElementById('parentPassword').value===secret()){document.getElementById('parentLock').style.display='none';document.getElementById('parentContent').classList.add('show');renderDashboard()}else{fb.className='feedback retry';fb.textContent='Incorrect password.'}});
+function renderDashboard(){const days=state.completed.filter(Boolean).length,totalExit=Object.values(state.skills).reduce((a,s)=>a+(s.exitAttempts||0),0),correctExit=Object.values(state.skills).reduce((a,s)=>a+(s.exitCorrect||0),0);document.getElementById('dashDays').textContent=days+'/5';document.getElementById('dashExit').textContent=totalExit?Math.round(correctExit/totalExit*100)+'%':'—';document.getElementById('dashDue').textContent=dueMistakes().length;document.getElementById('dashMove').textContent=state.moveTrials.length?Math.min(...state.moveTrials)+'s':'—';const rows=Object.entries(state.skills).filter(([k,s])=>(s.attempts||0)>0).map(([k,s])=>[k,Math.round((s.correct||0)/(s.attempts||1)*100)]);document.getElementById('skillBars').innerHTML=rows.map(([k,p])=>'<div class="skill-row"><div class="skill-top"><span>'+esc(k)+'</span><span>'+p+'%</span></div><div class="skill-track"><div class="skill-bar" style="width:'+p+'%"></div></div></div>').join('')||'<p>No scored data yet.</p>';rows.sort((a,b)=>a[1]-b[1]);document.getElementById('parentRecommendation').textContent=rows.length?'Highest-value review: '+rows[0][0]+' ('+rows[0][1]+'%).':'Complete Tuesday or Thursday to generate a mastery recommendation.';document.getElementById('mathHistory').innerHTML=state.history.slice(0,20).map(h=>'<p><strong>'+(h.correct?'✓':'✗')+' '+esc(h.skill)+(h.isExit?' • exit':'')+'</strong><br>'+esc(h.prompt)+'<br>Student: '+esc(h.input)+' | Answer: '+esc(h.answer)+'</p>').join('')||'<p>No math history yet.</p>'}
+document.getElementById('exportProgress').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='study-lab-v5-progress-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);document.getElementById('backupFeedback').className='feedback good';document.getElementById('backupFeedback').textContent='Backup created.'});
 document.getElementById('importProgress').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.completed))throw new Error();state={...state,...o};safeSet();location.reload()}catch(err){document.getElementById('backupFeedback').className='feedback retry';document.getElementById('backupFeedback').textContent='Invalid Study Lab backup.'}};r.readAsText(f)});
 document.getElementById('resetProgress').addEventListener('click',()=>{if(confirm('Reset all Study Lab progress on this device?')){safeRemove();location.reload()}});
 
-function renderAll(){
- renderMonday();
- document.getElementById('tuesdayTitle').textContent='Tuesday • '+MODULES[state.module].name.replace(/^Module \d • /,'');
- document.getElementById('thursdayTitle').textContent='Thursday • '+MODULES[state.module].name.replace(/^Module \d • /,'');
- mathLesson(1,'tue');mathLesson(3,'thu');renderWeeklyExit();renderFridayReview();setChoiceHandlers();renderTrials();drawMove();updateProgress();renderLoad();updateDue();showDay(state.day);applyFocus();
-}
-renderAll();
+setChoiceHandlers();renderMath();renderFridayReview();renderTrials();drawMove();renderLoad();updateProgress();updateDue();showDay(state.day);applyFocus();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script>
