@@ -3,462 +3,304 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17345f">
+<meta name="theme-color" content="#18375f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Study Lab">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>Bethke Study Lab V5</title>
+<title>Bethke Study Lab V6 — Grade 5 TEKS</title>
 <style>
 :root{
-  --bg:#f4f6f9;--paper:#fff;--soft:#eef2f7;--text:#182235;--muted:#657185;--line:#d8e0ea;
-  --navy:#17345f;--blue:#285fae;--blueSoft:#e9f1fc;--green:#1b7450;--greenSoft:#e8f6ef;
-  --amber:#806000;--amberSoft:#fff4d6;--red:#a13a3a;--redSoft:#fff0f0;--purple:#6652a8;
+  --ink:#172236;--muted:#667389;--paper:#fff;--bg:#f3f5f8;--line:#d7dee8;
+  --navy:#18375f;--blue:#2c63ad;--blue2:#eaf2fc;--green:#1c714e;--green2:#e8f5ee;
+  --amber:#7c5a00;--amber2:#fff4d2;--red:#9d3b3b;--red2:#fff0f0;--purple:#6752a8;--purple2:#f1edff;
 }
-*{box-sizing:border-box}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(40,95,174,.28);outline-offset:2px}
-.app{max-width:1000px;margin:auto;padding:14px 13px 50px}
-.hero{background:linear-gradient(135deg,#112b50,#23528d);color:#fff;border-radius:24px;padding:19px 17px}
-.hero .kicker{font-size:11px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;opacity:.8}
-.hero h1{font-size:25px;line-height:1.05;margin:6px 0 7px}
-.hero p{font-size:13px;line-height:1.45;margin:0;max-width:780px;opacity:.92}
-.hero-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
-.hero-row span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 9px;font-size:11.5px;font-weight:800}
-.nav{position:sticky;top:5px;z-index:10;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:6px;margin:11px 0}
-.nav button{border:0;background:transparent;min-height:44px;border-radius:10px;color:var(--muted);font-weight:900}
-.nav button.active{background:var(--blueSoft);color:var(--blue)}
-.view{display:none}.view.active{display:block}
-.card,.lesson-block{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:14px}
-.card h3,.lesson-block h3{margin:0 0 5px;font-size:17px}
-.card p,.lesson-block p{font-size:13px;line-height:1.5;color:var(--muted);margin:5px 0}
-.label{font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.top-grid{display:grid;gap:9px}
-.progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.progress-head strong{font-size:14px}.progress-head span{font-size:12px;color:var(--blue);font-weight:900}
-.track{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:7px}.bar{height:100%;width:0;background:linear-gradient(90deg,#285fae,#68a1df)}
-.loadrow,.mode-row,.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.loadrow button,.mode-row button,.btn,.small-btn{border:1px solid var(--line);background:var(--soft);color:var(--text);border-radius:10px;min-height:42px;padding:8px 11px;font-weight:850}
-.loadrow button{flex:1;min-width:80px}.loadrow button.active,.mode-row button.active{background:var(--blueSoft);border-color:#91afe0;color:var(--blue)}
-.btn.primary,.small-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
-.schedule{margin-top:8px;background:var(--soft);border-radius:11px;padding:9px 10px;font-size:12px;line-height:1.45;color:var(--muted)}
-.daytabs{display:flex;gap:7px;overflow:auto;padding:3px 0 7px;scrollbar-width:none}
-.daytabs::-webkit-scrollbar{display:none}
-.daytabs button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:12px;min-height:43px;padding:8px 12px;font-weight:900}
-.daytabs button.active{background:var(--navy);border-color:var(--navy);color:white}
-.day{display:none}.day.active{display:block}
-.assignment-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin:6px 0 9px}
-.assignment-head h2{margin:2px 0 0;font-size:22px;line-height:1.08}
-.assignment-head .tag{white-space:nowrap;background:var(--greenSoft);color:var(--green);border-radius:999px;padding:7px 9px;font-size:11px;font-weight:900}
-.lesson-stack{display:grid;gap:9px}
-.block-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:5px}
-.block-step{font-size:11px;font-weight:900;color:var(--blue)}
-.callout{background:var(--amberSoft);border-radius:12px;padding:10px;margin:9px 0;font-size:12.5px;line-height:1.45}.callout strong{color:var(--amber)}
-.passage{background:#fbfcfe;border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:8px}
-.passage p{font-size:14px;line-height:1.68;color:#344156}
-.vocab-grid{display:grid;gap:7px;margin-top:8px}
-.vocab{background:var(--soft);border-radius:11px;padding:9px;font-size:12px;line-height:1.4}
-.vocab strong{color:var(--purple)}
-.question{background:var(--soft);border-radius:12px;padding:10px;margin-top:8px}
-.question strong{display:block;font-size:12.8px;margin-bottom:6px}
-textarea,.answer-input,.answer-select,.password-input{width:100%;border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:10px;padding:10px;font-size:16px}
-textarea{min-height:78px;resize:vertical}.answer-input.small{max-width:180px}
-.feedback{min-height:16px;margin-top:5px;font-size:11.8px;font-weight:850}.feedback.good{color:var(--green)}.feedback.retry{color:var(--red)}
-.choice-row{display:grid;gap:6px}.choice{border:1px solid var(--line);background:var(--paper);color:var(--text);border-radius:10px;padding:8px 10px;text-align:left;min-height:40px;font-weight:750}
-.choice.good{background:var(--greenSoft);border-color:#8dcdb0}.choice.bad{background:var(--redSoft);border-color:#dda1a1}
-.math-grid{display:grid;gap:8px}.math-problem{border:1px solid var(--line);border-radius:13px;padding:10px;background:#fbfcfe}
-.math-problem .num{font-size:10px;font-weight:900;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
-.math-problem p{color:#3a4658;margin:5px 0 8px}
-.plan-box{background:#f8fbff;border:1px solid #c9d9ef;border-radius:12px;padding:10px;margin-top:7px}
-.plan-box textarea{min-height:60px}
-.exit{border:2px solid #bed0ea;background:#f8fbff}
-.exit .block-step{color:#8b4c00}
-.exit-note{font-size:11.5px;color:#7e5f23;background:#fff4d6;border-radius:10px;padding:8px 9px;margin-bottom:8px}
-.complete-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
-.complete-row label{display:flex;gap:8px;align-items:center;font-size:12.5px;font-weight:900}.complete-row input{width:21px;height:21px;accent-color:var(--green)}
-.focus-banner{display:none;background:#eef4fd;border:1px solid #c9d9ef;border-radius:14px;padding:11px;margin-bottom:8px}
-.focus-banner.show{display:block}.focus-banner strong{color:#1c4f8f}.focus-banner p{font-size:12px;color:#61718a;margin:4px 0}
-body.focus .nav,body.focus .daytabs,body.focus .nonfocus{display:none}
-body.focus .lesson-block{display:none!important}
-body.focus .lesson-block.focus-current{display:block!important}
-.spaced{background:linear-gradient(135deg,#f2efff,#fbf9ff);border-color:#d7cff1}
-.review-num{font-size:26px;font-weight:950;color:var(--purple)}
-.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
-.metric{background:var(--soft);border-radius:12px;padding:10px}.metric b{display:block;font-size:21px}.metric span{font-size:10.5px;color:var(--muted);font-weight:800}
-.skill-row{margin-top:8px}.skill-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800}.skill-track{height:7px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:4px}.skill-bar{height:100%;background:var(--green)}
-.parent-lock{max-width:420px;margin:20px auto;text-align:center}.parent-content{display:none}.parent-content.show{display:block}
-.note{background:#fff3e7;border:1px solid #ead3bb;border-radius:12px;padding:9px 10px;font-size:11.5px;color:#6b533c;line-height:1.45}
-.answerkey details{border:1px solid var(--line);border-radius:12px;padding:0 10px;margin-top:7px}.answerkey summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:900}.answerkey p,.answerkey li{font-size:12.3px;line-height:1.5;color:#465266}
-.week-grid{display:grid;gap:8px}.week-item{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px}.daytag{background:var(--blueSoft);color:var(--blue);border-radius:10px;padding:9px 5px;text-align:center;font-size:10.5px;font-weight:950}.week-item p{margin:3px 0;color:var(--muted);font-size:11.8px;line-height:1.4}
-.footer{font-size:10.8px;color:var(--muted);line-height:1.45;margin-top:15px}
-@media(min-width:720px){
-  .app{padding:20px 22px 52px}.top-grid{grid-template-columns:1fr 1fr}.math-grid{grid-template-columns:1fr 1fr}.vocab-grid{grid-template-columns:repeat(3,1fr)}.mini-grid{grid-template-columns:repeat(4,1fr)}.week-grid{grid-template-columns:1fr 1fr}.week-item:last-child{grid-column:1/-1}
-}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid rgba(44,99,173,.25);outline-offset:2px}
+.app{max-width:1080px;margin:auto;padding:14px 12px 60px}.hero{background:linear-gradient(135deg,#102a4b,#244f82);color:white;border-radius:23px;padding:18px 17px}.hero .kicker{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.78}.hero h1{font-size:25px;line-height:1.05;margin:6px 0}.hero p{margin:0;max-width:820px;font-size:13px;line-height:1.5;opacity:.94}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 9px;font-size:11px;font-weight:850}
+.nav{position:sticky;top:5px;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:6px;margin:10px 0}.nav button{border:0;background:transparent;color:var(--muted);border-radius:10px;min-height:43px;font-size:11.5px;font-weight:900}.nav button.active{background:var(--blue2);color:var(--blue)}
+.view{display:none}.view.active{display:block}.card,.block{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:13px}.card h2,.card h3,.block h3{margin:0 0 6px}.card p,.block p{font-size:12.5px;line-height:1.5;color:var(--muted);margin:5px 0}.label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:900}.topgrid{display:grid;gap:8px}.progressHead{display:flex;justify-content:space-between;align-items:center;gap:8px}.progressHead b{font-size:13px}.progressHead span{font-size:11.5px;color:var(--blue);font-weight:900}.track{height:8px;background:#edf1f6;border-radius:99px;overflow:hidden;margin-top:7px}.bar{height:100%;width:0;background:linear-gradient(90deg,#2c63ad,#78a9df)}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.btn,.miniBtn{border:1px solid var(--line);background:#f2f5f9;color:var(--ink);border-radius:10px;min-height:40px;padding:8px 10px;font-weight:850}.btn.primary,.miniBtn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.good{background:var(--green);border-color:var(--green);color:white}.modeBtn.active{background:var(--blue2);border-color:#9bb9df;color:var(--blue)}
+.selector{display:flex;gap:6px;overflow:auto;padding:2px 0 8px;scrollbar-width:none}.selector::-webkit-scrollbar{display:none}.selector button{flex:0 0 auto;border:1px solid var(--line);background:white;color:var(--muted);border-radius:11px;min-height:40px;padding:7px 10px;font-weight:900}.selector button.active{background:var(--navy);border-color:var(--navy);color:white}
+.assignmentHead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin:3px 0 8px}.assignmentHead h2{font-size:22px;line-height:1.08;margin:2px 0}.tag{white-space:nowrap;background:var(--green2);color:var(--green);border-radius:999px;padding:7px 9px;font-size:10.5px;font-weight:900}.stack{display:grid;gap:8px}.blockHead{display:flex;justify-content:space-between;align-items:center;gap:8px}.step{font-size:10.5px;color:var(--blue);font-weight:900}.callout{background:var(--amber2);border-radius:11px;padding:9px 10px;margin:8px 0;font-size:12px;line-height:1.45}.callout strong{color:var(--amber)}.paper{background:#fcfdff;border:1px solid var(--line);border-radius:12px;padding:12px}.paper p{font-size:13.5px;line-height:1.64;color:#344155}.question{background:#f3f6fa;border-radius:11px;padding:9px;margin-top:7px}.question strong{font-size:12.6px;display:block;margin-bottom:6px}.question .meta{font-size:10px;color:var(--muted);font-weight:850;margin-bottom:5px}input.answer,textarea.answer,select.answer,.password{width:100%;border:1px solid var(--line);background:white;border-radius:9px;padding:9px;font-size:16px}textarea.answer{min-height:70px;resize:vertical}.feedback{min-height:16px;margin-top:4px;font-size:11.5px;font-weight:850}.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}.choices{display:grid;gap:5px}.choice{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 9px;text-align:left;min-height:38px;font-weight:760}.choice.ok{background:var(--green2);border-color:#94ceb2}.choice.no{background:var(--red2);border-color:#dea3a3}.work{margin-top:6px}.work textarea{width:100%;min-height:54px;border:1px dashed #b9c4d3;border-radius:9px;padding:8px;background:white;font-size:14px}
+.complete{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:9px;margin-top:9px}.complete label{display:flex;gap:7px;align-items:center;font-size:12px;font-weight:900}.complete input{width:20px;height:20px;accent-color:var(--green)}
+.focusBanner{display:none;background:#eef4fd;border:1px solid #c7d9ef;border-radius:13px;padding:10px;margin-bottom:8px}.focusBanner.show{display:block}.focusBanner strong{color:#1f4f8c}.focusBanner p{font-size:11.5px;color:var(--muted);margin:3px 0}.focus .nav,.focus .selector,.focus .nonfocus{display:none}.focus .block{display:none!important}.focus .block.focusCurrent{display:block!important}
+.weekGrid{display:grid;gap:8px}.weekCard{background:white;border:1px solid var(--line);border-radius:14px;padding:11px}.weekCard.current{border:2px solid #91b2dc}.weekCard .wk{font-size:10px;color:var(--blue);font-weight:950;text-transform:uppercase;letter-spacing:.08em}.weekCard h3{margin:3px 0;font-size:16px}.weekCard p{font-size:11.7px;color:var(--muted);line-height:1.4;margin:4px 0}.teks{font-size:10.7px;font-weight:900;color:var(--purple)}
+.diagGrid{display:grid;gap:8px}.diagnosticResult{background:var(--purple2);border:1px solid #d8cff3;border-radius:13px;padding:11px}.risk{display:grid;grid-template-columns:1fr 85px;gap:8px;align-items:center;margin:8px 0}.risk .track{margin:0}.risk b{font-size:11.5px}.risk span{font-size:11px;text-align:right;font-weight:900}.low{color:var(--red)}.mid{color:var(--amber)}.high{color:var(--green)}
+.parentLock{max-width:430px;margin:18px auto}.parentContent{display:none}.parentContent.show{display:block}.metricGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.metric{background:#f1f4f8;border-radius:11px;padding:9px}.metric b{display:block;font-size:19px}.metric span{font-size:10px;color:var(--muted);font-weight:850}.skillRow{margin-top:7px}.skillTop{display:flex;justify-content:space-between;font-size:11px;font-weight:850}.skillBar{height:7px;background:#edf1f6;border-radius:99px;overflow:hidden;margin-top:4px}.skillBar>div{height:100%;background:var(--green)}details{border:1px solid var(--line);border-radius:11px;padding:0 9px;margin-top:7px}summary{cursor:pointer;min-height:42px;display:flex;align-items:center;font-size:12px;font-weight:900}.smallText{font-size:11.3px;line-height:1.45;color:var(--muted)}.hidden{display:none!important}.timer{font-variant-numeric:tabular-nums;font-size:28px;font-weight:950;color:var(--navy)}.footer{margin-top:14px;font-size:10.5px;color:var(--muted);line-height:1.45}
+@media(min-width:760px){.app{padding:20px 22px 60px}.topgrid{grid-template-columns:repeat(3,1fr)}.weekGrid{grid-template-columns:repeat(2,1fr)}.diagGrid{grid-template-columns:repeat(2,1fr)}.metricGrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-<main class="app" id="app">
+<main class="app">
 <section class="hero">
-  <div class="kicker">Study Lab V5 • Grade 5</div>
-  <h1>Real lessons, not filler.</h1>
-  <p>V5 increases the academic substance: longer reading, vocabulary, inference, grammar, polished writing, multi-step math, planning, estimation, explanations, and no-hint exit tickets.</p>
-  <div class="hero-row"><span>Deep Monday ELAR</span><span>Elaborate math</span><span>Adaptive</span><span>Focus Mode</span><span>Offline-ready</span></div>
+  <div class="kicker">Bethke Study Lab V6 • Grade 5 • Texas TEKS</div>
+  <h1>A 12-week math course inside the study app.</h1>
+  <p>Schoolwork first. One focused hour. Diagnostic gaps drive review. Each week has TEKS targets, explicit teaching, real multi-step problems, retrieval practice, Friday mastery checks, corrections, and a parent-only dashboard.</p>
+  <div class="chips"><span class="chip">12-week TEKS map</span><span class="chip">Prerequisite diagnostic</span><span class="chip">Fresh problem sets</span><span class="chip">Focus Mode</span><span class="chip">Parent key 1963</span><span class="chip">Offline-ready</span></div>
 </section>
-
 <nav class="nav">
-  <button class="active" type="button" data-view="study">Study</button>
-  <button type="button" data-view="week">Week</button>
-  <button type="button" data-view="parent">Parent</button>
+  <button class="active" data-view="today" type="button">Today</button>
+  <button data-view="course" type="button">12 Weeks</button>
+  <button data-view="diagnostic" type="button">Diagnostic</button>
+  <button data-view="sync" type="button">School Sync</button>
+  <button data-view="parent" type="button">Parent</button>
 </nav>
 
-<section id="study" class="view active">
-  <div class="top-grid">
-    <div class="card"><div class="progress-head"><strong>Weekly completion</strong><span id="weekProgressText">0 / 5</span></div><div class="track"><div class="bar" id="weekProgressBar"></div></div></div>
-    <div class="card nonfocus"><div class="label">Homework load</div><div class="loadrow"><button data-load="light" type="button">Light</button><button data-load="normal" type="button">Normal</button><button data-load="heavy" type="button">Heavy</button></div><div class="schedule" id="scheduleText"></div></div>
-    <div class="card nonfocus"><div class="label">ADHD control</div><div class="progress-head"><strong>Focus Mode</strong><div class="mode-row"><button id="focusToggle" type="button">Off</button></div></div><div class="schedule">Shows only one schoolwork block at a time.</div></div>
-    <div class="card spaced nonfocus"><div class="progress-head"><div><div class="label">Spaced review</div><strong>Mistakes due</strong></div><div class="review-num" id="dueCount">0</div></div><button class="btn" id="goReview" type="button" style="margin-top:7px">Review due work</button></div>
+<section id="today" class="view active">
+  <div class="topgrid nonfocus">
+    <div class="card"><div class="progressHead"><b>Current week progress</b><span id="progressText">0 / 5</span></div><div class="track"><div class="bar" id="progressBar"></div></div></div>
+    <div class="card"><div class="label">Homework load</div><div class="row" id="loadBtns"><button class="miniBtn modeBtn" data-load="light">Light</button><button class="miniBtn modeBtn" data-load="normal">Normal</button><button class="miniBtn modeBtn" data-load="heavy">Heavy</button></div><p id="loadText"></p></div>
+    <div class="card"><div class="label">Attention support</div><div class="progressHead"><b>Focus Mode</b><button id="focusToggle" class="miniBtn modeBtn" type="button">Off</button></div><p>Shows one schoolwork block at a time.</p></div>
   </div>
-
-  <div class="focus-banner" id="focusBanner"><strong id="focusTitle">Focus Mode</strong><p id="focusDesc">One classroom block is visible.</p><div class="btnrow"><button class="small-btn" id="focusBack" type="button">Back</button><button class="small-btn primary" id="focusNext" type="button">Next block</button><button class="small-btn" id="focusExit" type="button">Exit Focus</button></div></div>
-
-  <div class="daytabs"><button data-day="0" type="button">Mon</button><button data-day="1" type="button">Tue</button><button data-day="2" type="button">Wed</button><button data-day="3" type="button">Thu</button><button data-day="4" type="button">Fri</button></div>
-
-  <article class="day" id="day0">
-    <div class="assignment-head"><div><div class="label">ELAR • Reading + Language + Writing</div><h2>Monday • The Workshop Window</h2></div><div class="tag">25–30 min extra</div></div>
-    <div class="lesson-stack">
-      <section class="lesson-block">
-        <div class="block-head"><h3>1. Bell Work — Retrieval</h3><span class="block-step">3 questions</span></div>
-        <div class="question"><strong>Which sentence contains an inference rather than a directly stated fact?</strong>
-          <div class="choice-row" data-key="monBell1" data-correct="2">
-            <button class="choice" data-choice="0" type="button">Clara stood near the repair shop window.</button>
-            <button class="choice" data-choice="1" type="button">The worker rubbed his shoulder.</button>
-            <button class="choice" data-choice="2" type="button">The worker was probably uncomfortable from lifting crates.</button>
-          </div><div class="feedback" data-feedback="monBell1"></div>
-        </div>
-        <div class="question"><strong>What is the best definition of <em>evidence</em> in reading?</strong>
-          <div class="choice-row" data-key="monBell2" data-correct="1">
-            <button class="choice" data-choice="0" type="button">Anything I remember about the topic.</button>
-            <button class="choice" data-choice="1" type="button">A detail from the text that supports an answer.</button>
-            <button class="choice" data-choice="2" type="button">The longest sentence in the passage.</button>
-          </div><div class="feedback" data-feedback="monBell2"></div>
-        </div>
-        <div class="question"><strong>Write one sentence using <em>however</em> correctly.</strong><textarea data-save="mon_bell_write" placeholder="Example structure: I wanted to..., however, ..."></textarea></div>
-      </section>
-
-      <section class="lesson-block">
-        <div class="block-head"><h3>2. Mini Lesson — Inference & Theme</h3><span class="block-step">Teach</span></div>
-        <p><strong>Inference = text evidence + what you already know.</strong> A theme is a larger lesson that can apply beyond one character or event.</p>
-        <div class="callout"><strong>Worked example:</strong> If a character keeps revising a failed design, you can infer persistence. The theme might be: improvement often requires repeated effort.</div>
-        <div class="vocab-grid">
-          <div class="vocab"><strong>prototype</strong><br>A first model built to test an idea.</div>
-          <div class="vocab"><strong>revise</strong><br>To change something to improve it.</div>
-          <div class="vocab"><strong>constraint</strong><br>A limit or condition that affects a solution.</div>
-          <div class="vocab"><strong>evidence</strong><br>Information used to support a conclusion.</div>
-          <div class="vocab"><strong>demonstrate</strong><br>To show clearly how something works.</div>
-          <div class="vocab"><strong>persistent</strong><br>Continuing despite difficulty or failure.</div>
-        </div>
-      </section>
-
-      <section class="lesson-block">
-        <div class="block-head"><h3>3. Close Reading — The Workshop Window</h3><span class="block-step">~750 words</span></div>
-        <div class="passage">
-          <p>In 1908, twelve-year-old Clara spent most afternoons at the back of her uncle Elias's repair shop. The shop smelled of machine oil, sawdust, and hot metal. Customers brought in bicycles with bent wheels, lanterns with cracked glass, and farm tools that had been used until their handles split. Clara was not allowed to operate the expensive equipment, but her uncle let her sweep the floor, organize bolts by size, and watch from a safe distance.</p>
-          <p>Behind the shop was a narrow loading area where delivery workers moved wooden crates from the ground onto a tall wagon. Clara noticed that this part of the day always seemed to take longer than anyone expected. The workers would squat, lift together, shuffle toward the wagon, and then raise each crate high enough for another worker to pull it aboard. One worker, Mr. Bell, often stopped afterward to stretch his back and rub his shoulder.</p>
-          <p>At first Clara assumed the problem was simply that the crates were heavy. But the more she watched, the more specific her questions became. Why did lifting the crate from the ground seem harder than sliding it once part of it rested on the wagon? Why did the workers need several people for the first few seconds but fewer once the crate was partly supported? She began sketching the loading area in a small notebook and marking the height of the wagon bed, the position of the workers, and the direction each crate moved.</p>
-          <p>One rainy afternoon, business was slow. In a scrap bin, Clara found a broken broom handle, a small metal wheel, and a length of rope. She remembered seeing a pulley used at a nearby well and wondered whether changing the direction of the pull could make lifting easier. Her first prototype barely lasted a minute. The rope slipped off the wheel, and the broom handle rolled across the floor. Her second design lifted a brick several inches but would not hold it steady. Instead of hiding the failures, Clara wrote down exactly what happened: “rope slips,” “support twists,” “brick swings.”</p>
-          <p>Her uncle noticed the notes. “You keep writing down what went wrong,” he said. Clara expected him to tell her to stop wasting time. Instead, he asked, “What do the failures tell you?” Clara looked again at her sketches. The wheel itself was not the only problem. The support holding the wheel had to stay fixed, and the rope had to remain in a groove. She realized that every failed test had revealed a new constraint.</p>
-          <p>On her fourth attempt, Clara attached the wheel between two scrap boards clamped to a workbench. The rope stayed in place, and the wheel turned smoothly. She could lift a brick with less awkward pulling, although the setup was too small to help with a real crate. Her uncle allowed her to build a stronger demonstration with safer materials. A week later, she showed the workers a simple lifting arrangement attached to a sturdy beam near the loading area.</p>
-          <p>The device did not magically make the crates weightless. It also did not replace the workers. What it did was reduce the hardest part of the lift: raising one side of the crate high enough for another worker to guide it onto a temporary ramp. The first demonstration was slower than Clara hoped. Mr. Bell had to stop twice so the rope could be repositioned. Still, when the crate finally slid onto the wagon, he looked at Clara and said, “That was easier on my shoulder.”</p>
-          <p>Clara smiled, but she did not write “finished” in her notebook. She wrote three new questions: Could the rope be moved faster? Could the device be made safer for heavier crates? Could the temporary ramp be improved too? The problem had not disappeared; it had become smaller and more understandable. Clara had learned that invention was not one brilliant moment. It was a series of observations, tests, failures, measurements, and better questions.</p>
-        </div>
-      </section>
-
-      <section class="lesson-block">
-        <div class="block-head"><h3>4. Comprehension — Guided + Independent</h3><span class="block-step">10 questions</span></div>
-        <div class="question"><strong>1. What problem first catches Clara's attention?</strong><textarea data-save="mon_q1" placeholder="Answer with one specific detail."></textarea></div>
-        <div class="question"><strong>2. How do Clara's questions become more precise over time?</strong><textarea data-save="mon_q2" placeholder="Compare her first assumption with her later observations."></textarea></div>
-        <div class="question"><strong>3. Why does the author include the list “rope slips,” “support twists,” “brick swings”?</strong><textarea data-save="mon_q3" placeholder="Explain what the list shows about Clara's process."></textarea></div>
-        <div class="question"><strong>4. What does Uncle Elias mean when he asks, “What do the failures tell you?”</strong><textarea data-save="mon_q4" placeholder="Answer in your own words."></textarea></div>
-        <div class="question"><strong>5. Which theme best fits the passage?</strong>
-          <div class="choice-row" data-key="monTheme" data-correct="1">
-            <button class="choice" data-choice="0" type="button">Good inventions remove all work immediately.</button>
-            <button class="choice" data-choice="1" type="button">Careful observation and revision can turn failure into useful information.</button>
-            <button class="choice" data-choice="2" type="button">A smart person should avoid making mistakes.</button>
-          </div><div class="feedback" data-feedback="monTheme"></div>
-        </div>
-        <div class="question"><strong>6. Which sentence best supports the idea that Clara is persistent?</strong><textarea data-save="mon_q6" placeholder="Quote or paraphrase one sentence."></textarea></div>
-        <div class="question"><strong>7. What is one constraint Clara discovers while testing?</strong><textarea data-save="mon_q7" placeholder="Name the constraint and explain why it matters."></textarea></div>
-        <div class="question"><strong>8. Why is Mr. Bell's comment important evidence?</strong><textarea data-save="mon_q8" placeholder="What does his response tell Clara?"></textarea></div>
-        <div class="question"><strong>9. Why does Clara write new questions instead of writing “finished”?</strong><textarea data-save="mon_q9" placeholder="Connect your answer to the theme."></textarea></div>
-        <div class="question"><strong>10. Summarize the passage in 3–4 sentences without retelling every event.</strong><textarea data-save="mon_summary" placeholder="Include the problem, Clara's process, and what she learned."></textarea></div>
-      </section>
-
-      <section class="lesson-block">
-        <div class="block-head"><h3>5. Language & Grammar</h3><span class="block-step">5 questions</span></div>
-        <div class="question"><strong>1. In the sentence “The problem had not disappeared; it had become smaller and more understandable,” what does the semicolon connect?</strong>
-          <div class="choice-row" data-key="grammar1" data-correct="2">
-            <button class="choice" data-choice="0" type="button">Two unrelated words</button>
-            <button class="choice" data-choice="1" type="button">A title and a subtitle</button>
-            <button class="choice" data-choice="2" type="button">Two closely related complete thoughts</button>
-          </div><div class="feedback" data-feedback="grammar1"></div>
-        </div>
-        <div class="question"><strong>2. Rewrite this weak sentence with more precise language: “Clara did stuff to fix the thing.”</strong><textarea data-save="mon_grammar2"></textarea></div>
-        <div class="question"><strong>3. Combine these ideas using <em>however</em>: “The device worked. It was still slow.”</strong><textarea data-save="mon_grammar3"></textarea></div>
-        <div class="question"><strong>4. Identify one cause-and-effect relationship from the passage.</strong><textarea data-save="mon_grammar4" placeholder="Because ___ happened, ___ happened."></textarea></div>
-        <div class="question"><strong>5. Use the word <em>constraint</em> correctly in a new sentence.</strong><textarea data-save="mon_grammar5"></textarea></div>
-      </section>
-
-      <section class="lesson-block">
-        <div class="block-head"><h3>6. Writing Workshop</h3><span class="block-step">Plan → Draft</span></div>
-        <p><strong>Prompt:</strong> Identify a real problem in school, home, sports, or your community. Propose a realistic solution and explain how you would test whether it works.</p>
-        <div class="plan-box"><strong>Plan first</strong>
-          <textarea data-save="mon_plan" placeholder="Problem:\nWho it affects:\nEvidence the problem exists:\nPossible solution:\nHow I would test it:\nOne possible limitation:"></textarea>
-        </div>
-        <div class="callout"><strong>Writing target:</strong> 2 paragraphs, about 10–14 sentences total. Include a clear topic sentence, at least two specific details, one transition such as <em>however</em> or <em>therefore</em>, and a final sentence that explains why the solution matters.</div>
-        <textarea data-save="mon_essay" style="min-height:220px" placeholder="Draft your two-paragraph response here."></textarea>
-      </section>
-
-      <section class="lesson-block exit">
-        <div class="block-head"><h3>7. Exit Ticket</h3><span class="block-step">No hints</span></div>
-        <div class="exit-note">Answer without rereading unless you truly need to verify evidence.</div>
-        <div class="question"><strong>A. State the passage's theme in one sentence.</strong><textarea data-save="mon_exit1"></textarea></div>
-        <div class="question"><strong>B. Give one piece of evidence supporting that theme.</strong><textarea data-save="mon_exit2"></textarea></div>
-        <div class="question"><strong>C. What is the difference between a failure and useful evidence in Clara's process?</strong><textarea data-save="mon_exit3"></textarea></div>
-      </section>
-    </div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="0"> Monday complete</label></div>
-  </article>
-
-  <article class="day" id="day1">
-    <div class="assignment-head"><div><div class="label">Math • Decimals + multi-step reasoning</div><h2>Tuesday • Hogwarts Supply Budget</h2></div><div class="tag">25–30 min extra</div></div>
-    <div class="lesson-stack">
-      <section class="lesson-block"><div class="block-head"><h3>1. Spiral Review</h3><span class="block-step">4 questions</span></div><div class="math-grid" id="tueSpiral"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>2. Mini Lesson — Plan Before Calculating</h3><span class="block-step">Teach</span></div>
-        <p>For a multi-step word problem, use <strong>R-P-E-S-C</strong>:</p>
-        <div class="vocab-grid">
-          <div class="vocab"><strong>R — Read</strong><br>What is happening?</div>
-          <div class="vocab"><strong>P — Plan</strong><br>What operations are needed?</div>
-          <div class="vocab"><strong>E — Estimate</strong><br>What should the answer be near?</div>
-          <div class="vocab"><strong>S — Solve</strong><br>Calculate carefully.</div>
-          <div class="vocab"><strong>C — Check</strong><br>Does the answer make sense?</div>
-        </div>
-        <div class="callout"><strong>Worked example:</strong> You have $40.00. A robe repair costs $12.75 and books cost $16.40. First add the costs: $29.15. Then subtract from $40.00: $10.85 remains. Estimate first: $13 + $16 ≈ $29, so about $11 should remain.</div>
-      </section>
-      <section class="lesson-block"><div class="block-head"><h3>3. Guided Practice</h3><span class="block-step">6 problems</span></div><div class="math-grid" id="tueGuided"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>4. Elaborate Story Problems</h3><span class="block-step">Plan + solve + explain</span></div><div id="tueStories"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>5. Independent Practice</h3><span class="block-step">6 problems</span></div><div class="math-grid" id="tueIndependent"></div></section>
-      <section class="lesson-block exit"><div class="block-head"><h3>6. Exit Ticket</h3><span class="block-step">4 questions • no hints</span></div><div class="exit-note">These questions affect mastery.</div><div class="math-grid" id="tueExit"></div></section>
-    </div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="1"> Tuesday complete</label></div>
-  </article>
-
-  <article class="day" id="day2">
-    <div class="assignment-head"><div><div class="label">Science + PE • Evidence</div><h2>Wednesday • Evidence Detective</h2></div><div class="tag">20 min extra</div></div>
-    <div class="lesson-stack">
-      <section class="lesson-block"><div class="block-head"><h3>1. Science Reading</h3><span class="block-step">Short text</span></div>
-        <div class="passage"><p>Scientists rarely decide that one result proves everything. A measurement becomes useful when it is collected carefully, compared with other measurements, and interpreted without exaggerating what it shows. If a student completes 30 jumps in 52 seconds during Trial 1 and 45 seconds during Trial 2, the evidence supports the statement “Trial 2 was faster.” It does not prove the student will always improve, because only two trials were measured.</p></div>
-        <div class="question"><strong>Why is “Trial 2 was faster” stronger than “I am permanently faster now”?</strong><textarea data-save="wed_read1"></textarea></div>
-      </section>
-      <section class="lesson-block"><div class="block-head"><h3>2. Mini Lesson</h3><span class="block-step">Question → Data</span></div><p>Keep the goal and method mostly the same so the trials can be compared fairly.</p><div class="callout"><strong>Question:</strong> Can I complete 30 clean jumps, line hops, or toe taps in under 5 minutes?</div><textarea data-save="wed_prediction" placeholder="Prediction: I think... because..."></textarea></section>
-      <section class="lesson-block"><div class="block-head"><h3>3. Investigation</h3><span class="block-step">Up to 3 trials</span></div><div class="card" style="background:#f2f9f5"><div class="label">30-movement trial</div><div id="moveTimer" style="font-size:38px;font-weight:950;margin:6px 0">5:00</div><div class="btnrow"><button class="btn primary" id="moveStart" type="button">Start</button><button class="btn" id="moveDone" type="button">Reached 30</button><button class="btn" id="moveReset" type="button">Reset</button></div><div class="feedback" id="moveFeedback"></div><div id="trialList"></div></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>4. Evidence Questions</h3><span class="block-step">5 questions</span></div>
-        <div class="question"><strong>1. Which variable should stay the same between trials?</strong><textarea data-save="wed_q1" placeholder="Name one thing that should be kept consistent."></textarea></div>
-        <div class="question"><strong>2. Which result counts as quantitative data?</strong><textarea data-save="wed_q2" placeholder="Use a number in your answer."></textarea></div>
-        <div class="question"><strong>3. If the third trial is slower, does that erase the second trial? Explain.</strong><textarea data-save="wed_q3"></textarea></div>
-        <div class="question"><strong>4. Why is three trials better evidence than one trial?</strong><textarea data-save="wed_q4"></textarea></div>
-        <div class="question"><strong>5. What is one limitation of this investigation?</strong><textarea data-save="wed_q5"></textarea></div>
-      </section>
-      <section class="lesson-block exit"><div class="block-head"><h3>5. Conclusion</h3><span class="block-step">CER-lite</span></div><div class="callout"><strong>Claim → Evidence → Reasoning.</strong> Make one claim, include an actual number, and explain what the number means.</div><textarea data-save="wed_conclusion" style="min-height:150px" placeholder="Claim:\nEvidence:\nReasoning:"></textarea></section>
-    </div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="2"> Wednesday complete</label></div>
-  </article>
-
-  <article class="day" id="day3">
-    <div class="assignment-head"><div><div class="label">Math • Decimals + operations</div><h2>Thursday • Basketball Tournament Math</h2></div><div class="tag">25–30 min extra</div></div>
-    <div class="lesson-stack">
-      <section class="lesson-block"><div class="block-head"><h3>1. Spiral Review</h3><span class="block-step">4 questions</span></div><div class="math-grid" id="thuSpiral"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>2. Mini Lesson — Multi-Step Scoring</h3><span class="block-step">Teach</span></div><p>Before solving, label each step. Basketball scoring problems often require multiplication first, then addition or subtraction.</p><div class="callout"><strong>Example:</strong> 4 three-pointers = 4 × 3 = 12. Five two-pointers = 5 × 2 = 10. Total = 22 points.</div></section>
-      <section class="lesson-block"><div class="block-head"><h3>3. Guided Practice</h3><span class="block-step">6 problems</span></div><div class="math-grid" id="thuGuided"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>4. Elaborate Basketball Problems</h3><span class="block-step">Plan + solve + explain</span></div><div id="thuStories"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>5. Independent Practice</h3><span class="block-step">6 problems</span></div><div class="math-grid" id="thuIndependent"></div></section>
-      <section class="lesson-block exit"><div class="block-head"><h3>6. Exit Ticket</h3><span class="block-step">4 questions • no hints</span></div><div class="math-grid" id="thuExit"></div></section>
-    </div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="3"> Thursday complete</label></div>
-  </article>
-
-  <article class="day" id="day4">
-    <div class="assignment-head"><div><div class="label">Retrieval + weekly assessment</div><h2>Friday • Review & Prove It</h2></div><div class="tag">15–20 min extra</div></div>
-    <div class="lesson-stack">
-      <section class="lesson-block"><div class="block-head"><h3>1. Mistake Review</h3><span class="block-step">Spaced retrieval</span></div><div id="fridayReview"></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>2. Reading Retrieval</h3><span class="block-step">No passage open</span></div><div class="question"><strong>What was the most important lesson Clara learned Monday?</strong><textarea data-save="fri_read"></textarea></div></section>
-      <section class="lesson-block"><div class="block-head"><h3>3. Teach-Back</h3><span class="block-step">Explain aloud, then write</span></div><textarea data-save="fri_teach" placeholder="Explain one math or science skill as if you were teaching another fifth grader."></textarea></section>
-      <section class="lesson-block exit"><div class="block-head"><h3>4. Weekly Exit Ticket</h3><span class="block-step">No hints</span></div><div class="math-grid" id="weeklyExit"></div></section>
-    </div>
-    <div class="complete-row"><span class="label">Teacher check</span><label><input type="checkbox" data-complete="4"> Friday complete</label></div>
-  </article>
+  <div class="focusBanner" id="focusBanner"><strong id="focusTitle">Focus block</strong><p id="focusDesc"></p><div class="row"><button class="miniBtn" id="focusBack">Back</button><button class="miniBtn primary" id="focusNext">Next</button><button class="miniBtn" id="focusExit">Exit Focus</button></div></div>
+  <div class="selector nonfocus" id="weekSelector"></div>
+  <div class="selector" id="daySelector"></div>
+  <div id="lessonHost"></div>
 </section>
 
-<section id="week" class="view">
-  <div class="week-grid">
-    <div class="week-item"><div class="daytag">MON</div><div><strong>Deep ELAR</strong><p>~750-word passage, vocabulary, 10 comprehension questions, grammar, 2-paragraph writing, exit ticket.</p></div></div>
-    <div class="week-item"><div class="daytag">TUE</div><div><strong>Decimal reasoning</strong><p>Spiral, worked lesson, 6 guided, elaborate stories, 6 independent, 4-question exit ticket.</p></div></div>
-    <div class="week-item"><div class="daytag">WED</div><div><strong>Evidence science</strong><p>Read, predict, test, collect data, explain limitations, write claim-evidence-reasoning.</p></div></div>
-    <div class="week-item"><div class="daytag">THU</div><div><strong>Basketball math</strong><p>Operations, scoring, multi-step reasoning, explanation, exit ticket.</p></div></div>
-    <div class="week-item"><div class="daytag">FRI</div><div><strong>Cumulative retrieval</strong><p>Review mistakes, recall Monday, teach a skill, complete no-hint math check.</p></div></div>
+<section id="course" class="view">
+  <div class="card"><div class="label">Curriculum map</div><h2>12-week accelerated support sequence</h2><p>This is a support curriculum, not a replacement for classroom instruction. The highest-leverage sequence is place value → multiplication/division → fractions → multistep reasoning, while geometry, data, coordinates, and financial literacy are spiraled in.</p></div>
+  <div class="weekGrid" id="weekGrid" style="margin-top:8px"></div>
+</section>
+
+<section id="diagnostic" class="view">
+  <div class="card"><div class="label">Before Week 1</div><h2>Prerequisite gap diagnostic</h2><p>Four bottlenecks are tested: multiplication/division facts, Grade 4 division, decimal place value, and fraction equivalence. These are dependencies, not assumptions about the student.</p><div class="row"><button class="btn primary" id="startDiag">Load diagnostic</button><button class="btn" id="resetDiag">Reset</button></div></div>
+  <div class="diagGrid" id="diagHost" style="margin-top:8px"></div>
+  <div id="diagResult" style="margin-top:8px"></div>
+</section>
+
+<section id="sync" class="view">
+  <div class="card"><div class="label">School newsletter sync</div><h2>ELAR + Science reinforcement</h2><p>Kept from the prior app so the 12-week math plan does not erase school-specific work. This sync is based on the provided fifth-grade newsletter topics: inventor-themed historical fiction and informational writing, plus scientific investigations and light.</p></div>
+  <div class="weekGrid" style="margin-top:8px">
+    <div class="weekCard"><div class="wk">ELAR</div><h3>Inventor's at Work</h3><p>Read 15–20 minutes. Identify setting + historical clues, then answer: What problem drives the inventor? Which detail best reveals persistence? What is the author's purpose? What point of view is used? State one theme and support it with two details.</p><div class="teks">Summary • author's purpose • point of view • theme • evidence</div></div>
+    <div class="weekCard"><div class="wk">Writing</div><h3>Informational / Expository</h3><p>Write two organized paragraphs answering: “How do inventors use failure as information?” Use a clear topic sentence, at least two facts/details, precise transitions, and a concluding sentence. Revise one sentence for clarity.</p><div class="teks">Plan → draft → organize → support → revise</div></div>
+    <div class="weekCard"><div class="wk">Science</div><h3>Evidence Investigation</h3><p>Ask a testable question about light, make a prediction, identify what changes and what stays the same, collect three trials, record observations, then write a conclusion that says what the evidence supports without overstating it.</p><div class="teks">Question • plan • observe • data • conclusion</div></div>
+    <div class="weekCard"><div class="wk">Parent check</div><h3>What counts as mastery</h3><p>The student should explain thinking without being fed the wording. A correct answer with no explanation is weaker evidence than a correct answer plus a reason, model, or text detail.</p><div class="teks">Explanation required</div></div>
   </div>
-  <div class="callout"><strong>Heavy homework rule:</strong> do only Spiral Review or the Exit Ticket. Do not stack a full lesson on top of substantial school homework.</div>
 </section>
 
 <section id="parent" class="view">
-  <div class="parent-lock" id="parentLock">
-    <div class="card"><div class="label">Parent access</div><h2 style="margin:4px 0 5px">Dashboard & answer key</h2><input class="password-input" id="parentPassword" type="password" inputmode="numeric" autocomplete="off" placeholder="Password"><button class="btn primary" id="unlockParent" type="button" style="margin-top:7px">Unlock</button><div class="feedback" id="parentFeedback"></div></div>
-  </div>
-  <div class="parent-content" id="parentContent">
-    <div class="note"><strong>Privacy:</strong> password is a convenience lock only. Do not store sensitive student data in a public GitHub Pages app.</div>
-    <div class="card" style="margin-top:9px">
-      <div class="label">Weekly dashboard</div>
-      <div class="mini-grid"><div class="metric"><b id="dashDays">0/5</b><span>days complete</span></div><div class="metric"><b id="dashExit">—</b><span>exit accuracy</span></div><div class="metric"><b id="dashDue">0</b><span>reviews due</span></div><div class="metric"><b id="dashMove">—</b><span>best movement</span></div></div>
-      <div id="skillBars"></div><div class="schedule" id="parentRecommendation"></div>
-    </div>
-    <div class="card answerkey" style="margin-top:9px">
-      <div class="label">Answer guidance</div>
-      <details><summary>Monday comprehension</summary>
-        <ol>
-          <li>Workers struggle to lift crates onto the high wagon; Mr. Bell shows strain.</li>
-          <li>She moves from “the crates are heavy” to asking about the exact hardest part of the lift and support.</li>
-          <li>The failure list shows systematic observation; she treats mistakes as data.</li>
-          <li>Failures reveal constraints and tell her what must change.</li>
-          <li>Theme: careful observation and revision can turn failure into useful information.</li>
-          <li>Evidence of persistence includes repeated prototypes and detailed notes after failures.</li>
-          <li>Constraints include the wheel support twisting, rope slipping, or the need for a fixed support.</li>
-          <li>Mr. Bell's comment provides real-world evidence that the device reduced strain.</li>
-          <li>She understands improvement continues; one success does not mean the design is finished.</li>
-          <li>Summary should include problem → iterative testing → partial improvement → lesson about invention.</li>
-        </ol>
-      </details>
-      <details><summary>Generated math history</summary><div id="mathHistory"></div></details>
-      <details><summary>Wednesday science</summary><p>Strong answers distinguish claim from evidence, use actual measured times, recognize three trials are stronger than one, and avoid claiming permanent improvement from a small sample.</p></details>
-    </div>
-    <div class="card" style="margin-top:9px"><div class="label">Backup</div><div class="btnrow"><button class="btn" id="exportProgress" type="button">Export progress</button><label class="btn" style="display:inline-flex;align-items:center">Import progress<input id="importProgress" type="file" accept="application/json" style="display:none"></label><button class="btn" id="resetProgress" type="button">Reset all</button></div><div class="feedback" id="backupFeedback"></div></div>
+  <div class="parentLock" id="parentLock"><div class="card"><div class="label">Parent access</div><h2>Dashboard & answer key</h2><input id="parentPassword" class="password" type="password" inputmode="numeric" placeholder="Password"><button class="btn primary" id="unlockParent" style="margin-top:7px">Unlock</button><div class="feedback" id="parentFeedback"></div></div></div>
+  <div class="parentContent" id="parentContent">
+    <div class="card"><div class="label">Mastery dashboard</div><h2>What needs attention</h2><div class="metricGrid"><div class="metric"><b id="mDays">0/5</b><span>days this week</span></div><div class="metric"><b id="mAvg">—</b><span>graded accuracy</span></div><div class="metric"><b id="mGaps">—</b><span>diagnostic gap</span></div><div class="metric"><b id="mCorrections">0</b><span>corrections due</span></div></div><div id="skillHost"></div><div class="callout" id="parentRec"><strong>Recommendation:</strong> Complete the diagnostic first.</div></div>
+    <div class="card" style="margin-top:8px"><div class="label">Correction queue</div><h3>Wrong answers return here</h3><div id="correctionHost"></div></div>
+    <div class="card" style="margin-top:8px"><div class="label">Answer key</div><h3>Current lesson</h3><div id="answerKeyHost"></div></div>
+    <div class="card" style="margin-top:8px"><div class="label">Backup</div><div class="row"><button class="btn" id="exportProgress">Export progress</button><label class="btn" for="importProgress">Import progress</label><input id="importProgress" class="hidden" type="file" accept="application/json"></div><div class="feedback" id="backupFeedback"></div></div>
   </div>
 </section>
-
-<div class="footer">Core lessons work offline after the first hosted visit. Progress is stored locally on the device and can be exported from Parent.</div>
+<div class="footer">The app stores progress only in this browser unless the parent exports a backup. Math tasks are original practice aligned to the TEKS sequence. School pacing can differ from the 12-week support sequence.</div>
 </main>
-
 <script>
 (function(){
-const KEY='bethkeStudyLabV5';
-let state={load:'normal',day:0,completed:[false,false,false,false,false],saved:{},focus:false,focusStep:{0:0,1:0,2:0,3:0,4:0},skills:{decimal:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0},multistep:{attempts:0,correct:0,exitAttempts:0,exitCorrect:0}},mistakes:[],history:[],generated:{},moveTrials:[]};
-function safeGet(){try{return localStorage.getItem(KEY)}catch(e){return null}}
-function safeSet(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){return false}}
-function safeRemove(){try{localStorage.removeItem(KEY)}catch(e){}}
-try{const raw=safeGet();if(raw){const old=JSON.parse(raw);state={...state,...old,skills:{...state.skills,...(old.skills||{})},focusStep:{...state.focusStep,...(old.focusStep||{})}}}}catch(e){}
-if(!safeGet()){const d=new Date().getDay();if(d>=1&&d<=5)state.day=d-1}
-const today=()=>new Date().toISOString().slice(0,10);
-function plusDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
+'use strict';
+const KEY='bethkeStudyLabV6';
+const days=['Monday','Tuesday','Wednesday','Thursday','Friday'];
+const dayModes=[
+  ['Launch + Concept','Retrieval → model → guided practice → application → exit ticket'],
+  ['Build Understanding','Retrieval → visual/concrete model → independent practice → word problem → exit ticket'],
+  ['Procedure + Reasoning','Spiral review → connect model to algorithm → independent practice → justify → exit ticket'],
+  ['Transfer + Mixed Problems','Retrieval → error analysis → mixed/application problems → intervention/challenge → exit ticket'],
+  ['Assess → Correct → Reteach','Warm-up → weekly check → correct every error → explain misconception → set target']
+];
+const weeks=[
+{title:'Decimal Place Value',teks:['5.2A','5.2B','5.2C','5.3A','5.7A'],prereq:'Base-ten structure; tenths/hundredths; ×10 and ÷10 relationships.',mastery:'Read, write, compare, order, and round decimals through thousandths; ≥80% on a new set.',focus:['place value chart + baseline check','expanded/standard form','compare/order using number lines','rounding + metric connections','8–10 item mastery check']},
+{title:'Decimal Add/Subtract + Multiply Concepts',teks:['5.3D','5.3E','5.3K'],prereq:'Whole-number addition/subtraction and decimal place alignment.',mastery:'Add/subtract decimals accurately and model decimal multiplication; explain decimal placement.',focus:['align place values for addition','subtraction + estimation','area models for decimal multiplication','money + decimal products','mixed decimal check']},
+{title:'Whole-Number Multiplication + Expressions',teks:['5.3A','5.3B','5.4A','5.4B','5.4E','5.4F'],prereq:'Facts through 10×10; place value; partial products.',mastery:'3-digit × 2-digit multiplication, primes/composites, and grouped expressions with reasoning.',focus:['facts + prime/composite','area/partial products','standard algorithm','multistep equations + grouping','computation + expression check']},
+{title:'Whole-Number Division',teks:['5.3A','5.3C','5.4B'],prereq:'Multiplication facts; Grade 4 division by one-digit divisors.',mastery:'Divide up to 4-digit dividends by 2-digit divisors; estimate and verify by multiplication.',focus:['division models','partial quotients','standard algorithm','multistep division contexts','division mastery check']},
+{title:'Decimal Multiplication + Division',teks:['5.2B','5.2C','5.3A','5.3D','5.3E','5.3F','5.3G','5.7A'],prereq:'Decimal place value and whole-number multiplication/division.',mastery:'Model and solve decimal products/quotients through hundredths and judge reasonableness.',focus:['product models → algorithm','decimal products in context','quotient models','decimal division + conversion','mixed decimal operations assessment']},
+{title:'Fraction Equivalence + Addition',teks:['5.3A','5.3H','5.3K'],prereq:'Equivalent fractions, benchmarks, and same-denominator addition.',mastery:'Find common denominators and add unlike denominators using models and equations.',focus:['equivalence check','common denominators','add unlike denominators','mixed/improper + estimation','fraction addition assessment']},
+{title:'Fraction Subtraction + Rational Problems',teks:['5.3H','5.3K','5.4B','5.9A','5.9C'],prereq:'Week 6 common denominators and mixed-number meaning.',mastery:'Subtract unlike denominators and solve multistep rational-number/data problems.',focus:['subtract unlike denominators','mixed-number subtraction','multistep rational problems','fraction/decimal data','constructed-response mastery check']},
+{title:'Fraction Multiplication + Division',teks:['5.3I','5.3J','5.3L','5.4E','5.4F'],prereq:'Unit fractions, multiplication meaning, and fraction equivalence.',mastery:'Model whole×fraction and unit-fraction division; explain why quotient size makes sense.',focus:['whole × fraction models','calculate whole × fraction','whole ÷ unit fraction','unit fraction ÷ whole','concept + model check']},
+{title:'Patterns, Expressions + Financial Literacy',teks:['5.4B','5.4C','5.4D','5.4E','5.4F','5.10A','5.10B','5.10C','5.10D','5.10E','5.10F'],prereq:'Four operations, tables, unknowns, money sense.',mastery:'Distinguish additive/multiplicative patterns, evaluate expressions, and balance a simple budget.',focus:['additive vs multiplicative rules','input-output tables + equations','tax/gross/net/payment methods','records + budget balancing','pattern + budget mastery task']},
+{title:'Area, Volume, Geometry + Measurement',teks:['5.4G','5.4H','5.5A','5.6A','5.6B','5.7A'],prereq:'Area, perimeter, multiplication, units, shape attributes.',mastery:'Explain cubic units, solve volume/area/perimeter, convert units, and classify figures.',focus:['area/perimeter bridge','build volume with layers','V=lwh and V=Bh','shape hierarchy + conversions','design-a-package mastery check']},
+{title:'Coordinate Plane, Patterns + Data',teks:['5.4C','5.4D','5.8A','5.8B','5.8C','5.9A','5.9B','5.9C'],prereq:'Number lines, tables, ordered information, data displays.',mastery:'Plot Quadrant I points, connect rules to graphs, and interpret/create appropriate data displays.',focus:['axes/origin/ordered pairs','plot Quadrant I','input-output rules on plane','bar/dot/stem-leaf/scatter','data + coordinate mastery check']},
+{title:'Cumulative Synthesis',teks:['5.9A','5.9B','5.9C','5.2B','5.3E','5.3G','5.3K','5.3L','5.4B','5.4F','5.4H','5.8C'],prereq:'Weeks 1–11.',mastery:'Transfer major readiness skills to unfamiliar problems and identify the next intervention target.',focus:['data problems','number + decimal review','fractions + expressions','geometry + coordinates','end diagnostic + corrections']}
+];
+let state={week:0,day:0,load:'normal',focus:false,focusStep:0,completed:{},scores:{},answers:{},diag:null,corrections:[],history:[],setVersion:{},skills:{}};
+try{const raw=localStorage.getItem(KEY);if(raw)state={...state,...JSON.parse(raw)}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
-function num(v){const n=Number(String(v).replace('$','').trim());return Number.isFinite(n)?n:null}
-function closeEnough(a,b){return Math.abs(a-b)<0.0001}
-function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
-function money(n){return Number(n.toFixed(2))}
-
-function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='parent'&&document.getElementById('parentContent').classList.contains('show'))renderDashboard()}
-document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-
-const schedules={light:'Light: 10 min reset → 15 min homework → full lesson if attention is good → pack.',normal:'Normal: 10 min reset → 20 min homework → 5 min movement → one lesson block sequence → pack.',heavy:'Heavy: school homework is primary. Do only Bell/Spiral Review OR Exit Ticket, then stop.'};
-function renderLoad(){document.getElementById('scheduleText').textContent=schedules[state.load]||schedules.normal;document.querySelectorAll('[data-load]').forEach(b=>b.classList.toggle('active',b.dataset.load===state.load))}
-document.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>{state.load=b.dataset.load;safeSet();renderLoad()}));
-
-function showDay(n){state.day=Math.max(0,Math.min(4,Number(n)||0));safeSet();document.querySelectorAll('.day').forEach((d,i)=>d.classList.toggle('active',i===state.day));document.querySelectorAll('[data-day]').forEach(b=>b.classList.toggle('active',Number(b.dataset.day)===state.day));applyFocus()}
-document.querySelectorAll('[data-day]').forEach(b=>b.addEventListener('click',()=>showDay(b.dataset.day)));
-
-document.querySelectorAll('[data-save]').forEach(el=>{const k=el.dataset.save;if(state.saved[k]!==undefined)el.value=state.saved[k];el.addEventListener('input',()=>{state.saved[k]=el.value;safeSet()})});
-
-function updateProgress(){const c=state.completed.filter(Boolean).length;document.getElementById('weekProgressText').textContent=c+' / 5';document.getElementById('weekProgressBar').style.width=(c/5*100)+'%';document.querySelectorAll('[data-complete]').forEach(cb=>cb.checked=!!state.completed[Number(cb.dataset.complete)])}
-document.querySelectorAll('[data-complete]').forEach(cb=>cb.addEventListener('change',()=>{state.completed[Number(cb.dataset.complete)]=cb.checked;safeSet();updateProgress()}));
-
-function setChoiceHandlers(){document.querySelectorAll('.choice-row').forEach(row=>{if(row.dataset.bound)return;row.dataset.bound='1';row.addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b)return;const correct=Number(row.dataset.correct),chosen=Number(b.dataset.choice),key=row.dataset.key,fb=document.querySelector('[data-feedback="'+key+'"]');row.querySelectorAll('.choice').forEach(x=>x.classList.remove('good','bad'));if(chosen===correct){b.classList.add('good');fb.className='feedback good';fb.textContent='Correct.'}else{b.classList.add('bad');fb.className='feedback retry';fb.textContent='Not quite. Try another choice.'}})})}
-
-function accuracy(skill){const s=state.skills[skill]||{};return s.attempts? s.correct/s.attempts:null}
-function difficulty(skill){const a=accuracy(skill),s=state.skills[skill]||{};if((s.attempts||0)<6||a===null)return 1;if(a>=.85)return 3;if(a>=.65)return 2;return 1}
-function genProblem(skill,level,context,index){
- if(skill==='multistep'){
-   if(index%2===0){const threes=rand(2,7),twos=rand(3,9),ones=rand(0,5);return {skill,prompt:'A player makes '+threes+' three-pointers, '+twos+' two-pointers, and '+ones+' free throws. How many points altogether?',answer:threes*3+twos*2+ones,hint:'Multiply each type of shot by its point value, then add.',type:'number'}}
-   const start=rand(45,90),q1=rand(12,25),q2=rand(10,24);return {skill,prompt:'A team has '+start+' points. It scores '+q1+' more in the third quarter and '+q2+' more in the fourth. What is the final score?',answer:start+q1+q2,hint:'Add both later-quarter scores to the starting total.',type:'number'};
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+function parseVal(v){v=String(v).trim().replace(/\$/g,'').replace(/,/g,'');if(!v)return null;if(/^[-+]?\d+\s+\d+\/\d+$/.test(v)){const m=v.match(/^([-+]?\d+)\s+(\d+)\/(\d+)$/);return Number(m[1])+(Number(m[1])<0?-1:1)*Number(m[2])/Number(m[3])}if(/^[-+]?\d+\/\d+$/.test(v)){const [a,b]=v.split('/').map(Number);return b? a/b:null}const n=Number(v);return Number.isFinite(n)?n:null}
+function close(a,b){return a!==null&&b!==null&&Math.abs(a-b)<1e-6}
+function simplify(n,d){const g=gcd(n,d);return [n/g,d/g]}
+function fracString(n,d){const s=simplify(n,d);n=s[0];d=s[1];if(n%d===0)return String(n/d);if(n>d){const w=Math.floor(n/d),r=n%d;return w+' '+r+'/'+d}return n+'/'+d}
+function hashSeed(str){let h=2166136261>>>0;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let x=seed>>>0;return function(){x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
+function RI(r,min,max){return Math.floor(r()*(max-min+1))+min}
+function RD(r,min,max,places=2){const p=10**places;return Math.round((min+r()*(max-min))*p)/p}
+function qNum(prompt,answer,teks,skill,hint,work=true){return {type:'num',prompt,answer:Number(answer),display:String(answer),teks,skill,hint,work}}
+function qText(prompt,answer,teks,skill,hint){return {type:'text',prompt,answer:String(answer),display:String(answer),teks,skill,hint,work:true}}
+function qChoice(prompt,choices,correct,teks,skill,hint){return {type:'choice',prompt,choices,correct,answer:choices[correct],display:choices[correct],teks,skill,hint}}
+function qReason(prompt,guide,teks,skill){return {type:'reason',prompt,answer:guide,display:guide,teks,skill,work:true}}
+function seededR(){const v=state.setVersion[state.week+'-'+state.day]||0;return rng(hashSeed('w'+state.week+'d'+state.day+'v'+v))}
+function getQuestions(w,d){const r=seededR();const q=[];
+ if(w===0){
+  const a=RI(r,1,9),b=RI(r,0,9),c=RI(r,0,9);const dec=a+b/10+c/1000;q.push(qText('Write '+dec.toFixed(3)+' in expanded notation.',`${a} + ${b}/10 + ${c}/1000`,'5.2A','place value','Name each nonzero digit by its place.'));
+  const x=RD(r,1,9.8,3),y=RD(r,1,9.8,3);q.push(qChoice(`Which comparison is true?  ${x.toFixed(3)}  ___  ${y.toFixed(3)}`,[`${x.toFixed(3)} < ${y.toFixed(3)}`,`${x.toFixed(3)} > ${y.toFixed(3)}`,`${x.toFixed(3)} = ${y.toFixed(3)}`],x<y?0:x>y?1:2,'5.2B','place value','Compare ones, then tenths, hundredths, thousandths.'));
+  const n=RD(r,2,9.9,3);q.push(qNum(`Round ${n.toFixed(3)} to the nearest hundredth.`,Number(n.toFixed(2)),'5.2C','rounding','Look at the thousandths digit.'));
+  const nums=[RD(r,2,8,3),RD(r,2,8,3),RD(r,2,8,3)].map(n=>n.toFixed(3)).sort((a,b)=>Number(a)-Number(b));q.push(qText('Order from least to greatest: '+[...nums].reverse().join(', '),nums.join(', '),'5.2B','place value','Line up the decimal places.'));
+  const m=RI(r,120,980);q.push(qNum(`${m} centimeters equals how many meters?`,m/100,'5.7A','measurement','100 centimeters = 1 meter.'));
+  q.push(qReason('Explain why 0.6 is greater than 0.57 even though 57 is greater than 6.','Rewrite 0.6 as 0.60; 60 hundredths is greater than 57 hundredths.','5.2B','place value'));
  }
- const a=money(rand(level===1?250:750,level===3?3800:2200)/100),b=money(rand(110,level===3?1800:950)/100);
- if(index%3===0){const whole=rand(2,9),x=Number((whole+rand(1,9)/10).toFixed(1)),y=Number((whole+rand(1,9)/100).toFixed(2)),z=Number((whole+rand(1,9)/1000).toFixed(3));return {skill,prompt:'Which number is greatest: '+[x,y,z].join(', ')+'?',answer:Math.max(x,y,z),hint:'Compare ones, then tenths, then hundredths.',type:'number'}}
- if(index%2===0)return {skill,prompt:context+' costs $'+a.toFixed(2)+' and another item costs $'+b.toFixed(2)+'. What is the total?',answer:money(a+b),hint:'Align decimal points and add.',type:'number'};
- const start=money(a+b+rand(300,1200)/100);return {skill,prompt:'You start with $'+start.toFixed(2)+' and spend $'+a.toFixed(2)+'. How much remains?',answer:money(start-a),hint:'Write both numbers with two decimal places and subtract.',type:'number'};
+ if(w===1){
+  const a=RD(r,10,80,2),b=RD(r,5,40,2);q.push(qNum(`${a.toFixed(2)} + ${b.toFixed(2)} = ?`,a+b,'5.3K','decimal operations','Align decimal points by place value.'));
+  const c=RD(r,50,99,2),e=RD(r,10,45,2);q.push(qNum(`${c.toFixed(2)} - ${e.toFixed(2)} = ?`,c-e,'5.3K','decimal operations','Estimate first, then subtract by place value.'));
+  const p=RI(r,12,48)/10,price=RI(r,15,65)/10;q.push(qNum(`A craft wire costs $${price.toFixed(2)} per meter. You buy ${p.toFixed(1)} meters. What is the cost?`,price*p,'5.3E','decimal multiplication','Multiply as whole numbers, then reason about place value.'));
+  const tenths=RI(r,2,9),hund=RI(r,2,9);q.push(qChoice(`Which model matches ${tenths/10} × ${hund/10}?`,['A product less than 1','A product greater than both factors','A product greater than 10'],0,'5.3D','decimal multiplication','Both factors are less than 1.'));
+  const budget=RI(r,45,90),item1=RD(r,10,25,2),item2=RD(r,8,22,2);q.push(qNum(`You have $${budget}. You spend $${item1.toFixed(2)} and $${item2.toFixed(2)}. How much remains?`,budget-item1-item2,'5.3K','decimal operations','Subtract the combined spending from the budget.'));
+  q.push(qReason('Why must decimal points be aligned when adding or subtracting?','Digits must be combined with the same place value: tenths with tenths, hundredths with hundredths, etc.','5.3K','decimal operations'));
+ }
+ if(w===2){
+  const a=RI(r,120,899),b=RI(r,12,49);q.push(qNum(`${a} × ${b} = ?`,a*b,'5.3B','multiplication','Use partial products or the standard algorithm.'));
+  const n=RI(r,20,90);const prime=[2,3,5,7].every(p=>n===p||n%p!==0);q.push(qChoice(`Is ${n} prime or composite?`,['Prime','Composite'],prime?0:1,'5.4A','factors','A composite number has more than two factors.'));
+  const x=RI(r,3,9),y=RI(r,2,6),z=RI(r,4,12);q.push(qNum(`Evaluate: ${z} × [${x} + ${y}]`,z*(x+y),'5.4F','expressions','Work inside brackets first.'));
+  const boxes=RI(r,6,12),per=RI(r,18,36),used=RI(r,20,80);q.push(qNum(`A school orders ${boxes} boxes with ${per} notebooks each, then uses ${used}. How many remain?`,boxes*per-used,'5.4B','multistep','Equation: boxes × per box − used.'));
+  const c=RI(r,220,780),d=RI(r,11,39);q.push(qNum(`Estimate ${c} × ${d} by rounding both factors to convenient tens. Enter a reasonable estimate.`,Math.round(c/10)*10*Math.round(d/10)*10,'5.3A','estimation','Round both factors, then multiply.'));
+  q.push(qReason('Explain how partial products show the meaning of the standard multiplication algorithm.','They split each factor by place value, multiply each part, then combine the products.','5.3B','multiplication'));
+ }
+ if(w===3){
+  const div=RI(r,12,24),quo=RI(r,21,75),rem=d===4?0:0;const dividend=div*quo;q.push(qNum(`${dividend} ÷ ${div} = ?`,quo,'5.3C','division','Estimate the quotient, then divide.'));
+  const div2=RI(r,11,19),quo2=RI(r,35,70);q.push(qNum(`${div2*quo2} ÷ ${div2} = ?`,quo2,'5.3C','division','Use multiplication to verify.'));
+  const seats=RI(r,12,24),students=seats*RI(r,12,35)+RI(r,1,seats-1);q.push(qNum(`${students} students ride buses that hold ${seats} each. How many buses are needed?`,Math.ceil(students/seats),'5.4B','division contexts','A remainder means another bus is needed.'));
+  const total=RI(r,1800,4800),groups=RI(r,12,24);q.push(qNum(`A warehouse packs ${total} items equally into ${groups} crates. About how many items per crate?`,Math.round((total/groups)/10)*10,'5.3A','estimation','Round to a convenient quotient.'));
+  const each=RI(r,14,28),teams=RI(r,8,18),left=RI(r,10,60);q.push(qNum(`A league has ${teams} teams with ${each} players each. ${left} players are absent. How many are present?`,teams*each-left,'5.4B','multistep','Multiply, then subtract.'));
+  q.push(qReason('How can multiplication verify a division answer?','Multiply quotient × divisor and include any remainder; the result should match the dividend.','5.3C','division'));
+ }
+ if(w===4){
+  const a=RD(r,1.2,8.4,1),b=RD(r,1.1,4.5,1);q.push(qNum(`${a.toFixed(1)} × ${b.toFixed(1)} = ?`,a*b,'5.3E','decimal multiplication','Estimate before multiplying.'));
+  const div=RI(r,2,9),quo=RD(r,1.2,9.5,2),tot=quo*div;q.push(qNum(`${tot.toFixed(2)} ÷ ${div} = ?`,quo,'5.3G','decimal division','Think: divisor × quotient = dividend.'));
+  const price=RD(r,2.5,9.5,2),qty=RI(r,2,7);q.push(qNum(`${qty} identical items cost $${(price*qty).toFixed(2)} total. Cost per item?`,price,'5.3G','decimal division','Total ÷ number of items.'));
+  const cm=RI(r,125,975);q.push(qNum(`${cm} cm = ? m`,cm/100,'5.7A','measurement','Move from centimeters to meters by dividing by 100.'));
+  const x=RD(r,1,9,2),y=RD(r,1,9,2);q.push(qChoice(`Without exact calculation, which is reasonable for ${x.toFixed(2)} × ${y.toFixed(2)}?`,['A value near '+Math.round(x*y),'A value near '+Math.round(x*y*100),'A negative value'],0,'5.3A','estimation','Use whole-number benchmarks.'));
+  q.push(qReason('Why can multiplying by a number less than 1 make a product smaller?','It takes only a fraction/part of the original amount.','5.3D','decimal multiplication'));
+ }
+ if(w===5){
+  const d1=[2,3,4,5,6][RI(r,0,4)],d2=[3,4,5,6,8][RI(r,0,4)],n1=RI(r,1,d1-1),n2=RI(r,1,d2-1);const l=d1*d2/gcd(d1,d2);const ans=n1*(l/d1)+n2*(l/d2);q.push(qText(`${n1}/${d1} + ${n2}/${d2} = ?`,fracString(ans,l),'5.3H','fraction addition','Find a common denominator, then add numerators.'));
+  const a=RI(r,1,5),b=RI(r,2,6);q.push(qChoice(`Which fraction is equivalent to ${a}/${b}?`,[`${a*2}/${b*2}`,`${a+2}/${b+2}`,`${a}/${b+2}`],0,'5.3H','fraction equivalence','Multiply numerator and denominator by the same number.'));
+  const n=RI(r,2,7),d=RI(r,n+1,10);q.push(qChoice(`Which benchmark is ${n}/${d} closest to?`,['0','1/2','1'],n/d<.25?0:n/d<.75?1:2,'5.3A','fraction estimation','Compare to 0, 1/2, and 1.'));
+  const d3=RI(r,2,7),d4=RI(r,2,7),n3=1,n4=1;const L=d3*d4/gcd(d3,d4),A=n3*(L/d3)+n4*(L/d4);q.push(qText(`A recipe uses 1/${d3} cup oil and 1/${d4} cup milk. How much liquid is that altogether?`,fracString(A,L),'5.3K','fraction addition','Use a common denominator.'));
+  q.push(qReason('Why can’t you add the denominators when adding fractions?','The denominator names the size of the parts; the parts must be renamed to the same size before combining numerators.','5.3H','fraction concepts'));
+ }
+ if(w===6){
+  const d1=[4,5,6,8][RI(r,0,3)],d2=[3,4,5,6][RI(r,0,3)],n1=RI(r,2,d1-1),n2=RI(r,1,Math.min(n1,d2-1));let L=d1*d2/gcd(d1,d2),A=n1*(L/d1)-n2*(L/d2);if(A<0){A=-A}q.push(qText(`${n1}/${d1} - ${n2}/${d2} = ?`,fracString(A,L),'5.3H','fraction subtraction','Use a common denominator.'));
+  const whole=RI(r,3,7),den=RI(r,3,8),sub=RI(r,1,den-1);q.push(qText(`${whole} - ${sub}/${den} = ?`,fracString(whole*den-sub,den),'5.3K','mixed fractions','Rename one whole as denominator/denominator.'));
+  const jars=RI(r,4,8),eachN=RI(r,1,3),eachD=RI(r,4,8);const usedN=RI(r,1,eachN),usedD=eachD;const totalN=jars*eachN-usedN;q.push(qText(`${jars} jars each contain ${eachN}/${eachD} liter. After ${usedN}/${usedD} liter is used, how much remains?`,fracString(totalN,eachD),'5.4B','multistep fractions','Multiply jars × amount, then subtract.'));
+  q.push(qChoice('A dot plot has values 1/2, 1/2, 3/4, 3/4, 3/4, 1. Which value occurs most often?',['1/2','3/4','1'],1,'5.9C','data','Count the frequency of each value.'));
+  q.push(qReason('A student got 3/4 − 1/2 = 2/2. Identify the error and correct it.','The fractions were not renamed with a common denominator. 1/2 = 2/4, so 3/4 − 2/4 = 1/4.','5.3H','error analysis'));
+ }
+ if(w===7){
+  const whole=RI(r,3,9),n=RI(r,1,4),d=RI(r,n+1,8);q.push(qText(`${whole} × ${n}/${d} = ?`,fracString(whole*n,d),'5.3I','fraction multiplication','Multiply the whole number by the numerator, keep the denominator, then simplify.'));
+  const den=RI(r,2,8),whole2=RI(r,2,7);q.push(qNum(`${whole2} ÷ 1/${den} = ?`,whole2*den,'5.3L','fraction division','How many 1/'+den+' pieces fit into '+whole2+' wholes?'));
+  const den2=RI(r,2,8),whole3=RI(r,2,6);q.push(qText(`1/${den2} ÷ ${whole3} = ?`,fracString(1,den2*whole3),'5.3J','fraction division','Split one unit fraction into equal smaller parts.'));
+  const people=RI(r,3,8),pizza=RI(r,2,6);q.push(qText(`${pizza} pizzas are shared equally by ${people} people. How much pizza per person?`,fracString(pizza,people),'5.3L','fraction division','Total amount ÷ number of people.'));
+  q.push(qReason('Why can 4 ÷ 1/2 equal 8 even though division often makes numbers smaller?','The question asks how many half-size pieces fit into 4 wholes; there are 8 halves.','5.3L','fraction division'));
+ }
+ if(w===8){
+  const a=RI(r,2,8),x=RI(r,1,6);q.push(qNum(`Rule: y = ${a}x. What is y when x = ${x}?`,a*x,'5.4C','patterns','Multiply x by the rule factor.'));
+  const add=RI(r,3,9);q.push(qChoice(`Table rule: y = x + ${add}. Is the pattern additive or multiplicative?`,['Additive','Multiplicative'],0,'5.4D','patterns','The same amount is added each time.'));
+  const gross=RI(r,450,850),tax=RI(r,35,95);q.push(qNum(`Gross pay is $${gross}. Deductions are $${tax}. Net pay?`,gross-tax,'5.10B','finance','Net = gross − deductions.'));
+  const income=RI(r,600,1000),rent=RI(r,220,380),food=RI(r,90,180),other=RI(r,80,170);q.push(qNum(`Monthly income is $${income}. Expenses are rent $${rent}, food $${food}, other $${other}. Money left?`,income-rent-food-other,'5.10F','finance','Income − total expenses.'));
+  const e=RI(r,3,9),f=RI(r,2,7),g=RI(r,2,8);q.push(qNum(`Evaluate: [${e}+${f}] × ${g}`, (e+f)*g,'5.4F','expressions','Evaluate grouping first.'));
+  q.push(qReason('If expenses exceed income, name two mathematically valid ways to repair the budget.','Reduce one or more expenses and/or increase income; the new total expenses must be no greater than income.','5.10E','finance'));
+ }
+ if(w===9){
+  const l=RI(r,4,12),wd=RI(r,3,10),h=RI(r,2,8);q.push(qNum(`Rectangular prism: ${l} × ${wd} × ${h}. Volume?`,l*wd*h,'5.6B','volume','V = l × w × h.'));
+  const l2=RI(r,8,18),w2=RI(r,4,12);q.push(qNum(`Rectangle length ${l2}, width ${w2}. Perimeter?`,2*(l2+w2),'5.4H','perimeter','P = 2l + 2w.'));
+  const base=RI(r,12,48),height=RI(r,2,9);q.push(qNum(`A prism has base area ${base} square units and height ${height}. Volume?`,base*height,'5.4G','volume','V = B × h.'));
+  const meters=RI(r,2,9);q.push(qNum(`${meters} meters = ? centimeters`,meters*100,'5.7A','measurement','1 meter = 100 centimeters.'));
+  q.push(qChoice('Which statement is always true?',['Every square is a rectangle.','Every rectangle is a square.','Every triangle is a quadrilateral.'],0,'5.5A','geometry','Use nested categories: a square has all rectangle properties plus more.'));
+  q.push(qReason('Why is volume measured in cubic units instead of square units?','Volume counts three-dimensional unit cubes filling a solid, while square units measure two-dimensional area.','5.6A','volume'));
+ }
+ if(w===10){
+  const x=RI(r,1,9),y=RI(r,1,9);q.push(qText(`Write the ordered pair for a point ${x} units right and ${y} units up from the origin.`,`(${x},${y})`,'5.8B','coordinates','x first, then y.'));
+  const mult=RI(r,2,5),xx=RI(r,1,5);q.push(qText(`Rule y=${mult}x. Give the ordered pair when x=${xx}.`,`(${xx},${mult*xx})`,'5.8C','coordinates','Compute y, then write (x,y).'));
+  q.push(qChoice('Which graph is best for paired numerical data such as hours studied and test score?',['Bar graph','Scatterplot','Frequency table only'],1,'5.9B','data','Paired numerical data are represented with a scatterplot.'));
+  q.push(qChoice('A stem-and-leaf plot shows 12, 14, 14, 18, 21. What is the mode?',['12','14','18'],1,'5.9C','data','The mode occurs most often.'));
+  q.push(qReason('Explain why (3,7) and (7,3) are different points.','Ordered pairs are directional: the first number gives horizontal x movement and the second gives vertical y movement.','5.8A','coordinates'));
+ }
+ if(w===11){
+  const mix=[0,1,2,3,4,5,6,7,8,9,10];const picks=[];for(let i=0;i<6;i++)picks.push(mix[RI(r,0,mix.length-1)]);return getMixedQuestions(picks,r);
+ }
+ const want=d===4?Math.min(q.length,8):Math.min(q.length,6);return q.slice(0,want);
 }
-function key(day,section){return day+'-'+section+'-'+today()}
-function getProblems(day,section,count,skill,context){const k=key(day,section);if(!state.generated[k]){const lvl=difficulty(skill);state.generated[k]=Array.from({length:count},(_,i)=>({...genProblem(skill,lvl,context,i),id:k+'-'+i,level:lvl,section}));safeSet()}return state.generated[k]}
-function addMistake(q){let m=state.mistakes.find(x=>x.id===q.id);if(m){m.misses=(m.misses||1)+1;return}state.mistakes.push({id:q.id,prompt:q.prompt,answer:q.answer,hint:q.hint,skill:q.skill,nextReview:plusDays(2),stage:0,resolved:false,misses:1})}
-function record(q,correct,input,isExit){const s=state.skills[q.skill]||(state.skills[q.skill]={attempts:0,correct:0,exitAttempts:0,exitCorrect:0});s.attempts++;if(correct)s.correct++;if(isExit){s.exitAttempts++;if(correct)s.exitCorrect++}state.history.unshift({date:new Date().toLocaleString(),skill:q.skill,prompt:q.prompt,answer:q.answer,input,correct,isExit});state.history=state.history.slice(0,120);safeSet();updateDue()}
-function renderSet(id,qs,{hints=true,exit=false}={}){const box=document.getElementById(id);box.innerHTML=qs.map((q,i)=>'<div class="math-problem" data-qid="'+esc(q.id)+'"><div class="num">'+(exit?'Exit ':'Problem ')+(i+1)+' • '+esc(q.skill)+'</div><p>'+esc(q.prompt)+'</p><input class="answer-input small" placeholder="Answer" inputmode="decimal"><div class="btnrow"><button class="small-btn primary checkmath" type="button">Check</button></div><div class="feedback"></div></div>').join('');box.querySelectorAll('.math-problem').forEach(card=>{let tries=0;card.querySelector('.checkmath').addEventListener('click',()=>{const q=qs.find(x=>x.id===card.dataset.qid),raw=card.querySelector('input').value.trim(),fb=card.querySelector('.feedback');if(!raw){fb.className='feedback retry';fb.textContent='Enter an answer first.';return}const v=num(raw);tries++;if(v!==null&&closeEnough(v,Number(q.answer))){fb.className='feedback good';fb.textContent=exit?'Correct. Exit score recorded.':'Correct. Explain the method before moving on.';record(q,true,v,exit)}else{addMistake(q);record(q,false,v,exit);fb.className='feedback retry';fb.textContent=(!exit&&hints&&tries>=2)?'Try again. Hint: '+q.hint:'Not yet. Try again.'}})})}
-
-function renderStory(hostId,stories){
- const host=document.getElementById(hostId);
- host.innerHTML=stories.map((s,i)=>`<div class="question story" data-answer="${s.answer}" data-hint="${esc(s.hint)}"><strong>${i+1}. ${esc(s.prompt)}</strong><div class="plan-box"><div class="label">Plan</div><textarea class="plan" placeholder="What do I know?\nWhat do I need to find?\nWhat operations will I use?\nEstimate:"></textarea></div><input class="answer-input small result" placeholder="Final answer" inputmode="decimal" style="margin-top:7px"><textarea class="explain" placeholder="Explain why your answer makes sense." style="margin-top:7px"></textarea><div class="btnrow"><button class="small-btn primary storycheck" type="button">Check final answer</button></div><div class="feedback"></div></div>`).join('');
- host.querySelectorAll('.story').forEach(card=>{let tries=0;card.querySelector('.storycheck').addEventListener('click',()=>{const v=num(card.querySelector('.result').value),ans=Number(card.dataset.answer),fb=card.querySelector('.feedback');tries++;if(v!==null&&closeEnough(v,ans)){fb.className='feedback good';fb.textContent='Correct. Now make sure your explanation names the operations you used.'}else{fb.className='feedback retry';fb.textContent=tries>=2?'Not yet. Hint: '+card.dataset.hint:'Not yet. Re-read your plan and estimate.'}})})
+function getMixedQuestions(picks,r){const bank=[];
+ const oldW=state.week,oldD=state.day,oldV=state.setVersion[oldW+'-'+oldD]||0;
+ for(const w of picks){const fakeStateWeek=state.week,fakeDay=state.day;state.week=w;state.day=RI(r,0,4);const key=state.week+'-'+state.day;if(state.setVersion[key]===undefined)state.setVersion[key]=0;const qs=getQuestions(w,state.day);if(qs.length)bank.push(qs[RI(r,0,qs.length-1)]);state.week=fakeStateWeek;state.day=fakeDay}
+ state.week=oldW;state.day=oldD;state.setVersion[oldW+'-'+oldD]=oldV;return bank.slice(0,6);
 }
-
-const tueStories=[
- {prompt:'You have a 50.00-credit budget. A robe repair costs 12.75, a notebook costs 8.40, and two identical ink bottles cost 4.25 each. How much money remains after all purchases?',answer:20.35,hint:'Find the cost of two ink bottles first, add all spending, then subtract from 50.00.'},
- {prompt:'Three students split the cost of a 27.60-credit reference book equally. One student also buys a 3.45-credit bookmark. How much does that student spend altogether?',answer:12.65,hint:'Divide 27.60 by 3, then add 3.45.'},
- {prompt:'A supply cart has 18.50 meters of cord. It uses 6.75 meters for one project and 4.80 meters for another. How many meters remain?',answer:6.95,hint:'Add the two amounts used, then subtract from 18.50.'}
+function keyFor(){return state.week+'-'+state.day}
+function getLessonMeta(){const w=weeks[state.week];return {w,title:w.title,teks:w.teks.join(', '),mode:dayModes[state.day][0],routine:dayModes[state.day][1],focus:w.focus[state.day]}}
+function renderSelectors(){
+ const ws=document.getElementById('weekSelector');ws.innerHTML=weeks.map((w,i)=>`<button type="button" data-week="${i}" class="${i===state.week?'active':''}">W${i+1}</button>`).join('');ws.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.week=Number(b.dataset.week);state.day=0;state.focusStep=0;save();renderAll()});
+ const ds=document.getElementById('daySelector');ds.innerHTML=days.map((d,i)=>`<button type="button" data-day="${i}" class="${i===state.day?'active':''}">${d.slice(0,3)}</button>`).join('');ds.querySelectorAll('button').forEach(b=>b.onclick=()=>{state.day=Number(b.dataset.day);state.focusStep=0;save();renderAll()});
+}
+function renderLesson(){const host=document.getElementById('lessonHost'),m=getLessonMeta(),qs=getQuestions(state.week,state.day);const k=keyFor();const done=!!state.completed[k];
+ host.innerHTML=`<div class="assignmentHead"><div><div class="label">Week ${state.week+1} • ${m.mode}</div><h2>${esc(m.title)}</h2><div class="teks">TEKS: ${esc(m.teks)}</div></div><div class="tag">${done?'Completed':'In progress'}</div></div><div class="stack" id="lessonStack">
+ <section class="block"><div class="blockHead"><h3>1. Retrieval / Prerequisite</h3><span class="step">5 minutes</span></div><p>${esc(m.w.prereq)}</p><div class="callout"><strong>Today:</strong> ${esc(m.focus)}</div>${renderWarmup(state.week)}</section>
+ <section class="block"><div class="blockHead"><h3>2. Mini Lesson</h3><span class="step">10 minutes</span></div>${miniLesson(state.week,state.day)}</section>
+ <section class="block"><div class="blockHead"><h3>3. Guided → Independent Practice</h3><span class="step">20 minutes</span></div><p>Do not race. Estimate first when sensible. Show a model, equation, or written reasoning on at least two problems.</p><div id="questionHost"></div><div class="row" style="margin-top:8px"><button class="btn" id="newSet">Generate a fresh set</button></div></section>
+ <section class="block"><div class="blockHead"><h3>4. Application / Explain</h3><span class="step">10 minutes</span></div><div class="question"><strong>Explain one problem as if teaching a classmate.</strong><textarea class="answer" data-save="explain-${k}" placeholder="I knew to... because..."></textarea></div><div class="question"><strong>What mistake would be easiest to make today?</strong><textarea class="answer" data-save="mistake-${k}" placeholder="A common mistake would be..."></textarea></div></section>
+ <section class="block"><div class="blockHead"><h3>5. Exit Ticket</h3><span class="step">5 minutes • no hints</span></div><div class="callout"><strong>Mastery target:</strong> ${esc(m.w.mastery)}</div><div id="exitHost"></div></section>
+ </div><div class="complete"><span class="label">Parent/teacher check</span><label><input id="completeBox" type="checkbox" ${done?'checked':''}> ${days[state.day]} complete</label></div>`;
+ bindSaved();renderQuestions('questionHost',qs.slice(0,Math.max(3,qs.length-1)),false);renderQuestions('exitHost',qs.slice(-2),true);
+ document.getElementById('newSet').onclick=()=>{state.setVersion[k]=(state.setVersion[k]||0)+1;save();renderLesson();renderParent()};document.getElementById('completeBox').onchange=e=>{state.completed[k]=e.target.checked;save();renderProgress();renderLesson()};applyFocus();
+}
+function renderWarmup(w){const items={0:['42 × 6','560 ÷ 8','0.4 vs 0.39'],1:['7 × 8','3.6 + 1.2','Estimate 18.9 + 6.1'],2:['8 × 7','54 ÷ 6','Write 420 as 42 tens'],3:['9 × 6','96 ÷ 8','Estimate 748 ÷ 12'],4:['0.6 vs 0.57','8 × 9','18.72 ÷ 6 estimate'],5:['3/4 = ?/8','1/2 vs 3/5','6 × 7'],6:['5/6 − 1/6','3/4 = ?/12','Estimate 2 1/4 − 1'],7:['How many halves in 3?','4 × 3/5 model','6 × 8'],8:['Rule y=3x, x=4','600−275','Gross vs net'],9:['Area 8×5','3 m = ? cm','Name one rectangle property'],10:['Plot (2,5) mentally','Mode of 2,3,3,4','Rule y=x+4'],11:['0.6 vs 0.57','36 ÷ 1/4','V=8×5×3']}[w]||[];return '<div class="row">'+items.map(x=>`<span class="chip" style="background:#eef2f7;color:#344155">${esc(x)}</span>`).join('')+'</div>'}
+function miniLesson(w,d){const text=[
+ ['A decimal digit has meaning because of its position. Write trailing zeros when comparing: 4.57 = 4.570.','Expanded notation names the value of each digit, not just the digit itself.','Compare from the greatest place first. Stop at the first place where the digits differ.','For rounding, identify the target place, then inspect the digit immediately to its right.','Friday is retrieval: no notes until after the first attempt.'],
+ ['For addition/subtraction, align place values—not merely the last digits.','Estimate first to catch misplaced decimal points.','An area model shows why tenths × tenths produces hundredths.','Money contexts require both accurate computation and a reasonableness check.','Correct every error and name whether it was place value, operation choice, or arithmetic.'],
+ ['Partial products make the place-value structure visible before compression into the standard algorithm.','Prime means exactly two positive factors; composite means more than two.','The standard algorithm must still preserve place value.','Grouping symbols tell you what is treated as one quantity first.','A correct product is not enough: verify by estimation.'],
+ ['Division asks how many groups or how much in each group.','Partial quotients subtract useful multiples of the divisor.','The standard algorithm compresses repeated place-value reasoning.','Remainders must be interpreted in context; sometimes they force another group.','Verify division using multiplication.'],
+ ['Decimal multiplication is whole-number multiplication plus place-value reasoning.','Use estimates to reject answers 10× or 100× too large.','Decimal division can be checked by multiplying quotient × divisor.','Conversions inside metric units are base-ten relationships.','Mixing operations tests whether understanding transfers.'],
+ ['Equivalent fractions name the same point with different-sized pieces.','A common denominator creates equal-sized pieces before addition.','Add numerators only after denominators match.','Use 0, 1/2, and 1 as benchmarks to judge reasonableness.','Friday requires a model or explanation for at least one problem.'],
+ ['Subtraction with unlike denominators uses the same renaming idea as addition.','Mixed numbers may require regrouping one whole into fractional parts.','Multistep fraction problems require operation planning before computation.','Data displays can contain fractions and decimals; read the scale carefully.','Constructed response: model → equation → answer → justification.'],
+ ['Whole × fraction means repeated groups of the fraction.','Whole ÷ unit fraction asks how many small pieces fit into the whole.','Unit fraction ÷ whole splits one fractional piece into equal smaller parts.','Quotients can be larger than the dividend when the divisor is less than 1.','On Friday, every division answer should have a model or sentence explanation.'],
+ ['Additive patterns repeatedly add; multiplicative patterns repeatedly multiply or scale.','Input-output tables can be represented with rules/equations.','Gross income is before deductions; net income is after deductions.','A balanced budget has expenses no greater than income.','Friday combines a pattern task with a budget decision.'],
+ ['Area counts square units; volume counts cubic units.','Build prisms in layers to see why volume = base area × height.','V=lwh and V=Bh describe the same structure for rectangular prisms.','Shape categories are nested: squares satisfy all rectangle properties.','Friday design task should include units and a reasonableness explanation.'],
+ ['Coordinates are ordered: x first, y second.','Quadrant I uses positive x and positive y values.','Rules create ordered pairs that can be graphed.','Choose a display based on the data type: categorical vs numerical vs paired numerical.','Friday requires both plotting and interpretation.'],
+ ['Cumulative review uses unfamiliar contexts to test transfer.','Do not relearn everything at once; identify the weakest high-leverage skill.','Fractions and expressions are mixed intentionally.','Geometry and coordinates return after spacing.','End check: compare skill-by-skill improvement, not just one total score.']
+ ];return `<div class="paper"><p>${esc(text[w][d])}</p></div>`}
+function renderQuestions(hostId,qs,exit){const host=document.getElementById(hostId);host.innerHTML=qs.map((q,i)=>questionHTML(q,i,exit)).join('');host.querySelectorAll('.qcard').forEach((card,i)=>bindQuestion(card,qs[i],exit))}
+function questionHTML(q,i,exit){let control='';if(q.type==='choice')control=`<div class="choices">${q.choices.map((c,j)=>`<button class="choice" data-choice="${j}" type="button">${esc(c)}</button>`).join('')}</div>`;else if(q.type==='reason')control=`<textarea class="answer" placeholder="Write a complete explanation."></textarea><div class="row"><button class="miniBtn primary checkReason" type="button">Save response</button></div>`;else control=`<input class="answer" type="text" inputmode="decimal" placeholder="Answer"><div class="row"><button class="miniBtn primary checkQ" type="button">Check</button></div>`;return `<div class="question qcard" data-i="${i}"><div class="meta">${esc(q.teks)} • ${esc(q.skill)}${exit?' • EXIT':''}</div><strong>${esc(q.prompt)}</strong>${control}${q.work?'<div class="work"><textarea placeholder="Show work / model / equation"></textarea></div>':''}<div class="feedback"></div></div>`}
+function bindQuestion(card,q,exit){const fb=card.querySelector('.feedback');if(q.type==='choice'){card.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{card.querySelectorAll('.choice').forEach(x=>x.classList.remove('ok','no'));const c=Number(b.dataset.choice)===q.correct;b.classList.add(c?'ok':'no');fb.className='feedback '+(c?'good':'bad');fb.textContent=c?'Correct.':exit?'Incorrect. Record the error and correct it.':'Not yet. Try again.';record(q,c,b.textContent,exit)})}else if(q.type==='reason'){card.querySelector('.checkReason').onclick=()=>{const v=card.querySelector('.answer').value.trim();if(!v){fb.className='feedback bad';fb.textContent='Write an explanation first.';return}state.answers['reason-'+Date.now()]=v;save();fb.className='feedback good';fb.textContent='Saved. Parent checks reasoning against the guide.'}}else{card.querySelector('.checkQ').onclick=()=>{const raw=card.querySelector('.answer').value.trim();if(!raw){fb.className='feedback bad';fb.textContent='Enter an answer first.';return}let c=false;if(q.type==='num')c=close(parseVal(raw),q.answer);else c=normalizeText(raw)===normalizeText(q.answer);fb.className='feedback '+(c?'good':'bad');fb.textContent=c?'Correct.':exit?'Incorrect. Add this to corrections, then retry after reviewing.':('Not yet. '+q.hint);record(q,c,raw,exit)}}}
+function normalizeText(s){return String(s).toLowerCase().replace(/\s+/g,'').replace(/[<>]/g,'').replace(/\.?0+(?=,|$)/g,'')}
+function record(q,correct,input,exit){const h={time:Date.now(),week:state.week,day:state.day,teks:q.teks,skill:q.skill,prompt:q.prompt,answer:q.display,input:String(input),correct,exit};state.history.unshift(h);if(state.history.length>250)state.history.length=250;const s=state.skills[q.skill]||(state.skills[q.skill]={a:0,c:0});s.a++;if(correct)s.c++;if(!correct&&!state.corrections.some(x=>x.prompt===q.prompt&&x.week===state.week)){state.corrections.push({...h,resolved:false})}save();renderParent()}
+function bindSaved(){document.querySelectorAll('[data-save]').forEach(el=>{const k=el.dataset.save;if(state.answers[k]!==undefined)el.value=state.answers[k];el.oninput=()=>{state.answers[k]=el.value;save()}})}
+function renderProgress(){const vals=days.map((_,d)=>!!state.completed[state.week+'-'+d]);const c=vals.filter(Boolean).length;document.getElementById('progressText').textContent=c+' / 5';document.getElementById('progressBar').style.width=(c/5*100)+'%'}
+const loadCopy={light:'Light: homework first → full lesson if attention is good. Stop near 50–60 total minutes.',normal:'Normal: 10-minute reset → school homework → 5-minute movement → one lesson sequence. Cap near 60 minutes.',heavy:'Heavy: school homework is primary. Do only Retrieval + Exit Ticket, then stop.'};
+function renderLoad(){document.getElementById('loadText').textContent=loadCopy[state.load];document.querySelectorAll('[data-load]').forEach(b=>b.classList.toggle('active',b.dataset.load===state.load))}
+document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{state.load=b.dataset.load;save();renderLoad()});
+function applyFocus(){document.body.classList.toggle('focus',state.focus);document.getElementById('focusToggle').textContent=state.focus?'On':'Off';document.getElementById('focusToggle').classList.toggle('active',state.focus);const banner=document.getElementById('focusBanner');banner.classList.toggle('show',state.focus);const blocks=[...document.querySelectorAll('#lessonStack .block')];if(!blocks.length)return;state.focusStep=Math.max(0,Math.min(state.focusStep,blocks.length-1));blocks.forEach((b,i)=>b.classList.toggle('focusCurrent',!state.focus||i===state.focusStep));document.getElementById('focusTitle').textContent='Focus block '+(state.focusStep+1)+' of '+blocks.length;document.getElementById('focusDesc').textContent=blocks[state.focusStep].querySelector('h3')?.textContent||'';document.getElementById('focusBack').disabled=state.focusStep===0;document.getElementById('focusNext').textContent=state.focusStep===blocks.length-1?'Finish':'Next';save()}
+document.getElementById('focusToggle').onclick=()=>{state.focus=!state.focus;applyFocus()};document.getElementById('focusExit').onclick=()=>{state.focus=false;applyFocus()};document.getElementById('focusBack').onclick=()=>{state.focusStep=Math.max(0,state.focusStep-1);applyFocus()};document.getElementById('focusNext').onclick=()=>{const blocks=[...document.querySelectorAll('#lessonStack .block')];if(state.focusStep>=blocks.length-1)state.focus=false;else state.focusStep++;applyFocus()};
+function renderCourse(){const host=document.getElementById('weekGrid');host.innerHTML=weeks.map((w,i)=>`<div class="weekCard ${i===state.week?'current':''}"><div class="wk">Week ${i+1}</div><h3>${esc(w.title)}</h3><div class="teks">${esc(w.teks.join(' • '))}</div><p><b>Prerequisite:</b> ${esc(w.prereq)}</p><p><b>Mastery:</b> ${esc(w.mastery)}</p><button class="miniBtn" data-jump="${i}">Open week</button></div>`).join('');host.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{state.week=Number(b.dataset.jump);state.day=0;save();showView('today');renderAll()})}
+const diagQuestions=[
+ {cat:'Fact fluency',q:'8 × 7 = ?',a:56,type:'num'},{cat:'Fact fluency',q:'63 ÷ 9 = ?',a:7,type:'num'},{cat:'Fact fluency',q:'6 × 8 = ?',a:48,type:'num'},{cat:'Fact fluency',q:'72 ÷ 8 = ?',a:9,type:'num'},
+ {cat:'Grade 4 division',q:'864 ÷ 6 = ?',a:144,type:'num'},{cat:'Grade 4 division',q:'1,248 ÷ 4 = ?',a:312,type:'num'},{cat:'Grade 4 division',q:'936 ÷ 8 = ?',a:117,type:'num'},{cat:'Grade 4 division',q:'1,575 ÷ 5 = ?',a:315,type:'num'},
+ {cat:'Decimal place value',q:'Which is greater: 0.6 or 0.57?',a:'0.6',type:'text'},{cat:'Decimal place value',q:'Round 4.386 to the nearest hundredth.',a:4.39,type:'num'},{cat:'Decimal place value',q:'Write 3.407 in expanded form.',a:'3+4/10+7/1000',type:'text'},{cat:'Decimal place value',q:'Order least to greatest: 2.5, 2.05, 2.505',a:'2.05,2.5,2.505',type:'text'},
+ {cat:'Fraction equivalence',q:'3/4 = ?/8',a:6,type:'num'},{cat:'Fraction equivalence',q:'Which is greater: 2/3 or 3/5?',a:'2/3',type:'text'},{cat:'Fraction equivalence',q:'1/2 + 1/4 = ?',a:0.75,type:'num'},{cat:'Fraction equivalence',q:'6/8 simplified = ?',a:'3/4',type:'text'}
 ];
-const thuStories=[
- {prompt:'A player makes 5 three-pointers, 7 two-pointers, and 4 free throws. How many points does the player score?',answer:33,hint:'Multiply each shot type by its value, then add.'},
- {prompt:'A team scores 24 points in the first quarter, 19 in the second, 22 in the third, and 27 in the fourth. It loses 8 points because an earlier score was recorded incorrectly. What is the corrected final score?',answer:84,hint:'Add all four quarters, then subtract 8.'},
- {prompt:'A practice session is 60 minutes. Warm-up takes 8.5 minutes, shooting takes 18.75 minutes, and defense takes 16.25 minutes. How many minutes remain for scrimmage?',answer:16.5,hint:'Add the first three activities, then subtract from 60.'}
-];
-
-function renderMath(){
- renderSet('tueSpiral',getProblems('tue','spiral',4,'decimal','A Hogwarts supply'));
- renderSet('tueGuided',getProblems('tue','guided',6,'decimal','A Hogwarts supply'),{hints:true});
- renderSet('tueIndependent',getProblems('tue','ind',6,'decimal','A Hogwarts supply'),{hints:false});
- renderSet('tueExit',getProblems('tue','exit',4,'decimal','A Hogwarts supply'),{hints:false,exit:true});
- renderStory('tueStories',tueStories);
- renderSet('thuSpiral',getProblems('thu','spiral',4,'multistep','A basketball item'));
- renderSet('thuGuided',getProblems('thu','guided',6,'multistep','A basketball item'),{hints:true});
- renderSet('thuIndependent',getProblems('thu','ind',6,'multistep','A basketball item'),{hints:false});
- renderSet('thuExit',getProblems('thu','exit',4,'multistep','A basketball item'),{hints:false,exit:true});
- renderStory('thuStories',thuStories);
- renderSet('weeklyExit',getProblems('fri','weekly',3,'decimal','A weekly review item'),{hints:false,exit:true});
-}
-
-function dueMistakes(){const t=today();return state.mistakes.filter(m=>!m.resolved&&m.nextReview<=t)}
-function updateDue(){document.getElementById('dueCount').textContent=dueMistakes().length;renderFridayReview()}
-function renderFridayReview(){const host=document.getElementById('fridayReview'),due=dueMistakes();if(!due.length){host.innerHTML='<div class="callout"><strong>No mistakes due.</strong> Redo one difficult Tuesday or Thursday problem and explain the method aloud.</div>';return}const m=due[0];host.innerHTML='<div class="math-problem"><div class="num">Spaced review • '+esc(m.skill)+'</div><p>'+esc(m.prompt)+'</p><input class="answer-input small" id="reviewInput" placeholder="Answer"><div class="btnrow"><button class="small-btn primary" id="reviewCheck" type="button">Check</button></div><div class="feedback" id="reviewFeedback"></div></div>';document.getElementById('reviewCheck').addEventListener('click',()=>{const raw=document.getElementById('reviewInput').value.trim(),fb=document.getElementById('reviewFeedback'),v=num(raw);if(v!==null&&closeEnough(v,Number(m.answer))){m.stage=(m.stage||0)+1;if(m.stage>=3)m.resolved=true;else m.nextReview=plusDays(m.stage===1?4:7);safeSet();fb.className='feedback good';fb.textContent=m.resolved?'Correct. Mistake retired.':'Correct. It will return later for another memory check.';updateDue();renderDashboard()}else{m.nextReview=today();safeSet();fb.className='feedback retry';fb.textContent='Not yet. Hint: '+m.hint}})}
-
-function applyFocus(){document.body.classList.toggle('focus',!!state.focus);document.getElementById('focusToggle').textContent=state.focus?'On':'Off';document.getElementById('focusToggle').classList.toggle('active',!!state.focus);document.getElementById('focusBanner').classList.toggle('show',!!state.focus);const day=document.getElementById('day'+state.day),items=[...day.querySelectorAll('.lesson-block')],max=Math.max(0,items.length-1);state.focusStep[state.day]=Math.min(Number(state.focusStep[state.day]||0),max);items.forEach((x,i)=>x.classList.toggle('focus-current',!state.focus||i===Number(state.focusStep[state.day])));document.getElementById('focusTitle').textContent='Focus block '+(Number(state.focusStep[state.day])+1)+' of '+items.length;document.getElementById('focusDesc').textContent=state.focus?'Only this classroom block is visible.':'';document.getElementById('focusBack').disabled=Number(state.focusStep[state.day])<=0;document.getElementById('focusNext').textContent=Number(state.focusStep[state.day])>=max?'Finish focus':'Next block';safeSet()}
-document.getElementById('focusToggle').addEventListener('click',()=>{state.focus=!state.focus;applyFocus()});document.getElementById('focusExit').addEventListener('click',()=>{state.focus=false;applyFocus()});document.getElementById('focusBack').addEventListener('click',()=>{state.focusStep[state.day]=Math.max(0,Number(state.focusStep[state.day]||0)-1);applyFocus()});document.getElementById('focusNext').addEventListener('click',()=>{const items=document.getElementById('day'+state.day).querySelectorAll('.lesson-block'),max=Math.max(0,items.length-1);if(Number(state.focusStep[state.day])>=max)state.focus=false;else state.focusStep[state.day]=Number(state.focusStep[state.day]||0)+1;applyFocus()});document.getElementById('goReview').addEventListener('click',()=>{showDay(4);document.getElementById('day4').scrollIntoView({behavior:'smooth'})});
-
-// movement
-let moveInterval=null,moveStartTime=null,remain=300;
-function drawMove(){document.getElementById('moveTimer').textContent=Math.floor(remain/60)+':'+String(remain%60).padStart(2,'0')}
-function stopMove(){if(moveInterval){clearInterval(moveInterval);moveInterval=null}}
-function renderTrials(){const host=document.getElementById('trialList');if(!state.moveTrials.length){host.innerHTML='<p style="font-size:11.5px;color:var(--muted)">No trials yet.</p>';return}const best=Math.min(...state.moveTrials);host.innerHTML=state.moveTrials.map((t,i)=>'<div class="schedule" style="display:flex;justify-content:space-between;margin-top:5px"><span>Trial '+(i+1)+'</span><strong>'+t+' sec'+(t===best?' • best':'')+'</strong></div>').join('')}
-document.getElementById('moveStart').addEventListener('click',()=>{if(state.moveTrials.length>=3){document.getElementById('moveFeedback').className='feedback retry';document.getElementById('moveFeedback').textContent='Three trials is enough data.';return}stopMove();remain=300;moveStartTime=Date.now();drawMove();document.getElementById('moveFeedback').textContent='Trial running.';moveInterval=setInterval(()=>{const e=Math.floor((Date.now()-moveStartTime)/1000);remain=Math.max(0,300-e);drawMove();if(remain<=0){stopMove();document.getElementById('moveFeedback').className='feedback retry';document.getElementById('moveFeedback').textContent='Five minutes reached.'}},250)});
-document.getElementById('moveDone').addEventListener('click',()=>{const fb=document.getElementById('moveFeedback');if(!moveInterval||!moveStartTime){fb.className='feedback retry';fb.textContent='Start a trial first.';return}const e=Math.max(1,Math.min(300,Math.round((Date.now()-moveStartTime)/1000)));stopMove();moveStartTime=null;remain=300;drawMove();state.moveTrials.push(e);safeSet();renderTrials();fb.className='feedback good';fb.textContent='Recorded '+e+' seconds. That is evidence.'});
-document.getElementById('moveReset').addEventListener('click',()=>{stopMove();moveStartTime=null;remain=300;drawMove();document.getElementById('moveFeedback').textContent='Timer reset.'});
-
-// parent
+function renderDiag(){const host=document.getElementById('diagHost');host.innerHTML=diagQuestions.map((x,i)=>`<div class="question"><div class="meta">${esc(x.cat)}</div><strong>${i+1}. ${esc(x.q)}</strong><input class="answer diagInput" data-di="${i}" placeholder="Answer"><div class="feedback"></div></div>`).join('')+`<div class="card" style="grid-column:1/-1"><button class="btn primary" id="scoreDiag">Score diagnostic</button></div>`;document.getElementById('scoreDiag').onclick=scoreDiag}
+function scoreDiag(){const cats={};document.querySelectorAll('.diagInput').forEach(inp=>{const i=Number(inp.dataset.di),x=diagQuestions[i],raw=inp.value.trim(),ok=x.type==='num'?close(parseVal(raw),Number(x.a)):normalizeText(raw)===normalizeText(x.a);const c=cats[x.cat]||(cats[x.cat]={c:0,t:0});c.t++;if(ok)c.c++;const fb=inp.parentElement.querySelector('.feedback');fb.className='feedback '+(ok?'good':'bad');fb.textContent=ok?'Correct.':'Review this skill.'});state.diag=cats;save();renderDiagResult();renderParent()}
+function renderDiagResult(){const host=document.getElementById('diagResult');if(!state.diag){host.innerHTML='';return}const rows=Object.entries(state.diag).map(([k,v])=>[k,Math.round(v.c/v.t*100)]);const low=[...rows].sort((a,b)=>a[1]-b[1])[0];host.innerHTML=`<div class="diagnosticResult"><div class="label">Diagnostic profile</div><h3 style="margin:4px 0">Highest-priority gap: ${esc(low[0])}</h3>${rows.map(([k,p])=>`<div class="risk"><div><b>${esc(k)}</b><div class="track"><div class="bar" style="width:${p}%"></div></div></div><span class="${p<75?'low':p<90?'mid':'high'}">${p}%</span></div>`).join('')}<p class="smallText">Planning rule: below about 80% should receive 10 minutes of targeted review before the day's Grade 5 lesson.</p></div>`}
+document.getElementById('startDiag').onclick=renderDiag;document.getElementById('resetDiag').onclick=()=>{state.diag=null;save();document.getElementById('diagHost').innerHTML='';renderDiagResult();renderParent()};
 function secret(){return String.fromCharCode(49,57,54,51)}
-document.getElementById('unlockParent').addEventListener('click',()=>{const fb=document.getElementById('parentFeedback');if(document.getElementById('parentPassword').value===secret()){document.getElementById('parentLock').style.display='none';document.getElementById('parentContent').classList.add('show');renderDashboard()}else{fb.className='feedback retry';fb.textContent='Incorrect password.'}});
-function renderDashboard(){const days=state.completed.filter(Boolean).length,totalExit=Object.values(state.skills).reduce((a,s)=>a+(s.exitAttempts||0),0),correctExit=Object.values(state.skills).reduce((a,s)=>a+(s.exitCorrect||0),0);document.getElementById('dashDays').textContent=days+'/5';document.getElementById('dashExit').textContent=totalExit?Math.round(correctExit/totalExit*100)+'%':'—';document.getElementById('dashDue').textContent=dueMistakes().length;document.getElementById('dashMove').textContent=state.moveTrials.length?Math.min(...state.moveTrials)+'s':'—';const rows=Object.entries(state.skills).filter(([k,s])=>(s.attempts||0)>0).map(([k,s])=>[k,Math.round((s.correct||0)/(s.attempts||1)*100)]);document.getElementById('skillBars').innerHTML=rows.map(([k,p])=>'<div class="skill-row"><div class="skill-top"><span>'+esc(k)+'</span><span>'+p+'%</span></div><div class="skill-track"><div class="skill-bar" style="width:'+p+'%"></div></div></div>').join('')||'<p>No scored data yet.</p>';rows.sort((a,b)=>a[1]-b[1]);document.getElementById('parentRecommendation').textContent=rows.length?'Highest-value review: '+rows[0][0]+' ('+rows[0][1]+'%).':'Complete Tuesday or Thursday to generate a mastery recommendation.';document.getElementById('mathHistory').innerHTML=state.history.slice(0,20).map(h=>'<p><strong>'+(h.correct?'✓':'✗')+' '+esc(h.skill)+(h.isExit?' • exit':'')+'</strong><br>'+esc(h.prompt)+'<br>Student: '+esc(h.input)+' | Answer: '+esc(h.answer)+'</p>').join('')||'<p>No math history yet.</p>'}
-document.getElementById('exportProgress').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='study-lab-v5-progress-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500);document.getElementById('backupFeedback').className='feedback good';document.getElementById('backupFeedback').textContent='Backup created.'});
-document.getElementById('importProgress').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.completed))throw new Error();state={...state,...o};safeSet();location.reload()}catch(err){document.getElementById('backupFeedback').className='feedback retry';document.getElementById('backupFeedback').textContent='Invalid Study Lab backup.'}};r.readAsText(f)});
-document.getElementById('resetProgress').addEventListener('click',()=>{if(confirm('Reset all Study Lab progress on this device?')){safeRemove();location.reload()}});
-
-setChoiceHandlers();renderMath();renderFridayReview();renderTrials();drawMove();renderLoad();updateProgress();updateDue();showDay(state.day);applyFocus();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+document.getElementById('unlockParent').onclick=()=>{const fb=document.getElementById('parentFeedback');if(document.getElementById('parentPassword').value===secret()){document.getElementById('parentLock').style.display='none';document.getElementById('parentContent').classList.add('show');renderParent()}else{fb.className='feedback bad';fb.textContent='Incorrect password.'}};
+function renderParent(){if(!document.getElementById('parentContent').classList.contains('show'))return;const weekDays=days.filter((_,d)=>state.completed[state.week+'-'+d]).length;document.getElementById('mDays').textContent=weekDays+'/5';const graded=state.history.filter(h=>h.correct!==undefined),avg=graded.length?Math.round(graded.filter(h=>h.correct).length/graded.length*100):null;document.getElementById('mAvg').textContent=avg===null?'—':avg+'%';const diagRows=state.diag?Object.entries(state.diag).map(([k,v])=>[k,Math.round(v.c/v.t*100)]):[];diagRows.sort((a,b)=>a[1]-b[1]);document.getElementById('mGaps').textContent=diagRows.length?diagRows[0][1]+'%':'—';const open=state.corrections.filter(x=>!x.resolved);document.getElementById('mCorrections').textContent=open.length;
+ const skills=Object.entries(state.skills).filter(([,v])=>v.a>0).map(([k,v])=>[k,Math.round(v.c/v.a*100)]).sort((a,b)=>a[1]-b[1]);document.getElementById('skillHost').innerHTML=skills.map(([k,p])=>`<div class="skillRow"><div class="skillTop"><span>${esc(k)}</span><span>${p}%</span></div><div class="skillBar"><div style="width:${p}%"></div></div></div>`).join('')||'<p class="smallText">No graded lesson data yet.</p>';
+ let rec='Complete the diagnostic first.';if(diagRows.length&&diagRows[0][1]<80)rec='Start each session with 10 minutes on '+diagRows[0][0]+' before new Grade 5 work.';else if(skills.length&&skills[0][1]<80)rec='Highest-value review is '+skills[0][0]+' at '+skills[0][1]+'%.';else if(weekDays===5)rec='Week complete. Use a fresh Friday set in 2–3 days to confirm retention.';document.getElementById('parentRec').innerHTML='<strong>Recommendation:</strong> '+esc(rec);
+ renderCorrections();renderAnswerKey();}
+function renderCorrections(){const host=document.getElementById('correctionHost');const open=state.corrections.filter(x=>!x.resolved);if(!open.length){host.innerHTML='<p class="smallText">No unresolved corrections.</p>';return}host.innerHTML=open.slice(0,12).map((x,i)=>`<details><summary>${esc(x.skill)} • Week ${x.week+1}</summary><p class="smallText"><b>Problem:</b> ${esc(x.prompt)}<br><b>Correct answer:</b> ${esc(x.answer)}</p><button class="miniBtn good" data-resolve="${state.corrections.indexOf(x)}">Mark corrected</button></details>`).join('');host.querySelectorAll('[data-resolve]').forEach(b=>b.onclick=()=>{state.corrections[Number(b.dataset.resolve)].resolved=true;save();renderParent()})}
+function renderAnswerKey(){const qs=getQuestions(state.week,state.day),host=document.getElementById('answerKeyHost');host.innerHTML=`<p class="smallText"><b>Week ${state.week+1}, ${days[state.day]}</b> — ${esc(weeks[state.week].title)}</p>`+qs.map((q,i)=>`<details><summary>Question ${i+1} • ${esc(q.teks)}</summary><p class="smallText"><b>Prompt:</b> ${esc(q.prompt)}<br><b>Answer / guide:</b> ${esc(q.display)}</p></details>`).join('')}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='course')renderCourse();if(id==='diagnostic')renderDiagResult();if(id==='parent')renderParent()}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>showView(b.dataset.view));
+document.getElementById('exportProgress').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bethke-study-lab-v6-progress.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),300);document.getElementById('backupFeedback').className='feedback good';document.getElementById('backupFeedback').textContent='Backup created.'};
+document.getElementById('importProgress').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);state={...state,...o};save();location.reload()}catch(err){document.getElementById('backupFeedback').className='feedback bad';document.getElementById('backupFeedback').textContent='Invalid backup file.'}};rd.readAsText(f)};
+function renderAll(){renderSelectors();renderLesson();renderProgress();renderLoad();renderCourse();renderDiagResult();renderParent()}
+renderAll();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 })();
 </script>
 </body>
